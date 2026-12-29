@@ -599,12 +599,16 @@ function importProductsCSV(event) {
 function renderSuppliersList() {
   const el = document.getElementById('supplierList');
   if (!el) return;
-  el.innerHTML = state.suppliers.map(s => `
+  el.innerHTML = state.suppliers.map(s => {
+    const prods = state.products.filter(p => p.supplierId === s.id);
+    const prodNames = prods.length ? prods.map(p => escapeHtml(p.name)).join(', ') : 'Belum ada produk terkait';
+    return `
     <div class="card">
       <div class="row-between">
         <div>
           <div style="font-weight:700;">${escapeHtml(s.name)}</div>
           <div style="font-size:12px;color:var(--muted);">${escapeHtml(s.phone || '-')} • ${escapeHtml(s.address || '-')}</div>
+          <div style="font-size:11px;color:var(--primary);margin-top:4px;">Produk (${prods.length}): ${prodNames}</div>
         </div>
         <div class="row" style="gap:4px;">
           <button class="btn btn-sm btn-outline" onclick="openSupplierModal('${s.id}')">Edit</button>
@@ -612,7 +616,8 @@ function renderSuppliersList() {
         </div>
       </div>
     </div>
-  `).join('') || '<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">Belum ada supplier.</div>';
+  `;
+  }).join('') || '<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">Belum ada supplier.</div>';
 }
 
 function openSupplierModal(id = '') {
@@ -623,6 +628,15 @@ function openSupplierModal(id = '') {
   document.getElementById('supPhone').value = s ? (s.phone || '') : '';
   document.getElementById('supAddress').value = s ? (s.address || '') : '';
   document.getElementById('supNote').value = s ? (s.note || '') : '';
+  const chkEl = document.getElementById('supProductsChecklist');
+  if (chkEl) {
+    chkEl.innerHTML = state.products.map(p => `
+      <label style="display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px;cursor:pointer;">
+        <input type="checkbox" class="sup-prod-chk" value="${p.id}" ${(s && p.supplierId === s.id) ? 'checked' : ''} style="width:auto;" />
+        <span>${escapeHtml(p.name)}</span>
+      </label>
+    `).join('') || '<div style="font-size:12px;color:var(--muted);">Belum ada produk.</div>';
+  }
   openModal('supplierModal');
 }
 
@@ -643,6 +657,11 @@ function saveSupplier() {
   } else {
     state.suppliers.unshift(sup);
   }
+  const checkedIds = Array.from(document.querySelectorAll('.sup-prod-chk:checked')).map(el => el.value);
+  state.products.forEach(p => {
+    if (checkedIds.includes(p.id)) p.supplierId = sup.id;
+    else if (p.supplierId === sup.id) p.supplierId = '';
+  });
   saveState();
   closeModal('supplierModal');
   renderSuppliersList();
@@ -671,6 +690,17 @@ function openPurchaseModal() {
   togglePoPayFields();
   renderPoDraftItems();
   openModal('purchaseModal');
+}
+
+function onSelectPoSupplier() {
+  const supId = document.getElementById('poSupplier')?.value || '';
+  const linked = supId ? state.products.filter(p => p.supplierId === supId) : [];
+  const list = linked.length ? linked : state.products;
+  const sel = document.getElementById('poItemSelect');
+  if (sel) {
+    sel.innerHTML = `<option value="">-- Pilih Barang --</option>` +
+      list.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('');
+  }
 }
 
 function onSelectPoProduct() {
