@@ -101,7 +101,7 @@ function renderDashboard() {
       ${days.map(d => {
         const h = Math.max(6, Math.round((d.val / maxVal) * 75));
         return `<div class="chart-col" title="${formatRp(d.val)}">
-          <div class="chart-bar" style="height:${h}px;width:100%;background:linear-gradient(180deg,#00e5c3,#0d9488);border-radius:6px 6px 0 0;box-shadow:0 0 10px rgba(0,229,195,0.25);"></div>
+          <div class="chart-bar" style="height:${h}px;width:100%;background:linear-gradient(180deg,var(--primary),var(--primary-dark));border-radius:6px 6px 0 0;"></div>
           <div style="font-size:10px;color:var(--muted);margin-top:4px;">${d.label}</div>
         </div>`;
       }).join('')}
@@ -1524,8 +1524,11 @@ function saveSettings() {
 
 // ================= ONBOARDING & LOGO =================
 function updateHeaderBrand() {
+  const storeName = state.settings.storeName || 'Toko Kasir Offline';
   const hdr = document.getElementById('headerStoreName');
-  if (hdr) hdr.textContent = state.settings.storeName || 'Kasir Retail Offline';
+  if (hdr) hdr.textContent = storeName;
+  const sbTitle = document.getElementById('sidebarBrandTitle');
+  if (sbTitle) sbTitle.textContent = storeName;
   const logoEl = document.getElementById('headerLogo');
   if (logoEl) {
     if (state.settings.logo) {
@@ -1533,6 +1536,16 @@ function updateHeaderBrand() {
       logoEl.style.display = 'block';
     } else {
       logoEl.style.display = 'none';
+    }
+  }
+  const sbLogo = document.getElementById('sidebarBrandLogo');
+  if (sbLogo) {
+    if (state.settings.logo) {
+      sbLogo.src = state.settings.logo;
+      sbLogo.classList.remove('nexora-brand-logo');
+    } else {
+      sbLogo.src = './src/assets/logo/nexora-mark.svg';
+      sbLogo.classList.add('nexora-brand-logo');
     }
   }
 }
