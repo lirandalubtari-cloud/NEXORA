@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>NEXORA by AXIRON — Retail Lite (Offline)</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-soft: #ccfbf1;
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: rgba(13, 148, 136, 0.22);
+      --input-bg: #f8fafc;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --success: #10b981;
+      --shadow: 0 4px 18px rgba(13, 148, 136, 0.08);
+    }
+    body.dark {
+      --primary: #00e5c3;
+      --primary-dark: #0d9488;
+      --primary-soft: rgba(0, 229, 195, 0.14);
+      --bg: #071117;
+      --card: #0b1820;
+      --surface: #09131a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(0, 229, 195, 0.18);
+      --input-bg: #09131a;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: transparent;
+      border-bottom: 1px solid rgba(0, 229, 195, 0.14);
+      color: var(--text);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .top-header h1 { margin: 0; font-size: 17px; font-weight: 700; }
+    .icon-btn {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .container { padding: 12px; max-width: 720px; margin: 0 auto; }
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+    .card-title { font-size: 15px; font-weight: 700; margin: 0 0 10px 0; }
+
+    .row { display: flex; gap: 8px; align-items: center; }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--input-bg);
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 8px 0 4px 0; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active, .card[onclick]:active { transform: scale(0.97); opacity: 0.92; }
+    .btn-sm { padding: 6px 9px; font-size: 12px; }
+    .btn-primary {
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      color: #fff;
+      border-radius: 999px;
+      box-shadow: 0 0 14px rgba(20, 184, 166, 0.45);
+    }
+    .btn-outline {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      border-radius: 999px;
+      box-shadow: 0 0 10px rgba(20, 184, 166, 0.12);
+    }
+    .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; }
+    .btn-warning { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+    .btn-success { background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 3px 10px rgba(16, 185, 129, 0.25); }
+    .btn-block { width: 100%; }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .stat-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .stat-val { font-size: 15px; font-weight: 800; margin-top: 2px; }
+
+    .chart-wrap {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 115px;
+      padding-top: 16px;
+    }
+    .chart-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .chart-bar {
+      width: 100%;
+      max-width: 28px;
+      background: var(--primary);
+      border-radius: 6px 6px 2px 2px;
+      min-height: 4px;
+      transition: height 0.3s;
+    }
+    .chart-day { font-size: 10px; color: var(--muted); margin-top: 5px; font-weight: 600; }
+    .chart-amt { font-size: 9px; color: var(--muted); margin-bottom: 2px; }
+
+    .chip-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chip-scroll::-webkit-scrollbar { display: none; }
+    .cat-chip {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 99px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cat-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+    }
+    .badge-paid { background: #dcfce7; color: #166534; }
+    .badge-unpaid { background: #fee2e2; color: #991b1b; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      z-index: 25;
+      height: 64px;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .nav-btn.active { color: var(--primary); }
+    .nav-btn svg { width: 20px; height: 20px; }
+
+    .nav-pos-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      top: -12px;
+    }
+    .nav-pos-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      border: 4px solid var(--bg);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: 800;
+      gap: 1px;
+    }
+    .nav-pos-btn:active { transform: scale(0.95); }
+
+    /* FULL SCREEN POS MODE */
+    .pos-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 40;
+      display: none;
+      flex-direction: column;
+    }
+    .pos-overlay.open { display: flex; z-index: 100; }
+    .pos-split { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    .pos-catalog-col { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    .pos-cashier-panel {
+      background: var(--card);
+      border-top: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      max-height: 58vh;
+      overflow-y: auto;
+      padding: 10px 12px;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
+    }
+    .pos-drawer-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .pos-cashier-panel.collapsed .pos-cashier-body { display: none; }
+    @media (min-width: 768px) {
+      .pos-split { flex-direction: row; }
+      .pos-catalog-col { width: 60%; border-right: 1px solid var(--border); }
+      .pos-cashier-panel { width: 40%; max-height: none; height: 100%; border-top: none; box-shadow: none; padding: 14px; }
+      .pos-drawer-toggle { display: none; }
+      .pos-cashier-panel.collapsed .pos-cashier-body,
+      .pos-cashier-body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+      #posInlineCartList { flex: 1; max-height: none !important; overflow-y: auto; }
+      #posProductArea .grid-2 { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      #posProductArea .card { padding: 12px; min-height: 88px; display: flex; flex-direction: column; justify-content: space-between; }
+      .pos-cashier-panel .btn-sm { min-height: 36px; font-size: 13px; }
+    }
+    .pos-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .pos-controls {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+    }
+    .pos-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 12px 92px 12px;
+    }
+    .pos-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .pos-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .pos-card-grid {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--text);
+    }
+    .pos-card-grid:active { border-color: var(--primary); background: var(--primary-soft); }
+    .pos-thumb-grid {
+      width: 100%;
+      height: 82px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--surface);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 24px;
+    }
+
+    .pos-card-list {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .pos-card-list:active { border-color: var(--primary); background: var(--primary-soft); }
+    .pos-thumb-list {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--surface);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .pos-cart-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      cursor: pointer;
+      z-index: 42;
+    }
+
+    .prod-thumb-sm {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      color: var(--text);
+      width: 100%;
+      max-width: 540px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 18px 18px 0 0;
+      padding: 16px;
+      animation: slideUp 0.18s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 4px;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .receipt-paper {
+      background: #fffef5;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 12px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 12px;
+      line-height: 1.35;
+      white-space: pre;
+      overflow-x: auto;
+      color: #111;
+      margin: 8px auto;
+    }
+    .receipt-paper.w58 { max-width: 265px; }
+    .receipt-paper.w80 { max-width: 380px; }
+
+    .switch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .switch-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); }
+
+    #scannerVideo {
+      width: 100%;
+      max-height: 280px;
+      background: #000;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .toast {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 90;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none !important;
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 4px !important;
+      }
+    }
+    .side-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 60;
+      display: none;
+    }
+    .side-drawer-backdrop.open { display: block; }
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 250px;
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      box-shadow: 4px 0 24px rgba(0,0,0,0.18);
+      z-index: 61;
+      padding: 16px 12px;
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .side-drawer.open { transform: translateX(0); }
+    .side-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+    .side-nav-item.active {
+      background: linear-gradient(90deg, rgba(0, 229, 195, 0.22), rgba(0, 229, 195, 0.03));
+      border-left: 3px solid #00e5c3;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+    body.dark .side-nav-item.active { color: #00e5c3; }
+    @media (min-width: 768px) {
+      body { padding-left: 260px; padding-bottom: 24px; }
+      .container { max-width: none; padding: 24px 28px; }
+      .side-drawer { transform: translateX(0) !important; width: 260px; background: var(--card); border-right: 1px solid var(--border); }
+      .side-drawer-backdrop { display: none !important; }
+      .bottom-nav { display: none !important; }
+      .burger-btn { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button class="icon-btn burger-btn" onclick="toggleSideMenu()" aria-label="Menu" style="font-size:16px;padding:6px 10px;">☰</button>
+      <img id="headerLogo" src="" alt="" style="width:26px;height:26px;border-radius:6px;object-fit:cover;display:none;background:#fff;" />
+      <h1 id="headerStoreName">NEXORA</h1>
+    </div>
+    <div class="row">
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">☀️</button>
+      <button class="icon-btn" id="ownerLockBtn" style="display:none;" onclick="toggleOwnerLock()">🔓 Owner</button>
+    </div>
+  </header>
+
+  <div id="toast" class="toast"></div>
+
+  <div class="container">
+    <!-- PAGE 1: BERANDA / DASHBOARD -->
+    <section id="page-beranda" class="page active">
+      <div class="grid-2" style="margin-bottom:12px;">
+        <button id="btnDashSummary" class="btn btn-primary btn-sm" onclick="switchDashPane('summary')">Dashboard</button>
+        <button id="btnDashReport" class="btn btn-outline btn-sm" onclick="switchDashPane('report')">Laporan & Arus Kas</button>
+      </div>
+
+      <div id="dashSummaryPane">
+        <div class="card">
+          <div class="row-between">
+            <div>
+              <div style="font-size:12px; color:var(--muted); font-weight:600;">Status Shift Kas</div>
+              <div id="shiftStatusText" style="font-size:14px; font-weight:700; margin-top:2px;">Shift Belum Dibuka</div>
+            </div>
+            <button id="shiftActionBtn" class="btn btn-sm btn-primary" onclick="openShiftModal()">Buka Shift</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row-between" style="margin-bottom:8px;">
+            <h2 class="card-title" style="margin:0;">Ringkasan Hari Ini</h2>
+            <span style="font-size:11px; color:var(--muted);">100% Offline</span>
+          </div>
+          <div class="grid-2">
+            <div class="stat-box">
+              <div class="stat-label">Omzet Hari Ini</div>
+              <div class="stat-val" style="color:var(--primary);" id="dashOmzet">Rp 0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Untung Bersih</div>
+              <div class="stat-val" style="color:var(--success);" id="dashProfit">Rp 0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Struk Hari Ini</div>
+              <div class="stat-val" id="dashTxCount">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Kasbon Pelanggan</div>
+              <div class="stat-val" style="color:var(--danger);" id="dashKasbon">Rp 0</div>
+            </div>
+          </div>
+          <div class="stat-box" style="margin-top:8px;">
+            <div class="row-between">
+              <span class="stat-label">Hutang Tempo Supplier</span>
+              <b id="dashTempoTotal" style="color:var(--warning); font-size:14px;">Rp 0</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Grafik Omzet 7 Hari Terakhir</h2>
+          <div id="dashChart" class="chart-wrap"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Peringatan Penting</h2>
+          <div id="dashAlerts"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Produk Terlaris (7 Hari)</h2>
+          <div id="dashTopProducts"></div>
+        </div>
+      </div>
+
+      <div id="dashReportPane" style="display:none;">
+        <div class="card">
+          <h2 class="card-title">Periode Laporan</h2>
+          <div class="grid-4">
+            <button class="btn btn-sm btn-primary" id="repToday" onclick="setReportRange('today')">Hari Ini</button>
+            <button class="btn btn-sm btn-outline" id="repMonth" onclick="setReportRange('month')">Bulan Ini</button>
+            <button class="btn btn-sm btn-outline" id="repCustom" onclick="setReportRange('custom')">Tanggal</button>
+            <button class="btn btn-sm btn-outline" id="repAll" onclick="setReportRange('all')">Semua</button>
+          </div>
+          <div id="repCustomDates" class="grid-2" style="display:none; margin-top:8px;">
+            <div>
+              <label style="margin-top:0;">Dari Tanggal</label>
+              <input type="date" id="repDateFrom" onchange="renderReport()" />
+            </div>
+            <div>
+              <label style="margin-top:0;">Sampai Tanggal</label>
+              <input type="date" id="repDateTo" onchange="renderReport()" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:12px;">
+            <div class="stat-box">
+              <div class="stat-label">Total Omzet</div>
+              <div class="stat-val" style="color:var(--primary);" id="repOmzet">Rp 0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Untung Bersih</div>
+              <div class="stat-val" style="color:var(--success);" id="repProfit">Rp 0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Modal Terjual</div>
+              <div class="stat-val" id="repCost">Rp 0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Total Belanja Stok</div>
+              <div class="stat-val" style="color:var(--warning);" id="repBelanja">Rp 0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Nilai Stok di Rak</div>
+              <div class="stat-val" id="repStockAsset">Rp 0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Jumlah Transaksi</div>
+              <div class="stat-val" id="repTxCount">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Arus Kas (Uang Masuk vs Keluar)</h2>
+          <div class="stat-box">
+            <div class="row-between" style="font-size:13px;"><span>Penjualan Tunai & QRIS/TF</span><b style="color:var(--success);" id="cfInSales">Rp 0</b></div>
+            <div class="row-between" style="font-size:13px; margin-top:4px;"><span>DP & Cicilan Kasbon Masuk</span><b style="color:var(--success);" id="cfInKasbon">Rp 0</b></div>
+            <div class="row-between" style="font-size:13px; margin-top:4px;"><span>Belanja Stok Tunai/DP</span><b style="color:var(--danger);" id="cfOutBelanja">Rp 0</b></div>
+            <div class="row-between" style="font-size:13px; margin-top:4px;"><span>Bayar Tempo Supplier</span><b style="color:var(--danger);" id="cfOutTempo">Rp 0</b></div>
+            <div class="row-between" style="font-size:15px; margin-top:8px; padding-top:6px; border-top:1px solid var(--border);">
+              <span>Selisih Arus Kas</span><b id="cfNetCash">Rp 0</b>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:10px;">
+            <button class="btn btn-sm btn-primary" onclick="exportTransactionsCSV()">Export Penjualan CSV</button>
+            <button class="btn btn-sm btn-outline" onclick="exportBelanjaCSV()">Export Belanja CSV</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Riwayat Tutup Shift</h2>
+          <div id="shiftHistoryList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: BARANG, BELANJA STOK & SUPPLIER -->
+    <section id="page-barang" class="page">
+      <div class="grid-4" style="margin-bottom:10px;">
+        <button id="btnSubBarang" class="btn btn-sm btn-primary" onclick="switchBarangSub('list')">Stok (<span id="totalBarangCount">0</span>)</button>
+        <button id="btnSubBelanja" class="btn btn-sm btn-outline" onclick="switchBarangSub('belanja')">Belanja</button>
+        <button id="btnSubLain" class="btn btn-sm btn-outline" onclick="switchBarangSub('lain')">Mutasi/Kat</button>
+      </div>
+
+      <div id="subBarangPane">
+        <div class="card">
+          <div class="row">
+            <input type="text" id="barangSearch" placeholder="Cari barang / barcode..." oninput="renderProductsList()" />
+            <button class="btn btn-outline btn-sm" onclick="openScanner('barangSearch')">📷</button>
+            <button class="btn btn-primary btn-sm" onclick="requireOwner(() => openProductModal())">+ Baru</button>
+          </div>
+          <div id="barangCatFilter" class="chip-scroll" style="margin-top:10px;"></div>
+        </div>
+        <div id="barangList"></div>
+      </div>
+
+      <div id="subBelanjaPane" style="display:none;">
+        <div class="card">
+          <div class="row-between">
+            <div>
+              <h2 class="card-title" style="margin:0;">Belanja Stok (Kulakan)</h2>
+              <div style="font-size:12px; color:var(--muted);">Buat nota pembelian banyak barang dari supplier</div>
+            </div>
+            <button class="btn btn-sm btn-primary" onclick="requireOwner(() => openPurchaseModal())">+ Nota Belanja</button>
+          </div>
+        </div>
+        <div id="purchaseList"></div>
+      </div>
+
+      <div id="subSupplierPane" style="display:none;">
+        <div class="card">
+          <div class="row-between">
+            <div>
+              <h2 class="card-title" style="margin:0;">Data Supplier & Tempo</h2>
+              <div style="font-size:12px; color:var(--muted);">Kontak, riwayat kulakan, & hutang tempo</div>
+            </div>
+            <button class="btn btn-sm btn-primary" onclick="requireOwner(() => openSupplierModal())">+ Supplier</button>
+          </div>
+        </div>
+        <div id="supplierList"></div>
+      </div>
+
+      <div id="subLainPane" style="display:none;">
+        <div class="card">
+          <h2 class="card-title">Import Massal Barang (Excel CSV)</h2>
+          <p style="font-size:12px; color:var(--muted); margin:0 0 8px 0;">
+            Format kolom: Barcode, Nama, Kategori, Satuan, Harga Modal, Harga Jual, Stok, Min Stok, Expired (YYYY-MM-DD).
+          </p>
+          <div class="grid-2">
+            <button class="btn btn-sm btn-outline" onclick="downloadProductCsvTemplate()">Download Contoh CSV</button>
+            <button class="btn btn-sm btn-primary" onclick="requireOwner(() => document.getElementById('importCsvFile').click())">Import File CSV</button>
+          </div>
+          <input type="file" id="importCsvFile" accept=".csv" style="display:none;" onchange="importProductsCSV(event)" />
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Kelola Kategori Barang</h2>
+          <div class="row">
+            <input type="text" id="newCategoryName" placeholder="Nama kategori baru..." />
+            <button class="btn btn-primary btn-sm" onclick="requireOwner(addCategory)">Tambah</button>
+          </div>
+          <div id="categoryList" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="margin:0 0 8px 0;">Riwayat Mutasi Stok Terbaru</h2>
+          <div id="mutasiList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: STRUK & KASBON -->
+    <section id="page-struk" class="page">
+      <div class="card">
+        <div class="grid-2">
+          <button id="filterAllTx" class="btn btn-primary btn-sm" onclick="setTxFilter('all')">Semua Struk</button>
+          <button id="filterKasbonTx" class="btn btn-outline btn-sm" onclick="setTxFilter('unpaid')">Kasbon (<span id="kasbonCountBadge">0</span>)</button>
+        </div>
+        <input type="text" id="txSearch" placeholder="Cari no invoice atau nama pelanggan..." style="margin-top:10px;" oninput="renderTransactions()" />
+      </div>
+      <div id="txList"></div>
+    </section>
+
+    <!-- PAGE 4: PENGATURAN & EDITOR INVOICE -->
+    <!-- PAGE: PELANGGAN -->
+    <section id="page-pelanggan" class="page">
+      <div class="card">
+        <div class="row-between">
+          <h2 class="card-title" style="margin:0;">👥 Data Pelanggan</h2>
+          <button class="btn btn-sm btn-primary" onclick="switchPage('struk');setTxFilter('kasbon')">Lihat Kasbon</button>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin:6px 0 0 0;">Daftar pelanggan otomatis tercatat dari transaksi POS &amp; Kasbon.</p>
+      </div>
+      <div id="pelangganList"></div>
+    </section>
+
+    <!-- PAGE: KAS & BANK -->
+    <section id="page-kasbank" class="page">
+      <div class="card">
+        <h2 class="card-title">💳 Kas &amp; Bank</h2>
+        <div class="grid-2">
+          <div class="stat-box"><div class="stat-label">Kas Tunai Masuk</div><div class="stat-val" id="kbCashIn">Rp 0</div></div>
+          <div class="stat-box"><div class="stat-label">QRIS / Transfer</div><div class="stat-val" id="kbBankIn">Rp 0</div></div>
+          <div class="stat-box"><div class="stat-label">Kas Keluar (Belanja)</div><div class="stat-val" id="kbCashOut">Rp 0</div></div>
+          <div class="stat-box"><div class="stat-label">Saldo Bersih</div><div class="stat-val" id="kbNet">Rp 0</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">Catat Kas Masuk / Keluar Manual</h3>
+        <div class="grid-2" style="gap:6px;">
+          <select id="kbManualType"><option value="in">Kas Masuk (+)</option><option value="out">Kas Keluar (-)</option></select>
+          <input type="number" id="kbManualAmt" placeholder="Nominal (Rp)" min="1" />
+        </div>
+        <input type="text" id="kbManualNote" placeholder="Keterangan (misal: Bayar Listrik)" style="margin-top:6px;" />
+        <button class="btn btn-primary btn-block" style="margin-top:8px;" onclick="saveManualCash()">Simpan Catatan Kas</button>
+      </div>
+      <div id="kbManualList"></div>
+    </section>
+
+    <section id="page-atur" class="page">
+      <div class="card">
+        <h2 class="card-title">Keamanan & Aturan Kasir</h2>
+        <div class="switch-row">
+          <span>Izinkan Jual Saat Stok 0 (Boleh Minus)</span>
+          <input type="checkbox" id="setAllowNegativeStock" />
+        </div>
+        <div class="switch-row">
+          <span>Aktifkan Kunci PIN Mode Karyawan</span>
+          <input type="checkbox" id="setPinEnabled" />
+        </div>
+        <label>Kode PIN Owner (4–6 angka)</label>
+        <input type="password" id="setOwnerPin" inputmode="numeric" maxlength="6" placeholder="Default: 1234" />
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Printer Thermal Bluetooth</h2>
+        <div class="row">
+          <button class="btn btn-primary" style="flex:1;" onclick="connectBluetoothPrinter()">Hubungkan Printer</button>
+          <button class="btn btn-outline" onclick="testBluetoothPrint()">Tes Cetak</button>
+        </div>
+        <div id="btDeviceInfo" style="font-size:12px; margin-top:8px; color:var(--muted);">Status: Belum terhubung</div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Editor Model Struk / Invoice</h2>
+        <label>Nama Toko</label>
+        <input type="text" id="setStoreName" oninput="previewSettingsReceipt()" />
+        <label>Alamat Toko</label>
+        <input type="text" id="setAddress" oninput="previewSettingsReceipt()" />
+        <label>No. HP / WhatsApp</label>
+        <input type="text" id="setPhone" oninput="previewSettingsReceipt()" />
+
+        <div class="grid-2">
+          <div>
+            <label>Ukuran Kertas</label>
+            <select id="setPaperWidth" onchange="previewSettingsReceipt()">
+              <option value="58">58 mm (Kecil)</option>
+              <option value="80">80 mm (Lebar)</option>
+            </select>
+          </div>
+          <div>
+            <label>Model Struk</label>
+            <select id="setTemplateStyle" onchange="previewSettingsReceipt()">
+              <option value="classic">Klasik (Garis ---)</option>
+              <option value="modern">Modern (Garis ===)</option>
+              <option value="compact">Hemat Kertas</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Teks Header</label>
+        <input type="text" id="setHeaderText" oninput="previewSettingsReceipt()" />
+        <label>Nama Kasir Default</label>
+        <input type="text" id="setCashierName" oninput="previewSettingsReceipt()" />
+        <label>Catatan Kaki (Footer)</label>
+        <textarea id="setFooterText" rows="2" oninput="previewSettingsReceipt()"></textarea>
+
+        <div style="margin-top:8px;">
+          <label>Logo Toko (Opsional)</label>
+          <div class="row" style="gap:8px;align-items:center;margin-bottom:6px;">
+            <img id="setLogoPreview" src="" alt="" style="width:44px;height:44px;border-radius:8px;object-fit:cover;display:none;border:1px solid var(--border);" />
+            <input type="file" id="setLogoInput" accept="image/*" onchange="handleLogoUpload(event, 'settings')" />
+            <button type="button" class="btn btn-sm btn-outline" onclick="clearLogo('settings')">Hapus</button>
+          </div>
+          <div class="switch-row"><span>Tampilkan Logo di Struk</span><input type="checkbox" id="setShowLogo" onchange="previewSettingsReceipt()" /></div>
+          <label>Font Struk</label>
+          <select id="setReceiptFont" onchange="previewSettingsReceipt()">
+            <option value="monospace">Monospace (Default Struk)</option>
+            <option value="sans-serif">Sans-Serif (Modern)</option>
+            <option value="serif">Serif (Klasik)</option>
+            <option value="custom">Font Kustom (Upload Sendiri)</option>
+          </select>
+          <label>Upload Font Kustom (.ttf / .otf / .woff / .woff2)</label>
+          <div class="row" style="gap:8px;align-items:center;margin-bottom:6px;">
+            <input type="file" id="setFontInput" accept=".ttf,.otf,.woff,.woff2" onchange="handleFontUpload(event)" />
+            <button type="button" class="btn btn-sm btn-outline" onclick="clearCustomFont()">Hapus</button>
+          </div>
+          <div id="setFontName" style="font-size:11px;color:var(--muted);margin-bottom:6px;">Belum ada font kustom</div>
+          <div class="switch-row"><span>Tampilkan Header Toko</span><input type="checkbox" id="setShowHeader" onchange="previewSettingsReceipt()" /></div>
+          <div class="switch-row"><span>Tampilkan Nama Kasir</span><input type="checkbox" id="setShowCashier" onchange="previewSettingsReceipt()" /></div>
+          <div class="switch-row"><span>Tampilkan Barcode Barang</span><input type="checkbox" id="setShowBarcode" onchange="previewSettingsReceipt()" /></div>
+          <div class="switch-row"><span>Tampilkan Diskon</span><input type="checkbox" id="setShowDiscount" onchange="previewSettingsReceipt()" /></div>
+          <div class="switch-row"><span>Tampilkan Status (Lunas/Kasbon)</span><input type="checkbox" id="setShowStatus" onchange="previewSettingsReceipt()" /></div>
+          <div class="switch-row"><span>Tampilkan Catatan Kaki</span><input type="checkbox" id="setShowFooter" onchange="previewSettingsReceipt()" /></div>
+        </div>
+
+        <label style="margin-top:10px;">Live Preview Struk:</label>
+        <div id="settingsReceiptPreview" class="receipt-paper w58"></div>
+        <button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="saveSettings()">Simpan Semua Pengaturan</button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">🗄️ Database &amp; Master Data</h2>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="stat-box"><div class="stat-label">Total Barang</div><div class="stat-val" id="dbCountProducts">0</div></div>
+          <div class="stat-box"><div class="stat-label">Total Supplier</div><div class="stat-val" id="dbCountSuppliers">0</div></div>
+          <div class="stat-box"><div class="stat-label">Nota Belanja</div><div class="stat-val" id="dbCountPurchases">0</div></div>
+          <div class="stat-box"><div class="stat-label">Transaksi Struk</div><div class="stat-val" id="dbCountTransactions">0</div></div>
+        </div>
+        <div class="grid-2" style="gap:6px;">
+          <button class="btn btn-sm btn-outline" onclick="requireOwner(() => { switchPage('barang'); switchBarangSub('supplier'); })">Kelola Supplier</button>
+          <button class="btn btn-sm btn-outline" onclick="requireOwner(() => { switchPage('barang'); switchBarangSub('barang'); })">Kelola Barang</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Backup & Restore Data Offline</h2>
+        <div class="grid-2">
+          <button class="btn btn-primary" onclick="exportBackupJSON()">Backup JSON</button>
+          <button class="btn btn-outline" onclick="document.getElementById('restoreFile').click()">Restore JSON</button>
+        </div>
+        <input type="file" id="restoreFile" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
+        <button class="btn btn-outline btn-block" style="margin-top:8px;" onclick="exportProductsCSV()">Export Daftar Barang (CSV)</button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Siapkan Icon APK (PWABuilder)</h2>
+        <div class="grid-2">
+          <button class="btn btn-outline btn-sm" onclick="downloadIconPNG(192)">Download icon-192.png</button>
+          <button class="btn btn-outline btn-sm" onclick="downloadIconPNG(512)">Download icon-512.png</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <!-- SIDEBAR MENU (NEXORA) -->
+  <div id="sideMenuBackdrop" class="side-drawer-backdrop" onclick="closeSideMenu()"></div>
+  <div id="sideMenuDrawer" class="side-drawer">
+    <div style="padding:6px 8px 12px 8px;border-bottom:1px solid var(--border);margin-bottom:8px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#2dd4bf,#0d9488);display:flex;align-items:center;justify-content:center;font-weight:900;color:#06121e;font-size:18px;box-shadow:0 0 14px rgba(45,212,191,0.5);">N</div>
+        <div>
+          <div style="font-weight:900;font-size:16px;letter-spacing:0.5px;color:var(--text);">NEXORA</div>
+          <div style="font-size:10px;color:var(--muted);">by AXIRON</div>
+        </div>
+      </div>
+      <div style="margin-top:8px;display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid rgba(45,212,191,0.35);background:rgba(20,184,166,0.12);color:#2dd4bf;font-size:11px;font-weight:600;">
+        Retail Lite (Offline)
+      </div>
+    </div>
+    <button class="side-nav-item active" data-page="beranda" onclick="switchPage('beranda');closeSideMenu()">🏠 Dashboard</button>
+    <button class="side-nav-item" onclick="openPosMode();closeSideMenu()">🛒 Penjualan (POS)</button>
+    <button class="side-nav-item" data-page="barang" onclick="switchPage('barang');switchBarangSub('barang');closeSideMenu()">📦 Produk &amp; Stok</button>
+    <button class="side-nav-item" onclick="switchPage('barang');switchBarangSub('belanja');closeSideMenu()">🚚 Pembelian (PO)</button>
+    <button class="side-nav-item" data-page="pelanggan" onclick="switchPage('pelanggan');closeSideMenu()">👥 Pelanggan</button>
+    <button class="side-nav-item" onclick="requireOwner(() => { switchPage('barang'); switchBarangSub('supplier'); closeSideMenu(); })">🏢 Supplier</button>
+    <button class="side-nav-item" onclick="switchPage('beranda');switchDashPane('report');closeSideMenu()">📊 Laporan</button>
+    <button class="side-nav-item" data-page="kasbank" onclick="switchPage('kasbank');closeSideMenu()">💳 Kas &amp; Bank</button>
+    <button class="side-nav-item" data-page="atur" onclick="requireOwner(() => { switchPage('atur'); closeSideMenu(); })">⚙️ Pengaturan</button>
+    <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);text-align:center;">
+      <div style="color:#10b981;font-weight:700;margin-bottom:4px;">● Mode Offline</div>
+      v0.1.0 (Lite)
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV (POS CENTER ONLY) -->
+  <nav class="bottom-nav" style="display:flex;justify-content:center;">
+    <div class="nav-pos-wrap">
+      <button class="nav-pos-btn" onclick="openPosMode()">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+        POS
+      </button>
+    </div>
+  </nav>
+
+  <!-- FULL SCREEN POS MODE OVERLAY -->
+  <div id="posOverlay" class="pos-overlay">
+    <div class="pos-header">
+      <button class="icon-btn" onclick="closePosMode()">← Keluar</button>
+      <div class="row">
+        <button class="icon-btn" onclick="openHeldOrdersModal()">⏸ Hold (<span id="posHoldBadge">0</span>)</button>
+        <button class="icon-btn" style="background:#fff; color:var(--primary);" onclick="openScanner('kasir')">📷 Scan</button>
+      </div>
+    </div>
+
+    <div class="pos-split">
+      <div class="pos-catalog-col">
+        <div class="pos-controls">
+          <div class="row">
+            <input type="text" id="posSearch" placeholder="Cari barang atau scan USB..." autocomplete="off" oninput="renderPosProducts()" />
+            <button class="btn btn-outline btn-sm" id="posViewBtn" onclick="togglePosView()" style="white-space:nowrap;">⊞ Grid</button>
+          </div>
+          <div id="posCategoryChips" class="chip-scroll" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="pos-body" style="flex:1;overflow-y:auto;padding:10px 12px;">
+          <div id="posProductArea"></div>
+        </div>
+      </div>
+
+      <div id="posCashierPanel" class="pos-cashier-panel">
+        <div class="pos-drawer-toggle" onclick="togglePosDrawer()">
+          <div>
+            <span style="font-size:12px;color:var(--muted);">🛒 <b id="posCartBarCount">0 Item</b></span>
+            <span style="font-size:15px;font-weight:800;margin-left:8px;color:var(--primary);" id="posCartBarTotal">Rp 0</span>
+          </div>
+          <span id="posDrawerArrow" style="font-size:12px;font-weight:700;color:var(--primary);">▼ Panel Kasir</span>
+        </div>
+
+        <div class="pos-cashier-body">
+          <div id="posInlineCartList" style="max-height:170px;overflow-y:auto;margin-bottom:8px;"></div>
+
+          <div class="row" style="gap:6px;margin-bottom:8px;">
+            <select id="posInlineDiscType" style="width:70px;padding:7px;" onchange="renderInlinePosPanel()">
+              <option value="rp">Rp</option>
+              <option value="pct">%</option>
+            </select>
+            <input type="number" id="posInlineDiscount" placeholder="Diskon..." min="0" value="0" style="padding:7px;" oninput="renderInlinePosPanel()" />
+          </div>
+
+          <div class="row-between" style="padding:6px 0;border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);margin-bottom:8px;">
+            <span style="font-weight:700;font-size:13px;">TOTAL TAGIHAN</span>
+            <span id="posInlineTotal" style="font-weight:900;font-size:18px;color:var(--primary);">Rp 0</span>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:8px;">
+            <button type="button" id="posInlinePayCash" class="btn btn-sm btn-primary" onclick="setInlinePayMethod('cash')">Tunai</button>
+            <button type="button" id="posInlinePayQris" class="btn btn-sm btn-outline" onclick="setInlinePayMethod('qris')">QRIS</button>
+            <button type="button" id="posInlinePayKasbon" class="btn btn-sm btn-outline" onclick="setInlinePayMethod('kasbon')">Kasbon</button>
+          </div>
+
+          <div id="posInlineCashSec">
+            <input type="text" inputmode="numeric" id="posInlineCashInput" placeholder="Uang diterima (Rp)" style="padding:8px;font-weight:700;margin-bottom:6px;" oninput="formatRpInput(this);updateInlineChange()" />
+            <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;">
+              <button type="button" class="btn btn-sm btn-outline" onclick="setInlineExactCash()">Uang Pas</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="setInlineCash(10000)">10rb</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="setInlineCash(20000)">20rb</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="setInlineCash(50000)">50rb</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="setInlineCash(100000)">100rb</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="addInlineCash(5000)">+5rb</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="addInlineCash(10000)">+10rb</button>
+            </div>
+            <div class="row-between" style="background:var(--surface);padding:8px 10px;border-radius:8px;margin-bottom:8px;">
+              <span style="font-size:12px;font-weight:700;">KEMBALIAN</span>
+              <span id="posInlineChange" style="font-size:18px;font-weight:900;color:var(--success);">Rp 0</span>
+            </div>
+          </div>
+
+          <div id="posInlineKasbonSec" style="display:none;margin-bottom:8px;">
+            <input type="text" id="posInlineCustName" placeholder="Nama Pelanggan (Wajib untuk Kasbon)" style="padding:8px;margin-bottom:6px;" />
+            <input type="text" inputmode="numeric" id="posInlineDp" placeholder="DP / Uang Muka (Rp)" value="0" style="padding:8px;" oninput="formatRpInput(this)" />
+          </div>
+
+          <div class="row" style="gap:6px;">
+            <button type="button" class="btn btn-sm btn-outline" style="min-height:44px;" onclick="holdCurrentCart()">⏸ Hold</button>
+            <button type="button" class="btn btn-sm btn-danger" style="min-height:44px;" onclick="clearCart()">↺ Reset</button>
+            <button type="button" class="btn btn-success" style="flex:1;min-height:44px;font-size:14px;font-weight:800;" onclick="completeInlineCheckout()">✓ Selesai &amp; Cetak</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="posCartBar" style="display:none;"></div>
+  </div>
+
+  <!-- MODAL: PRODUK -->
+  <div id="productModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="row-between">
+        <h3 style="margin:0;" id="productModalTitle">Tambah Barang</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal('productModal')">Tutup</button>
+      </div>
+      <input type="hidden" id="prodId" />
+
+      <label>Foto Barang (Dikompres Otomatis)</label>
+      <div class="row">
+        <img id="prodPhotoPreview" src="" style="width:54px; height:54px; border-radius:8px; object-fit:cover; display:none; border:1px solid var(--border);" />
+        <input type="file" id="prodPhotoInput" accept="image/*" onchange="handlePhotoUpload(event)" style="flex:1;" />
+        <button class="btn btn-sm btn-outline" onclick="clearProductPhoto()">Hapus</button>
+      </div>
+
+      <label>Barcode / Kode</label>
+      <div class="row">
+        <input type="text" id="prodBarcode" placeholder="Opsional / scan kamera" />
+        <button class="btn btn-primary" onclick="openScanner('prodBarcode')">📷</button>
+      </div>
+
+      <label>Nama Barang *</label>
+      <input type="text" id="prodName" placeholder="Contoh: Indomie Goreng" />
+
+      <label>Kategori</label>
+      <select id="prodCategory"></select>
+      <label>Supplier Utama (Opsional)</label>
+      <select id="prodSupplier"></select>
+
+      <div class="grid-2">
+        <div><label>Harga Modal *</label><input type="number" id="prodCost" min="0" /></div>
+        <div><label>Harga Jual *</label><input type="number" id="prodSell" min="0" /></div>
+      </div>
+      <div class="grid-3">
+        <div><label>Stok Awal</label><input type="number" id="prodStock" value="0" /></div>
+        <div><label>Satuan</label><input type="text" id="prodUnit" value="Pcs" /></div>
+        <div><label>Min. Stok</label><input type="number" id="prodMinStock" value="5" /></div>
+      </div>
+      <label>Tanggal Kadaluarsa / Expired (Opsional)</label>
+      <input type="date" id="prodExpired" />
+
+      <button class="btn btn-primary btn-block" style="margin-top:14px;" onclick="saveProduct()">Simpan Barang</button>
+    </div>
+  </div>
+
+  <!-- MODAL: MUTASI CEPAT -->
+  <div id="mutasiModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="row-between">
+        <h3 style="margin:0;">Mutasi / Opname Stok</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal('mutasiModal')">Tutup</button>
+      </div>
+      <input type="hidden" id="mutProdId" />
+      <p id="mutProdName" style="font-weight:700; margin:10px 0 6px 0;"></p>
+      <label>Jenis Perubahan</label>
+      <select id="mutType" onchange="toggleMutModalCost()">
+        <option value="in">Stok Masuk / Kulakan (+)</option>
+        <option value="out">Stok Keluar / Rusak (-)</option>
+        <option value="opname">Stok Opname (Atur Stok Akhir)</option>
+      </select>
+      <label>Jumlah</label>
+      <input type="number" id="mutQty" min="0" placeholder="Masukkan angka" />
+      <div id="mutCostWrap">
+        <label>Harga Modal Baru (Opsional - kosongkan jika tetap)</label>
+        <input type="number" id="mutNewCost" min="0" placeholder="Biarkan kosong jika modal tidak berubah" />
+      </div>
+      <label>Catatan (Opsional)</label>
+      <input type="text" id="mutNote" placeholder="Contoh: Barang rusak / opname" />
+      <button class="btn btn-primary btn-block" style="margin-top:14px;" onclick="saveMutation()">Simpan Mutasi Stok</button>
+    </div>
+  </div>
+
+  <!-- MODAL: NOTA BELANJA STOK (KULAKAN MULTI ITEM) -->
+  <div id="purchaseModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="row-between">
+        <h3 style="margin:0;">Buat Nota Belanja Stok</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal('purchaseModal')">Batal</button>
+      </div>
+      <label>Pilih Supplier</label>
+      <select id="poSupplier"></select>
+
+      <div class="card" style="background:var(--surface); margin-top:10px; padding:10px;">
+        <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Tambah Barang ke Nota:</div>
+        <div class="row">
+          <select id="poItemSelect" onchange="onSelectPoProduct()" style="flex:1;"></select>
+          <button class="btn btn-sm btn-outline" onclick="openScanner('poScan')">📷</button>
+        </div>
+        <div class="grid-3" style="margin-top:6px;">
+          <div><label style="margin-top:2px;">Qty Masuk</label><input type="number" id="poQty" min="1" value="1" /></div>
+          <div><label style="margin-top:2px;">Harga Beli</label><input type="number" id="poCost" min="0" /></div>
+          <div><label style="margin-top:2px;">Expired (Ops)</label><input type="date" id="poExpired" /></div>
+        </div>
+        <button class="btn btn-sm btn-primary btn-block" style="margin-top:8px;" onclick="addPoItem()">+ Masukkan ke Nota</button>
+      </div>
+
+      <div id="poItemsList" style="max-height:24vh; overflow-y:auto;"></div>
+
+      <div class="row-between" style="margin-top:8px; font-size:16px; font-weight:800;">
+        <span>Total Belanja:</span>
+        <span id="poTotalDisplay" style="color:var(--primary);">Rp 0</span>
+      </div>
+
+      <label>Cara Bayar ke Supplier</label>
+      <select id="poPayMethod" onchange="togglePoPayFields()">
+        <option value="cash">Tunai (Lunas)</option>
+        <option value="tempo">Tempo / Hutang ke Supplier</option>
+      </select>
+
+      <div id="poTempoFields" style="display:none;">
+        <div class="grid-2">
+          <div><label>Bayar DP Dulu (Rp)</label><input type="number" id="poDpAmount" value="0" min="0" /></div>
+          <div><label>Jatuh Tempo</label><input type="date" id="poDueDate" /></div>
+        </div>
+      </div>
+
+      <label>Catatan Nota Belanja</label>
+      <input type="text" id="poNote" placeholder="Contoh: Kulakan mingguan" />
+      <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="savePurchaseOrder()">Simpan Nota & Tambah Stok</button>
+    </div>
+  </div>
+
+  <!-- MODAL: SUPPLIER -->
+  <div id="supplierModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="row-between">
+        <h3 style="margin:0;" id="supModalTitle">Tambah Supplier</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal('supplierModal')">Tutup</button>
+      </div>
+      <input type="hidden" id="supId" />
+      <label>Nama Supplier / Toko Grosir *</label>
+      <input type="text" id="supName" placeholder="Contoh: Agen Sembako Jaya" />
+      <label>No. HP / WhatsApp</label>
+      <input type="tel" id="supPhone" placeholder="0812..." />
+      <label>Alamat</label>
+      <input type="text" id="supAddress" placeholder="Alamat supplier" />
+      <label>Catatan</label>
+      <input type="text" id="supNote" placeholder="Barang andalan, hari kirim, dll." />
+      <button class="btn btn-primary btn-block" style="margin-top:14px;" onclick="saveSupplier()">Simpan Supplier</button>
+    </div>
+  </div>
+
+  <!-- MODAL: DETAIL & RIWAYAT SUPPLIER -->
+  <div id="supplierDetailModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="row-between">
+        <h3 style="margin:0;" id="supDetailTitle">Detail Supplier</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal('supplierDetailModal')">Tutup</button>
+      </div>
+      <div id="supDetailBody" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: BAYAR TEMPO SUPPLIER -->
+  <div id="tempoPayModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="row-between">
+        <h3 style="margin:0;">Bayar Hutang Tempo Supplier</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal('tempoPayModal')">Tutup</button>
+      </div>
+      <input type="hidden" id="tempoPoId" />
+      <p id="tempoInfoText" style="font-size:13px; margin:10px 0;"></p>
+      <label>Nominal Bayar (Rp)</label>
+      <div class="row">
+        <input type="number" id="tempoPayInput" min="1" />
+        <button class="btn btn-outline" onclick="fillFullTempo()">Lunas</button>
+      </div>
+      <button class="btn btn-success btn-block" style="margin-top:14px;" onclick="submitTempoPayment()">Simpan Pembayaran</button>
+    </div>
+  </div>
+
+  <!-- MODAL: KERANJANG POS -->
+  <div id="cartModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="row-between">
+        <h3 style="margin:0;">Keranjang Belanja</h3>
+        <div class="row">
+          <button class="btn btn-sm btn-warning" onclick="holdCurrentCart()">⏸ Tahan</button>
+          <button class="btn btn-sm btn-outline" onclick="closeModal('cartModal')">Tutup</button>
+        </div>
+      </div>
+      <div id="cartItemsList" style="margin-top:10px; max-height:42vh; overflow-y:auto;"></div>
+      <div style="border-top:1px solid var(--border); padding-top:10px; margin-top:8px;">
+        <div class="row-between" style="font-size:13px; color:var(--muted);">
+          <span>Subtotal</span>
+          <strong id="cartSubtotal">Rp 0</strong>
+        </div>
+        <div class="row-between" style="margin-top:6px;">
+          <span style="font-size:13px; color:var(--muted);">Diskon (Rp)</span>
+          <input type="number" id="cartDiscount" value="0" min="0" style="width:130px; text-align:right; padding:6px 8px;" oninput="renderCartModal()" />
+        </div>
+        <div class="row-between" style="margin-top:8px; font-size:17px; font-weight:800;">
+          <span>TOTAL</span>
+          <span style="color:var(--primary);" id="cartTotal">Rp 0</span>
+        </div>
+        <div class="grid-2" style="margin-top:12px;">
+          <button class="btn btn-outline" onclick="clearCart(); closeModal('cartModal');">Kosongkan</button>
+          <button class="btn btn-primary" onclick="closeModal('cartModal'); openCheckoutModal();">Lanjut Bayar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CHECKOUT -->
+  <div id="checkoutModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="row-between">
+        <h3 style="margin:0;">Pembayaran</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal('checkoutModal')">Batal</button>
+      </div>
+      <div class="stat-box" style="margin-top:10px; text-align:center;">
+        <div class="stat-label">Total Tagihan</div>
+        <div class="stat-val" style="font-size:22px; color:var(--primary);" id="payTotalDisplay">Rp 0</div>
+      </div>
+
+      <label>Metode Pembayaran</label>
+      <div class="grid-3">
+        <button class="btn btn-primary" id="btnPayCash" onclick="selectPayMethod('cash')">Tunai</button>
+        <button class="btn btn-outline" id="btnPayQris" onclick="selectPayMethod('qris')">QRIS/TF</button>
+        <button class="btn btn-outline" id="btnPayKasbon" onclick="selectPayMethod('kasbon')">Kasbon</button>
+      </div>
+
+      <div id="cashSection">
+        <label>Uang Diterima (Rp)</label>
+        <input type="number" id="payCashAmount" oninput="updateCashChange()" />
+        <div class="grid-3" style="margin-top:8px;">
+          <button class="btn btn-sm btn-outline" onclick="setQuickCash('exact')">Uang Pas</button>
+          <button class="btn btn-sm btn-outline" onclick="setQuickCash(20000)">20.000</button>
+          <button class="btn btn-sm btn-outline" onclick="setQuickCash(50000)">50.000</button>
+          <button class="btn btn-sm btn-outline" onclick="setQuickCash(100000)">100.000</button>
+          <button class="btn btn-sm btn-outline" onclick="addQuickCash(5000)">+5.000</button>
+          <button class="btn btn-sm btn-outline" onclick="addQuickCash(10000)">+10.000</button>
+        </div>
+        <div class="row-between" style="margin-top:10px; font-size:15px; font-weight:700;">
+          <span>Kembalian:</span>
+          <span id="payChangeDisplay" style="color:var(--success);">Rp 0</span>
+        </div>
+      </div>
+
+      <div id="kasbonSection" style="display:none;">
+        <label>Nama Pelanggan (Wajib) *</label>
+        <input type="text" id="payCustomerName" placeholder="Contoh: Bu Siti" />
+        <label>Bayar DP Dulu (Rp) - isi 0 jika hutang penuh</label>
+        <input type="number" id="payDpAmount" value="0" min="0" />
+      </div>
+
+      <div id="nonCashSection" style="display:none; margin-top:10px; font-size:13px; color:var(--muted);">
+        Pastikan pembayaran QRIS / Transfer sudah diterima.
+      </div>
+
+      <label>No. WhatsApp Pembeli (Opsional, buat kirim nota WA)</label>
+      <input type="tel" id="payCustomerWa" placeholder="Contoh: 08123456789" />
+
+      <label>Catatan Struk (Opsional)</label>
+      <input type="text" id="payNote" placeholder="Catatan tambahan..." />
+
+      <button class="btn btn-primary btn-block" style="margin-top:14px; padding:12px;" onclick="completeCheckout()">
+        Selesai & Buat Struk
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: HOLD ORDERS -->
+  <div id="heldModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="row-between">
+        <h3 style="margin:0;">Antrean Ditahan (Hold)</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal('heldModal')">Tutup</button>
+      </div>
+      <div id="heldOrdersList" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: SHIFT KAS -->
+  <div id="shiftModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="row-between">
+        <h3 style="margin:0;" id="shiftModalTitle">Shift Kasir</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal('shiftModal')">Tutup</button>
+      </div>
+      <div id="shiftModalBody" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: STRUK / RECEIPT -->
+  <div id="receiptModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="row-between">
+        <h3 style="margin:0;">Struk Transaksi</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal('receiptModal')">Tutup</button>
+      </div>
+      <div id="printArea" class="receipt-paper w58"></div>
+      <div class="grid-3" style="margin-top:10px;">
+        <button class="btn btn-primary btn-sm" onclick="printCurrentBluetooth()">Bluetooth</button>
+        <button class="btn btn-success btn-sm" onclick="sendCurrentWhatsApp()">Kirim WA</button>
+        <button class="btn btn-outline btn-sm" onclick="window.print()">Print/PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: BAYAR KASBON -->
+  <div id="kasbonPayModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="row-between">
+        <h3 style="margin:0;">Bayar Cicilan Kasbon</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal('kasbonPayModal')">Tutup</button>
+      </div>
+      <input type="hidden" id="kasbonTxId" />
+      <p id="kasbonInfoText" style="font-size:13px; margin:10px 0;"></p>
+      <label>Nominal Bayar (Rp)</label>
+      <div class="row">
+        <input type="number" id="kasbonPayInput" min="1" />
+        <button class="btn btn-outline" onclick="fillFullKasbon()">Lunas</button>
+      </div>
+      <button class="btn btn-success btn-block" style="margin-top:14px;" onclick="submitKasbonPayment()">Simpan Pembayaran</button>
+    </div>
+  </div>
+
+  <!-- MODAL: SCANNER -->
+  <div id="scannerModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="row-between" style="margin-bottom:10px;">
+        <h3 style="margin:0;">Scan Barcode Kamera</h3>
+        <button class="btn btn-sm btn-danger" onclick="closeScanner()">Tutup</button>
+      </div>
+      <video id="scannerVideo" autoplay playsinline muted></video>
+      <p id="scannerStatus" style="font-size:12px; color:var(--muted); text-align:center; margin-top:8px;">
+        Arahkan kamera ke barcode barang...
+      </p>
+    </div>
+  </div>
+
+  <!-- MODAL: PIN OWNER -->
+  <div id="pinModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="row-between">
+        <h3 style="margin:0;">Masukkan PIN Owner</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal('pinModal')">Batal</button>
+      </div>
+      <label>PIN Keamanan</label>
+      <input type="password" id="pinInput" inputmode="numeric" maxlength="6" placeholder="Masukkan PIN..." />
+      <p id="pinError" style="color:var(--danger); font-size:12px; display:none; margin:6px 0 0 0;">PIN salah!</p>
+      <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="verifyPin()">Buka Akses Owner</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ONBOARDING SETUP TOKO -->
+  <div id="onboardingModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 style="margin:0 0 6px 0;">Selamat Datang! Setup Toko Anda</h3>
+      <p style="font-size:12px;color:var(--muted);margin:0 0 10px 0;">Lengkapi profil toko untuk struk dan ikon aplikasi. Data tersimpan 100% offline.</p>
+      <label>Nama Toko *</label>
+      <input type="text" id="onbStoreName" placeholder="Contoh: Toko Berkah Jaya" />
+      <label>Alamat Toko</label>
+      <input type="text" id="onbAddress" placeholder="Contoh: Jl. Merdeka No. 10" />
+      <label>No. HP / WhatsApp</label>
+      <input type="text" id="onbPhone" placeholder="Contoh: 08123456789" />
+      <label>Nama Kasir Default</label>
+      <input type="text" id="onbCashierName" placeholder="Contoh: Kasir 1" />
+      <label>Upload Logo Toko (Opsional)</label>
+      <div class="row" style="gap:8px;align-items:center;margin-bottom:8px;">
+        <img id="onbLogoPreview" src="" alt="" style="width:44px;height:44px;border-radius:8px;object-fit:cover;display:none;border:1px solid var(--border);" />
+        <input type="file" id="onbLogoInput" accept="image/*" onchange="handleLogoUpload(event, 'onboarding')" />
+        <button type="button" class="btn btn-sm btn-outline" onclick="clearLogo('onboarding')">Hapus</button>
+      </div>
+      <div class="grid-2" style="margin-top:12px;">
+        <button type="button" class="btn btn-outline" onclick="skipOnboarding()">Lewati Dulu</button>
+        <button type="button" class="btn btn-primary" onclick="saveOnboarding()">Simpan &amp; Mulai</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app-core.js"></script>
+  <script src="./app-features.js"></script>
+</body>
+</html>
