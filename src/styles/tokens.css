@@ -1,0 +1,31 @@
+/* tokens.css — NEXORA Premium Futuristic Design Tokens */
+:root {
+  --bg: #06141F;
+  --panel: #0B2233;
+  --panel-2: #0E2D42;
+  --primary: #19E3D0;
+  --secondary: #00C9DF;
+  --border: #28536A;
+  --text: #EFFAFF;
+  --muted: #8FB3C9;
+  --danger: #FF5964;
+  --warning: #FFD84D;
+  --success: #22E6A7;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-glow: 0 0 18px rgba(25, 227, 208, 0.16);
+  --font-sans: 'Manrope', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body.light-theme {
+  --bg: #F0FDFA;
+  --panel: #FFFFFF;
+  --panel-2: #F8FAFC;
+  --primary: #0D9488;
+  --secondary: #0891B2;
+  --border: rgba(13, 148, 136, 0.22);
+  --text: #0F172A;
+  --muted: #64748B;
+  --shadow-glow: 0 4px 18px rgba(13, 148, 136, 0.08);
+}
