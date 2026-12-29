@@ -6,6 +6,9 @@ import './styles/components.css';
 import { db, initDefaultAccounts } from './core/db.js';
 import { hashPin, verifyPinHash, canAccess } from './core/auth.js';
 import { registerRoute, navigate } from './core/router.js';
+import { recordStockMove } from './services/inventory.service.js';
+import { completeSaleAtomic, voidSaleAtomic } from './services/sales.service.js';
+import { getSummaryMetrics } from './services/reports.service.js';
 
 export async function bootstrapNexora() {
   await initDefaultAccounts();
@@ -19,5 +22,11 @@ window.NEXORA = {
   canAccess,
   registerRoute,
   navigate,
-  bootstrapNexora
+  bootstrapNexora,
+  services: {
+    recordStockMove,
+    completeSaleAtomic,
+    voidSaleAtomic,
+    getSummaryMetrics
+  }
 };
