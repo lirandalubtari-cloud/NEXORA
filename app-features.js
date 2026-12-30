@@ -77,18 +77,60 @@ function renderDashboard() {
   document.getElementById('dashKasbon').textContent = formatRp(kasbonTotal);
   document.getElementById('dashTempoTotal').textContent = formatRp(tempoTotal);
 
-  // 7-day chart
+  // Dashboard Omzet chart (1d / 7d / 1m / 1y)
   const chartEl = document.getElementById('dashChart');
+  const range = document.getElementById('dashChartRange')?.value || '7d';
+  const titleEl = document.getElementById('dashChartTitle');
+  const rangeTitles = { '1d': 'Grafik Omzet Hari Ini', '7d': 'Grafik Omzet 7 Hari Terakhir', '1m': 'Grafik Omzet 1 Bulan Terakhir', '1y': 'Grafik Omzet 1 Tahun Terakhir' };
+  if (titleEl) titleEl.textContent = rangeTitles[range] || rangeTitles['7d'];
   const days = [];
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date();
-    d.setDate(d.getDate() - i);
-    const key = d.toISOString().slice(0, 10);
-    const label = d.toLocaleDateString('id-ID', { weekday: 'short' });
-    const val = state.transactions
-      .filter(t => (t.date || '').slice(0, 10) === key)
-      .reduce((s, t) => s + (t.total || 0), 0);
-    days.push({ label, val });
+  if (range === '1d') {
+    const todayKey = new Date().toISOString().slice(0, 10);
+    const todayTx = state.transactions.filter(t => (t.date || '').slice(0, 10) === todayKey);
+    for (let b = 0; b < 6; b++) {
+      const hStart = b * 4, hEnd = hStart + 4;
+      const label = `${String(hStart).padStart(2, '0')}-${String(hEnd).padStart(2, '0')}`;
+      const val = todayTx.filter(t => {
+        const hr = new Date(t.date).getHours();
+        return hr >= hStart && hr < hEnd;
+      }).reduce((s, t) => s + (t.total || 0), 0);
+      days.push({ label, val });
+    }
+  } else if (range === '1m') {
+    for (let w = 5; w >= 0; w--) {
+      const endD = new Date(); endD.setDate(endD.getDate() - w * 5);
+      const startD = new Date(endD); startD.setDate(startD.getDate() - 4);
+      const sKey = startD.toISOString().slice(0, 10);
+      const eKey = endD.toISOString().slice(0, 10);
+      const label = `${startD.getDate()}/${startD.getMonth() + 1}`;
+      const val = state.transactions.filter(t => {
+        const k = (t.date || '').slice(0, 10);
+        return k >= sKey && k <= eKey;
+      }).reduce((s, t) => s + (t.total || 0), 0);
+      days.push({ label, val });
+    }
+  } else if (range === '1y') {
+    const now = new Date();
+    for (let m = 11; m >= 0; m--) {
+      const d = new Date(now.getFullYear(), now.getMonth() - m, 1);
+      const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      const label = d.toLocaleDateString('id-ID', { month: 'short' });
+      const val = state.transactions
+        .filter(t => (t.date || '').slice(0, 7) === ym)
+        .reduce((s, t) => s + (t.total || 0), 0);
+      days.push({ label, val });
+    }
+  } else {
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      const key = d.toISOString().slice(0, 10);
+      const label = d.toLocaleDateString('id-ID', { weekday: 'short' });
+      const val = state.transactions
+        .filter(t => (t.date || '').slice(0, 10) === key)
+        .reduce((s, t) => s + (t.total || 0), 0);
+      days.push({ label, val });
+    }
   }
   const maxVal = Math.max(40000, ...days.map(d => d.val));
   chartEl.innerHTML = `<div style="display:flex;gap:8px;align-items:flex-end;height:120px;width:100%;grid-column:1/-1;">
@@ -97,7 +139,7 @@ function renderDashboard() {
       <span>${Math.round(maxVal * 0.5).toLocaleString('id-ID')}</span>
       <span>0</span>
     </div>
-    <div style="flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:90px;background:repeating-linear-gradient(to top,rgba(0,229,195,0.12) 0,rgba(0,229,195,0.12) 1px,transparent 1px,transparent 30px);">
+    <div style="flex:1;display:grid;grid-template-columns:repeat(${days.length},1fr);gap:8px;align-items:end;height:90px;background:repeating-linear-gradient(to top,rgba(0,229,195,0.12) 0,rgba(0,229,195,0.12) 1px,transparent 1px,transparent 30px);">
       ${days.map(d => {
         const h = Math.max(6, Math.round((d.val / maxVal) * 75));
         return `<div class="chart-col" title="${formatRp(d.val)}">
@@ -291,6 +333,15 @@ function switchBarangSub(sub) {
   if (sub === 'belanja') renderPurchasesList();
   if (sub === 'supplier') renderSuppliersList();
   if (sub === 'lain') { renderCategoriesList(); renderMutationsList(); renderShiftsList(); }
+  document.querySelectorAll('.side-nav-item').forEach(b => {
+    const oc = b.getAttribute('onclick') || '';
+    if (oc.includes("switchPage('barang')") || oc.includes("switchBarangSub(")) {
+      const isActive = sub === 'barang'
+        ? (oc.includes("switchBarangSub('barang')") || oc.includes("switchBarangSub('list')") || (oc.includes("switchPage('barang')") && !oc.includes("switchBarangSub(")))
+        : oc.includes(`switchBarangSub('${sub}')`);
+      b.classList.toggle('active', isActive);
+    }
+  });
 }
 
 function seedDemoProductsIfEmpty() {
@@ -1163,7 +1214,7 @@ function togglePosDrawer() {
   const arrow = document.getElementById('posDrawerArrow');
   if (!panel) return;
   const collapsed = panel.classList.toggle('collapsed');
-  if (arrow) arrow.textContent = collapsed ? '▲ Panel Kasir' : '▼ Panel Kasir';
+  if (arrow) arrow.innerHTML = collapsed ? '&#9650; Panel Kasir' : '&#9660; Panel Kasir';
 }
 
 function getInlineTotals() {
@@ -1768,7 +1819,7 @@ function saveSettings() {
 
 // ================= ONBOARDING & LOGO =================
 function updateHeaderBrand() {
-  const storeName = state.settings.storeName || 'Toko Kasir Offline';
+  const storeName = (state.settings.storeName && state.settings.storeName !== 'Toko Kasir Offline') ? state.settings.storeName : 'NEXORA';
   const hdr = document.getElementById('headerStoreName');
   if (hdr) hdr.textContent = storeName;
   const sbTitle = document.getElementById('sidebarBrandTitle');
@@ -2113,10 +2164,15 @@ function renderKasBankPage() {
   `).join('') || '<div style="text-align:center;color:var(--muted);font-size:12px;padding:16px 0;">Belum ada mutasi kas manual.</div>';
 }
 
+function formatRibuanInput(el) {
+  const raw = String(el.value || '').replace(/\D/g, '');
+  el.value = raw ? Number(raw).toLocaleString('id-ID') : '';
+}
+
 function saveManualCash() {
   if (!Array.isArray(state.manualCash)) state.manualCash = [];
   const type = document.getElementById('kbManualType').value;
-  const amount = Number(document.getElementById('kbManualAmt').value) || 0;
+  const amount = Number(String(document.getElementById('kbManualAmt').value || '').replace(/\D/g, '')) || 0;
   const note = document.getElementById('kbManualNote').value.trim();
   if (amount <= 0) return showToast('Nominal harus lebih dari 0');
   state.manualCash.unshift({ id: uid('kb'), date: nowISO(), type, amount, note });

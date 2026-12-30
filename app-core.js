@@ -7,7 +7,7 @@ const IDB_STORE = 'state';
 function defaultState() {
   return {
     settings: {
-      storeName: 'Toko Kasir Offline',
+      storeName: 'NEXORA',
       phone: '0812-0000-0000',
       address: 'Jl. Contoh No. 123',
       cashierName: 'Kasir 1',
