@@ -1,0 +1,133 @@
+PROMPT ANTIGRAVITY — REDESIGN HALAMAN PEMBELIAN STOK / PURCHASE ORDER
+NEXORA | LIGHT MODE + DARK MODE
+
+Saya memberikan screenshot halaman Purchase Order dalam Light Mode dan Dark Mode serta ZIP NEXORA_Purchase_Order_Design_Kit_v1.0.
+
+TUJUAN
+Redesign halaman Pembelian Stok menjadi halaman pengadaan retail premium, informatif, dan responsif untuk Android, tablet, dan desktop. Jangan hanya mengganti warna CSS.
+
+AUDIT SEBELUM CODING
+1. Audit struktur proyek dan temukan halaman Purchase Order yang benar.
+2. Identifikasi data PO, supplier, tanggal, item, total, status pembayaran, dan detail penerimaan barang.
+3. Identifikasi fungsi Buat PO, lihat detail, edit, hapus, cetak, pembayaran, dan penerimaan barang jika tersedia.
+4. Identifikasi sumber data, validasi, modal, event handler, dan relasi ke stok/supplier.
+5. Buat backup/Git checkpoint sebelum mengubah file.
+6. Jangan menebak nama file, struktur data, atau API.
+
+REDESIGN HALAMAN
+A. HEADER / HERO
+- Judul Pembelian Stok (Purchase Order).
+- Deskripsi singkat pengelolaan pengadaan dan penerimaan barang.
+- Tombol + Buat PO yang menonjol.
+
+B. RINGKASAN KPI
+Jika datanya tersedia, tampilkan:
+- Total PO.
+- Lunas.
+- Belum Lunas.
+- Total Item.
+- Total Pembelian.
+Semua angka harus dihitung dari data existing, bukan dummy. Jika suatu metrik tidak tersedia atau definisinya belum ada, jangan mengarangnya.
+
+C. FILTER DAN PENCARIAN
+- Filter Semua.
+- Filter Lunas.
+- Filter Belum Lunas.
+- Search berdasarkan nomor PO, supplier, atau keterangan jika field tersedia.
+- Filter tanggal/status bila fungsi datanya tersedia.
+
+D. DAFTAR PURCHASE ORDER
+Tampilkan informasi yang memang tersedia:
+- Nomor PO.
+- Supplier.
+- Tanggal.
+- Jumlah item.
+- Total.
+- Status pembayaran.
+- Aksi yang benar-benar didukung aplikasi.
+
+Gunakan badge status yang mudah dibedakan:
+Lunas, Belum Lunas, atau status existing lainnya.
+
+E. DETAIL PO
+Saat PO dibuka, detail harus mudah dibaca:
+- Informasi supplier.
+- Daftar barang.
+- Kuantitas dan harga.
+- Subtotal/total.
+- Status pembayaran.
+- Informasi penerimaan barang jika fitur tersedia.
+
+Jangan membuat fitur baru yang tidak ada pada aplikasi tanpa meminta persetujuan.
+
+LIGHT MODE
+- Background putih/off-white.
+- Surface putih.
+- Teks gelap.
+- Border lembut.
+- Aksen merah/coral.
+- Status lunas hijau.
+- Belum lunas amber/oranye.
+- Shadow tipis.
+
+DARK MODE
+- Background navy gelap.
+- Surface navy berlapis.
+- Aksen cyan/teal.
+- Teks terang.
+- Status tetap menggunakan warna semantik.
+- Glow minimal.
+
+ASSET WAJIB
+Gunakan:
+- css/theme-light.css
+- css/theme-dark.css
+- css/purchase-order-layout.css
+- assets/icons/*.svg
+- assets/background/*.svg
+
+Periksa setiap SVG dan pastikan benar-benar tampil. Buat pemetaan ikon ke komponen. Jangan mengabaikan ikon atau menggantinya dengan emoji/ikon generik. Gunakan theme manager existing; jangan membuat toggle tema kedua.
+
+RESPONSIVE
+Uji 360px, 390px, 768px, dan 1366px.
+- Tidak boleh ada horizontal overflow.
+- Tap target minimal 44x44 CSS px.
+- Pada Android, daftar PO berubah menjadi kartu responsif, bukan tabel yang dipaksakan menyempit.
+- Pada desktop, tabel dapat digunakan jika seluruh kolom terbaca.
+- Jangan mengandalkan browser zoom 67%.
+
+BATASAN BUSINESS LOGIC
+JANGAN mengubah database/schema, model PO, relasi supplier, item PO, kuantitas, harga, total, status pembayaran, proses pelunasan, penerimaan barang, mutasi stok, atau event handler bisnis existing.
+Jangan mengganti data asli dengan dummy.
+Jangan mengubah status PO secara otomatis.
+Jangan membuat transaksi pembayaran atau penerimaan stok palsu.
+Markup/CSS boleh dibangun ulang selama binding data dan fungsi lama tetap berjalan.
+
+PENGUJIAN
+Tes:
+- Buat PO.
+- Buka detail PO.
+- Edit/hapus jika tersedia.
+- Cetak jika tersedia.
+- Filter status.
+- Search.
+- Pembayaran/pelunasan jika tersedia.
+- Penerimaan barang jika tersedia.
+- Pengaruh penerimaan pada stok sesuai logic existing.
+- Light/Dark toggle.
+- Responsive viewport.
+- Console error dan horizontal overflow.
+
+Jangan melakukan aksi destruktif pada data produksi. Gunakan data uji/copy bila perlu.
+
+OUTPUT
+Laporkan:
+1. File yang diubah.
+2. Komponen yang dibangun ulang.
+3. Ikon SVG yang benar-benar digunakan.
+4. Backup/checkpoint.
+5. Hasil pengujian.
+6. Screenshot Light Mode.
+7. Screenshot Dark Mode.
+
+JANGAN lanjut ke halaman lain sebelum saya review hasilnya.

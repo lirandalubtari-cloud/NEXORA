@@ -1,0 +1,42 @@
+
+.nx-kasbank{background:var(--kb-bg);color:var(--kb-text);min-height:100dvh}
+.nx-kasbank__main{max-width:1580px;margin:auto;padding:18px 20px 28px}
+.nx-kasbank__hero{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border:1px solid var(--kb-border);border-radius:18px;background:var(--kb-surface)}
+.nx-kasbank__heading{display:flex;align-items:center;gap:13px;min-width:0}
+.nx-kasbank__hero-icon{width:50px;height:50px;display:grid;place-items:center;border-radius:15px;background:var(--kb-soft);color:var(--kb-primary);flex:none}
+.nx-kasbank__title{font-size:clamp(21px,2vw,28px);font-weight:800;margin:0;line-height:1.2}
+.nx-kasbank__subtitle{font-size:13px;color:var(--kb-muted);margin-top:5px}
+.nx-kasbank__actions{display:flex;gap:9px;flex-wrap:wrap}
+.nx-kasbank__actions button{min-height:42px}
+.nx-kasbank__kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.nx-kasbank__kpi{display:flex;align-items:center;gap:12px;padding:15px;min-width:0;border:1px solid var(--kb-border);border-radius:16px;background:var(--kb-surface)}
+.nx-kasbank__kpi-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--kb-soft);color:var(--kb-primary);flex:none}
+.nx-kasbank__kpi-label{font-size:12px;color:var(--kb-muted)}
+.nx-kasbank__kpi-value{font-size:clamp(18px,1.7vw,24px);font-weight:850;margin-top:3px;overflow-wrap:anywhere}
+.nx-kasbank__kpi-note{font-size:11px;color:var(--kb-muted);margin-top:3px}
+.nx-kasbank__workspace{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr) minmax(270px,.85fr);gap:13px;margin-top:14px;align-items:stretch}
+.nx-kasbank__panel{min-width:0;padding:16px;border:1px solid var(--kb-border);border-radius:17px;background:var(--kb-surface)}
+.nx-kasbank__panel-title{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:800;margin:0 0 14px}
+.nx-kasbank__form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nx-kasbank__field{min-width:0}
+.nx-kasbank__field--wide{grid-column:1/-1}
+.nx-kasbank__field label{display:block;font-size:12px;font-weight:650;margin:0 0 6px}
+.nx-kasbank__field input,.nx-kasbank__field select,.nx-kasbank__field textarea{width:100%;min-height:44px;border:1px solid var(--kb-border);border-radius:11px;background:var(--kb-bg);color:var(--kb-text);padding:10px 12px;box-sizing:border-box}
+.nx-kasbank__field textarea{min-height:76px;resize:vertical}
+.nx-kasbank__save{width:100%;min-height:46px;margin-top:11px;border:0;border-radius:12px;background:var(--kb-primary);color:#fff;font-weight:800}
+.nx-kasbank__history-list{display:flex;flex-direction:column;gap:0}
+.nx-kasbank__history-item{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--kb-border)}
+.nx-kasbank__history-item:last-child{border-bottom:0}
+.nx-kasbank__movement-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--kb-soft)}
+.nx-kasbank__amount{font-weight:800;white-space:nowrap}
+.nx-kasbank__amount--in{color:var(--kb-in)}
+.nx-kasbank__amount--out{color:var(--kb-out)}
+.nx-kasbank__muted{font-size:11px;color:var(--kb-muted);margin-top:3px}
+.nx-kasbank__chart{width:100%;min-height:230px}
+.nx-kasbank__below{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:13px;margin-top:13px}
+.nx-kasbank__table-wrap{overflow-x:auto}
+.nx-kasbank__table{width:100%;border-collapse:collapse;font-size:13px}
+.nx-kasbank__table th,.nx-kasbank__table td{padding:11px 9px;border-bottom:1px solid var(--kb-border);text-align:left;white-space:nowrap}
+.nx-kasbank__table th{font-size:11px;color:var(--kb-muted);text-transform:uppercase}
+@media(max-width:1050px){.nx-kasbank__workspace{grid-template-columns:1fr 1fr}.nx-kasbank__workspace .nx-kasbank__history{grid-column:1/-1}.nx-kasbank__kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.nx-kasbank__main{padding:10px}.nx-kasbank__hero{align-items:flex-start;flex-direction:column;padding:14px}.nx-kasbank__actions{width:100%}.nx-kasbank__actions button{flex:1}.nx-kasbank__kpis{gap:8px}.nx-kasbank__kpi{padding:10px;gap:8px}.nx-kasbank__kpi-icon{width:36px;height:36px}.nx-kasbank__kpi-value{font-size:16px}.nx-kasbank__workspace,.nx-kasbank__below{grid-template-columns:1fr}.nx-kasbank__workspace .nx-kasbank__history{grid-column:auto}.nx-kasbank__form-grid{grid-template-columns:1fr}.nx-kasbank__field--wide{grid-column:auto}.nx-kasbank__history-item{grid-template-columns:34px minmax(0,1fr) auto;gap:8px}.nx-kasbank__amount{font-size:12px}}

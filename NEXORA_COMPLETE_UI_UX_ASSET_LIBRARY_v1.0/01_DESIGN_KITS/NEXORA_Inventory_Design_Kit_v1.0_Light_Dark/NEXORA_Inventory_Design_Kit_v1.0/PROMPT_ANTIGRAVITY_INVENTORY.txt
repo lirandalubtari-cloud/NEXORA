@@ -1,0 +1,41 @@
+PROMPT ANTIGRAVITY — REDESIGN HALAMAN PRODUK & STOK NEXORA (LIGHT + DARK)
+
+Saya memberikan dua screenshot halaman Produk/Stok: Light Mode dan Dark Mode, serta ZIP NEXORA_Inventory_Design_Kit_v1.0.
+
+TUJUAN
+Redesign halaman Produk & Stok menjadi UI inventory retail premium, modern, rapi, responsif, dan nyaman di Android/tablet/desktop. Jangan hanya mengganti warna CSS atau mempertahankan layout lama tanpa perbaikan.
+
+AUDIT SEBELUM CODING
+- Audit struktur proyek dan identifikasi halaman Produk/Stok yang benar.
+- Identifikasi tab Stok, Belanja, Mutasi/Kat.
+- Identifikasi search, barcode scan, filter kategori, daftar produk, tombol Baru, Stok, Edit, Hapus.
+- Identifikasi data produk: nama, foto, kategori, SKU bila ada, stok, satuan, harga jual, harga beli.
+- Identifikasi modal, validasi, event handler, sumber data, dan aturan stok.
+- Buat backup/Git checkpoint. Jangan menebak nama file/API.
+
+REDESIGN
+1. Header aplikasi: menu, identitas, notifikasi jika ada, theme toggle.
+2. Subnav: Stok (jumlah barang), Belanja, Mutasi/Kat; segmented tabs jelas.
+3. Toolbar: search produk/barcode, tombol scan jika tersedia, tombol + Baru.
+4. Filter kategori: Semua Kategori, Makanan, Minuman, Sembako, ATK, Lainnya. Gunakan kategori dinamis dari data existing.
+5. Daftar produk: tampilkan foto/thumbnail jika tersedia, nama, SKU bila ada, kategori, stok + satuan, harga jual, harga beli, aksi Stok/Edit/Hapus.
+6. Android: ubah tabel lebar menjadi product rows/cards bertingkat yang tetap menampilkan informasi penting dan aksi mudah dijangkau.
+7. Penanda stok rendah hanya jika threshold existing tersedia. Jangan menciptakan aturan baru.
+
+LIGHT: putih/off-white, surface putih, teks gelap, border lembut, shadow ringan, aksen merah/coral.
+DARK: navy gelap berlapis, aksen cyan/teal, teks terang, glow minimal.
+
+ASSET WAJIB
+Gunakan css/theme-light.css, css/theme-dark.css, css/inventory-layout.css, assets/icons/*.svg, assets/background/*.svg. Periksa SVG dan pastikan benar-benar tampil. Buat pemetaan ikon ke komponen. Jangan mengabaikan ikon atau menggantinya dengan emoji/ikon generik. Gunakan theme manager existing bila tersedia.
+
+RESPONSIVE
+Uji 360px, 390px, 768px, 1366px. Tidak ada horizontal overflow. Tap target minimal 44x44 CSS px. Android memakai card/list responsif; tablet dan desktop memanfaatkan ruang secara proporsional. Jangan mengandalkan zoom 67%.
+
+BATASAN LOGIC
+Jangan mengubah database/schema, model produk, foto, SKU, kategori, stok, satuan, harga jual/beli, aturan penyesuaian stok, mutasi, pembelian, validasi, atau event handler bisnis. Jangan mengganti data asli dengan dummy. Jangan menghapus aksi Stok/Edit/Hapus. Markup/CSS boleh dibangun ulang selama binding dan fungsi lama tetap bekerja.
+
+PENGUJIAN
+Tes search, scan jika tersedia, filter kategori, Baru, Edit, Hapus, penyesuaian stok, Belanja, Mutasi/Kat, theme toggle, responsive, console error, dan overflow. Jangan jalankan aksi destruktif pada data produksi.
+
+OUTPUT
+Laporkan file yang diubah, komponen yang dibangun ulang, ikon SVG yang benar-benar dipakai, backup/checkpoint, hasil tes, dan screenshot kedua mode. Jangan lanjut ke halaman lain sebelum saya review.

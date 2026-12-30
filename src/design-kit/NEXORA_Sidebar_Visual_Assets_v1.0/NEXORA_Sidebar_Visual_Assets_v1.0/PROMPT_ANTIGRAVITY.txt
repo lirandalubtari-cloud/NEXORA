@@ -1,0 +1,14 @@
+REDESIGN GLOBAL SIDEBAR NEXORA BY AXIRON
+
+Gunakan aset dalam ZIP ini secara langsung, bukan sekadar inspirasi.
+1. Terapkan css/nexora-sidebar.css.
+2. Gunakan ikon SVG dari folder icons untuk sembilan menu: Dashboard, Penjualan (POS), Produk & Stok, Pembelian (PO), Pelanggan, Supplier, Laporan, Kas & Bank, Pengaturan.
+3. Gunakan background Light/Dark dari folder backgrounds.
+4. Brand header: logo NEXORA, Toko Kasir Offline, Retail Lite (Offline), edition pill.
+5. Setiap menu: icon tile 36px, label, tinggi 48px, radius 13px, hover transition, active gradient dan indikator kiri.
+6. Offline status: panel khusus di bawah dengan dot hijau, teks Mode Offline, keterangan operasi lokal.
+7. Footer: NEXORA by AXIRON dan versi aplikasi jika tersedia.
+8. Light: warm white, merah, soft pink, wave bawah. Dark: deep navy, teal/cyan, restrained glow, wave bawah.
+9. Desktop 260–280px; Android gunakan drawer existing, lebar maksimum 86vw, target sentuh minimal 44px.
+10. Pertahankan seluruh routing, click handler, active state, drawer behavior, theme switcher, offline detection, logo resmi dan versi. Jangan hardcode status. Jangan membuat navigasi duplikat.
+11. Tes seluruh sembilan menu, kedua tema, desktop/tablet/Android. Kembalikan screenshot dan daftar file berubah.

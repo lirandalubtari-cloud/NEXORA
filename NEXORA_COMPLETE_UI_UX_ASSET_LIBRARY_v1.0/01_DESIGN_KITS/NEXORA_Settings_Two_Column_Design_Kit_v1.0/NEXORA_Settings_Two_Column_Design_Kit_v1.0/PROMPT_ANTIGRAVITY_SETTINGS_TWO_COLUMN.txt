@@ -1,0 +1,210 @@
+NEXORA BY AXIRON — PENGATURAN APLIKASI
+UI/UX REDESIGN SPECIFICATION v1.0
+FOCUS: TWO-COLUMN DESKTOP LAYOUT, SHORTER PAGE
+
+TUJUAN UTAMA
+Halaman Pengaturan saat ini terlalu panjang karena semua section ditumpuk vertikal. Ubah menjadi layout dua kolom kiri-kanan pada desktop/tablet lebar agar pengguna tidak perlu scroll terlalu jauh. Tetap responsif untuk Android. Pertahankan seluruh fungsi dan data existing.
+
+WAJIB DIBACA
+- Gunakan screenshot Light dan Dark yang disediakan.
+- Gunakan REFERENCE_SETTINGS_LIGHT_DARK.png sebagai arah visual/layout.
+- Gunakan CSS dan SVG dalam folder ZIP.
+- Mockup adalah referensi komposisi, bukan sumber data.
+- Jangan mengubah fitur atau business logic tanpa alasan dan persetujuan.
+
+1. PAGE HEADER
+Buat intro ringkas:
+- Ikon Settings dalam tile.
+- Judul “Pengaturan Aplikasi”.
+- Subtitle “Atur keamanan kasir, printer, struk, data, dan backup aplikasi.”
+Jangan membuat header global kedua. Header utama aplikasi tetap gunakan yang existing.
+
+2. LAYOUT DESKTOP — DUA KOLOM
+Gunakan grid dua kolom dengan lebar seimbang (1fr 1fr), gap 14–16px, align-items:start.
+Kolom kiri berisi:
+A. Keamanan & Akses Kasir
+B. Identitas Toko (Struk / Invoice)
+C. Logo & Font Struk
+
+Kolom kanan berisi:
+D. Printer Thermal (Bluetooth)
+E. Pengaturan Struk
+F. Live Preview Struk
+
+Bagian bawah setelah dua kolom:
+G. Database & Master Data
+H. Backup & Restore (Offline)
+
+Jangan menumpuk semua kartu satu per satu dalam satu kolom.
+Jangan membuat setiap input menjadi card sendiri.
+Gunakan satu card per kelompok fungsi.
+
+3. CARD A — KEAMANAN & AKSES KASIR
+- Heading dengan ikon shield.
+- Toggle “Izinkan jual saat stok 0 (boleh minus)”.
+- Toggle “Aktifkan kunci PIN mode karyawan”.
+- Field PIN Owner 4–6 angka dengan input type password.
+- Tambahkan tombol show/hide PIN jika aman dan sesuai pola existing.
+- Susun toggle sebagai baris horizontal: label di kiri, switch di kanan.
+- Jangan tampilkan PIN asli di teks atau log.
+
+4. CARD B — IDENTITAS TOKO
+- Heading dengan ikon toko.
+- Nama Toko.
+- Alamat Toko.
+- No. HP / WhatsApp.
+- Desktop: dua field pendek boleh berdampingan; alamat dan nama toko full width jika perlu.
+- Mobile: satu kolom.
+- Jangan mengubah nilai setting existing.
+
+5. CARD C — LOGO & FONT STRUK
+- Upload Logo Toko (opsional).
+- Preview thumbnail logo jika file sudah dipilih.
+- Tombol Hapus harus tetap meminta konfirmasi jika menghapus logo tersimpan.
+- Pilihan Font Struk.
+- Upload Font Kustom.
+- Tampilkan status file dengan ringkas.
+- Jangan tampilkan input file browser yang terlalu besar; bungkus dengan tombol pilih file yang aksesibel bila implementasi memungkinkan.
+
+6. CARD D — PRINTER THERMAL BLUETOOTH
+- Heading dengan ikon printer.
+- Status koneksi sebagai badge yang mudah terlihat.
+- Tombol utama “Hubungkan Printer”.
+- Tombol sekunder “Tes Cetak”.
+- Tombol utama dan sekunder berdampingan di desktop.
+- Di layar sempit, susun vertikal.
+- Jangan mengubah protokol koneksi, permission, atau fungsi Bluetooth existing.
+- Jangan tampilkan status “Terhubung” sebelum koneksi berhasil dikonfirmasi.
+
+7. CARD E — PENGATURAN STRUK
+- Ukuran Kertas dan Model Struk berdampingan.
+- Toggle:
+  * Tampilkan Logo di Struk
+  * Tampilkan Header Toko
+  * Tampilkan Nama Kasir
+  * Tampilkan Barcode Barang
+  * Tampilkan Diskon
+  * Tampilkan Status (Lunas/Kasbon)
+  * Tampilkan Catatan Kaki
+- Setiap opsi satu baris: label kiri, switch kanan.
+- Jarak antarbaris konsisten.
+- Gunakan switch, bukan checkbox browser default yang besar/kaku.
+- Pastikan semua switch terhubung ke setting existing.
+
+8. CARD F — LIVE PREVIEW STRUK
+- Buat preview thermal yang proporsional dan realistis.
+- Kertas putih/ivory dengan teks hitam, terlepas dari tema aplikasi.
+- Tampilkan preview berdasarkan setting aktual yang sedang diedit.
+- Jangan membuat transaksi palsu permanen.
+- Jika perlu contoh data preview, tandai sebagai PREVIEW dan jangan simpan ke database.
+- Preview bisa dibuka lebih besar lewat modal bila berguna.
+- Jangan tampilkan kotak putih kosong tanpa konten.
+
+9. CARD G — DATABASE & MASTER DATA
+- Tampilkan empat statistik ringkas:
+  Total Barang, Total Supplier, Nota Belanja, Transaksi Struk.
+- Angka harus mengambil data existing.
+- Gunakan metric tiles compact, empat kolom jika cukup lebar atau dua kolom pada layar kecil.
+- Tombol Kelola Supplier dan Kelola Barang berdampingan.
+- Jangan menambah angka dummy.
+
+10. CARD H — BACKUP & RESTORE OFFLINE
+- Backup JSON dan Restore JSON berdampingan.
+- Export Daftar Barang CSV full-width atau berdampingan sesuai ruang.
+- Tombol Restore harus mempertahankan konfirmasi dan validasi existing.
+- Jangan menghapus atau menimpa data tanpa konfirmasi eksplisit.
+- Pertahankan format backup yang kompatibel dengan versi existing.
+- Jangan mengubah skema backup tanpa persetujuan.
+
+11. SAVE ACTION
+- Satu tombol “Simpan Semua Pengaturan”.
+- Letakkan setelah seluruh kelompok pengaturan.
+- Desktop: full-width pada area konten.
+- Mobile: boleh sticky di bawah, tetapi jangan menutupi input atau footer.
+- Tampilkan indikator perubahan belum disimpan bila dapat diterapkan tanpa mengubah alur existing.
+- Berikan feedback sukses/gagal.
+
+12. VISUAL SYSTEM
+LIGHT:
+- Background #F4F6F9.
+- Card putih.
+- Accent merah #D7192D.
+- Border pink-grey tipis.
+- Text navy gelap.
+- Shadow sangat halus.
+
+DARK:
+- Background #06131D.
+- Card #0A1D29.
+- Accent teal #12CFC2.
+- Border teal transparan.
+- Text #EAF8F8.
+- Glow tipis saja, jangan berlebihan.
+
+Gunakan radius 14–16px, padding 14–16px, judul card 15–16px, label 12–13px.
+Ikon gunakan SVG dari assets/icons, bukan emoji dan bukan karakter unicode.
+Jangan membuat tombol kecil yang sulit disentuh.
+Kedua tema harus memiliki layout yang identik.
+
+13. RESPONSIVE
+Desktop >= 1000px:
+- Dua kolom.
+- Card kiri dan kanan sesuai pembagian di atas.
+- Database dan Backup di bagian bawah dengan komposisi ringkas.
+
+Tablet 700–999px:
+- Tetap dua kolom jika isi cukup.
+- Jika terlalu sempit, pindah ke satu kolom tanpa overflow.
+- Field dalam card dapat berubah menjadi satu kolom.
+
+Android <= 600px:
+- Satu kolom.
+- Input dan tombol lebar penuh.
+- Switch tetap di kanan.
+- Font minimal nyaman dibaca.
+- Tidak ada horizontal scroll.
+- Tidak ada sticky save bar menutupi form.
+- Kelompokkan card agar pengguna mudah memahami bagian pengaturan.
+
+14. IMPLEMENTATION GUARDRAILS
+Sebelum mengedit:
+- Temukan seluruh handler dan state untuk setiap setting.
+- Buat backup/Git checkpoint.
+- Catat key localStorage/IndexedDB yang digunakan.
+- Petakan semua tombol ke fungsi existing.
+
+Dilarang:
+- Menghapus setting yang ada.
+- Mengganti nama key penyimpanan tanpa migrasi yang disetujui.
+- Mengubah perilaku printer Bluetooth.
+- Mengubah format backup/restore.
+- Mengubah data toko atau PIN.
+- Mengubah perhitungan database metrics.
+- Menambah dummy data permanen.
+- Membuat tombol dekoratif yang tidak berfungsi.
+- Mengganti seluruh halaman dengan gambar mockup.
+
+15. TESTING
+- Toggle setiap setting dan simpan.
+- Reload aplikasi dan pastikan setting tetap tersimpan.
+- Tes koneksi printer dan tes cetak bila perangkat tersedia.
+- Tes preview struk.
+- Tes upload/hapus logo dan font.
+- Tes backup dan restore dengan salinan data uji.
+- Tes export CSV.
+- Tes Light dan Dark.
+- Tes desktop 1366px, tablet 768px, Android 390px dan 360px.
+- Pastikan tidak ada horizontal overflow dan console error.
+
+ACCEPTANCE CRITERIA
+- Desktop tidak lagi berupa satu kolom sangat panjang.
+- Konten pengaturan tersusun dua kolom kiri-kanan.
+- Kartu ringkas dan mudah dipindai.
+- Kedua tema konsisten.
+- Android tetap nyaman.
+- Semua fitur existing tetap bekerja.
+- Tidak ada perubahan data atau business logic tanpa izin.
+
+OUTPUT
+Laporkan file yang diubah, layout yang diterapkan, fungsi existing yang dipertahankan, hasil pengujian, dan screenshot Light/Dark.
+Jangan lanjut mengubah modul lain sampai pemilik aplikasi menyetujui hasilnya.

@@ -1,0 +1,120 @@
+NEXORA BY AXIRON — REDESIGN TOTAL HALAMAN LAPORAN & ARUS KAS
+DESIGN SPECIFICATION v2.0 — LIGHT + DARK — MOBILE FIRST
+
+PERAN:
+Kamu adalah Senior Product Designer dan Frontend Engineer.
+Jangan melakukan skinning CSS pada layout lama. Bangun ulang komposisi visual halaman Laporan & Arus Kas berdasarkan screenshot referensi dan mockup desain yang disertakan.
+
+TUJUAN VISUAL:
+Halaman harus terasa seperti pusat kendali keuangan toko (Retail Analytics Console), bukan sekumpulan kotak form.
+Prioritas visual: periode laporan → KPI → arus kas → ekspor → riwayat tutup shift.
+Gunakan hierarki kuat, ruang kosong terukur, ikon konsisten, grafik yang mudah dibaca, dan layout responsif.
+
+INPUT:
+- Screenshot Light Mode dan Dark Mode existing.
+- Mockup desain Light/Dark yang disertakan.
+- ZIP NEXORA_Report_Design_Kit_v1.0_Light_Dark.zip.
+
+WAJIB AUDIT:
+Petakan data source dan kalkulasi yang saat ini benar-benar tersedia:
+Total Omzet, Untung Bersih, Modal Terjual, Total Belanja Stok, Nilai Stok di Rak, Jumlah Transaksi, Arus Kas, Selisih Arus Kas, Riwayat Tutup Shift.
+Jangan ubah formula. Jangan mengarang data. Jangan menganggap nilai stok sebagai uang masuk/arus kas.
+Jangan menambah KPI bila tidak ada sumber data.
+
+LAYOUT DESKTOP 1366px:
+1. Pertahankan global app header existing; jangan duplikasi.
+2. Main content max-width 1600px, padding 20px.
+3. Page hero satu baris: kiri icon chart 48px, title “Laporan & Analitik”, subtitle “Ringkasan penjualan, pembelian, arus kas, dan aktivitas operasional toko.” Kanan: Export PDF (hanya jika tersedia), Export CSV, Cetak (jika didukung).
+4. Period selector berupa segmented control horizontal: Hari Ini, Bulan Ini, Tanggal, Semua. Tanggal custom date picker hanya tampil saat mode Tanggal dipilih. Tampilkan tanggal/periode aktif sebagai konteks yang jelas.
+5. KPI grid 3 kolom x 2 baris pada desktop:
+   - Total Omzet (ikon shopping-cart, accent primary)
+   - Untung Bersih (trending-up, green)
+   - Modal Terjual (receipt/wallet, blue)
+   - Total Belanja Stok (package, amber)
+   - Nilai Stok di Rak (boxes, cyan)
+   - Jumlah Transaksi (receipt, purple)
+   Tiap KPI: icon container 44-48px, label 12px, nominal 22-26px bold, helper text 11-12px jika ada pembanding valid. Jangan menambahkan tren/persentase jika tidak dihitung dari data.
+6. Setelah KPI, buat area analitik 2 kolom:
+   KIRI 58%: “Tren Penjualan & Belanja” chart 7 hari. Gunakan bar/line series yang sesuai data nyata; legend dan tooltip; label hari; axis rupiah. Jangan gambar chart dekoratif statis.
+   KANAN 42%: “Arus Kas (Uang Masuk vs Keluar)” sebagai ledger ringkas dengan baris:
+      Penjualan Tunai & QRIS/TF
+      DP & Cicilan Kasbon Masuk
+      Belanja Stok Tunai/DP
+      Bayar Tempo Supplier
+      Selisih Arus Kas
+      Tampilkan nilai kanan rata dan warna semantik. Selisih harus menonjol dalam summary strip.
+7. Bila ruang desktop cukup, panel “Riwayat Tutup Shift” di bawah kedua panel, full width. Table columns: Tanggal, Shift/Kasir, Modal Awal, Omzet, Setoran/Saldo Akhir (gunakan nama field existing), Selisih, Status, Aksi. Tampilkan hanya kolom yang tersedia di schema. Tombol “Lihat Semua” bila ada halaman/detail.
+8. Export actions berada dalam toolbar khusus setelah arus kas atau pada hero; jangan tampilkan tombol export duplikat. Tombol Export Penjualan CSV dan Export Belanja CSV tetap memanggil handler existing dan dibedakan primary/secondary.
+
+LAYOUT TABLET 768px:
+- Hero dapat wrap.
+- Period selector dua kolom atau horizontal scroll yang nyaman.
+- KPI 2 kolom.
+- Chart dan arus kas satu kolom bila lebar tidak cukup.
+- History table boleh horizontal-scroll di dalam panel, bukan membuat seluruh halaman melebar.
+
+LAYOUT ANDROID 360/390px:
+- Header global tetap existing.
+- Hero: icon + title + subtitle; action export dipindahkan ke baris bawah atau menu action.
+- Period selector 2x2, setiap pilihan min-height 44px.
+- KPI 2 kolom; jangan memaksa enam KPI menjadi satu baris. Nominal jangan terpotong; angka panjang boleh turun baris.
+- Chart full width, tinggi 220-260px, label tetap terbaca.
+- Cashflow ledger satu kolom dengan nominal di sisi kanan; baris panjang boleh wrap.
+- Export buttons full width bertumpuk.
+- Riwayat tutup shift gunakan compact cards di mobile, bukan tabel desktop yang dipaksa mengecil.
+- Tidak ada horizontal overflow. Touch target minimal 44x44px.
+
+VISUAL SYSTEM:
+LIGHT:
+bg #F3F6FA; surface #FFFFFF; soft #FFF5F6; text #172638; muted #68798B; primary #D7192D; green #16834F; amber #C27A12; blue #2878C7; purple #8154C7; border #EAD9DD.
+DARK:
+bg #06131D; surface #0A1D29; soft #0D2633; text #EAF8F8; muted #91AAB4; primary #12CFC2; green #39D69B; amber #F2BD55; blue #55A9ED; purple #B18AF4; border rgba(35,205,205,.20).
+Cards radius 14-18px, border 1px, shadow subtle. Dark mode use restrained grid texture and subtle teal edge light. Light mode use clean white surfaces with soft red tint. Avoid giant gradients, excessive glow, oversized empty blocks, excessive rounded pills, and repetitive same-color cards.
+Typography: use existing app font if readable; otherwise system sans. Titles 20-26px, panel headings 14-16px, labels 11-13px, data 14-26px. Align currency values consistently, use Indonesian Rupiah formatting.
+
+INTERACTION:
+- Period tabs must actually filter all report sections consistently.
+- Date mode reveals valid date controls.
+- Export buttons call existing export handlers.
+- Chart selector/legend must reflect real data series.
+- History “Lihat Semua” opens existing detail/list route if available.
+- Add loading, empty, and error states; no fake chart data.
+- Tooltips for KPI definitions if meaning is ambiguous.
+
+ASSET USAGE:
+Use css/theme-light.css, css/theme-dark.css, css/report-layout.css and SVG icons from ZIP.
+Use assets/background/light-report-grid.svg and dark-report-grid.svg subtly.
+Map icon files to real elements; do not replace with emoji or unrelated icon fonts.
+If the app already uses an icon library, preserve it only where the supplied SVG assets cannot be integrated cleanly. Do not leave unused decorative assets and claim they are used.
+
+BUSINESS LOGIC SAFETY:
+Do not change schema, storage, transaction records, shift records, sales calculations, profit calculations, stock valuation, cashflow formulas, export content, or existing handlers.
+Do not make up chart points or KPI values.
+Do not treat stock value as cash.
+Do not change data to match mockup.
+Mockup is visual guidance only; actual application values must come from current database.
+Do not touch other modules.
+
+IMPLEMENTATION PROCESS:
+1. Inspect current code and identify exact report module files and handlers.
+2. Create backup/Git checkpoint.
+3. Write a brief mapping: existing data field → UI component.
+4. Implement layout and theme.
+5. Verify on real app data.
+6. Capture screenshots at 1366x768, 768x1024, 390x844, 360x800 in both themes.
+7. Fix overflow, clipping, contrast, and misalignment before declaring complete.
+
+ACCEPTANCE CRITERIA:
+- Looks materially different from current plain stacked-card page.
+- Clear visual hierarchy and balanced desktop composition.
+- Mobile-first layout is not a scaled desktop.
+- All current figures and calculations remain unchanged.
+- All period controls and export actions still work.
+- Both themes are equally polished.
+- No console errors.
+- No horizontal overflow at 360px.
+- No dummy metrics or fabricated history.
+
+FINAL REPORT:
+List files changed, component mapping, assets actually used, preserved business handlers, test results, known limitations, and screenshots.
+Stop after this module and wait for owner review.

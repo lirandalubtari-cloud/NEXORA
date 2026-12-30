@@ -1,0 +1,187 @@
+NEXORA BY AXIRON — KAS & BANK
+FULL UI/UX REDESIGN SPECIFICATION v1.0
+LIGHT MODE + DARK MODE | DESKTOP + TABLET + ANDROID
+
+TUJUAN
+Redesign halaman Kas & Bank menjadi pusat pengelolaan uang toko yang terasa seperti cash management console profesional. Tampilan sekarang terlalu kosong dan hanya berisi dua panel. Jangan hanya mengganti warna; susun ulang informasi, tambahkan visualisasi dan riwayat yang berguna, tetapi pertahankan semua data dan fungsi bisnis existing.
+
+INPUT
+- Screenshot Kas & Bank Light Mode.
+- Screenshot Kas & Bank Dark Mode.
+- Mockup visual referensi yang disertakan.
+- ZIP NEXORA_Kas_Bank_Design_Kit_v1.0.
+
+A. AUDIT SEBELUM IMPLEMENTASI
+1. Temukan file halaman Kas & Bank, fungsi simpan catatan kas, sumber saldo, sumber transaksi POS, pembelian, transfer/QRIS, dan data histori.
+2. Petakan setiap angka yang ada ke field dan formula aktual.
+3. Identifikasi apakah aplikasi sudah mempunyai mutasi kas, transfer antar akun, rekonsiliasi, cetak, dan export. Jangan mengklaim fitur ada bila belum tersedia.
+4. Buat backup atau Git checkpoint.
+5. Jangan ubah schema, localStorage/IndexedDB, transaksi historis, atau formula saldo tanpa persetujuan.
+
+B. VISUAL DIRECTION
+Premium Futuristic Retail Finance.
+Desktop harus terasa seperti dashboard finansial modern, bukan form panjang.
+LIGHT: bg #F3F6FA, surface #FFFFFF, soft #FFF5F6, text #172638, muted #68798B, primary #D7192D, incoming #16834F, outgoing #D7192D, blue #2878C7, gold #C27A12.
+DARK: bg #06131D, surface #0A1D29, soft #0D2633, text #EAF8F8, muted #91AAB4, primary #12CFC2, incoming #39D69B, outgoing #FF6570, blue #55A9ED, gold #F2BD55.
+Card radius 15–18px, border 1px, shadow halus. Dark: grid texture dan teal glow tipis. Light: white surfaces, red highlight lembut. Hindari glow berlebihan, gradient berlebihan, emoji, dan card seragam yang terlalu padat.
+
+C. PAGE HEADER
+- Ikon wallet/coins dalam tile 50x50.
+- Judul “Kas & Bank”.
+- Subtitle “Kelola saldo kas, penerimaan, pengeluaran, dan mutasi kas toko.”
+- Action kanan: “Transfer / Setor”, “Rekonsiliasi”, “Cetak” hanya bila fungsi benar-benar ada.
+- Gunakan header global existing; jangan membuat header/nav kedua.
+- Desktop satu baris, mobile wrap dengan tombol yang mudah disentuh.
+
+D. FINANCIAL SUMMARY KPI
+Tampilkan empat KPI utama:
+1. Kas Tunai Masuk.
+2. QRIS / Transfer.
+3. Kas Keluar (Belanja).
+4. Saldo Bersih.
+Tiap KPI memiliki icon 44–48px, label 12px, nilai 22–26px bold, helper text jika data tersedia (jumlah transaksi atau periode).
+Gunakan warna incoming hijau, outgoing merah, QRIS/transfer biru, saldo bersih gold/teal.
+Angka harus dari perhitungan existing. Jelaskan definisi “saldo bersih” dengan tooltip jika dibutuhkan.
+Jangan menjumlahkan saldo bank dengan kas tunai bila sistem tidak memisahkan akun.
+
+E. MAIN WORKSPACE DESKTOP
+Susun tiga panel horizontal di bawah KPI:
+1. KIRI 38% — “Pergerakan Kas (7 Hari Terakhir)”
+   - Grafik line/area atau bar.
+   - Dua series masuk dan keluar bila data tersedia.
+   - Sumbu Rupiah, label tanggal/hari, tooltip.
+   - Legend jelas.
+   - Filter 7 hari / 30 hari bila sumber data dan UI mendukung.
+   - Jangan gunakan data dummy.
+2. TENGAH 34% — “Catat Kas Masuk / Keluar Manual”
+   - Jenis transaksi dropdown: Kas Masuk (+), Kas Keluar (-).
+   - Nominal rupiah.
+   - Keterangan.
+   - Tanggal transaksi default hari ini jika alur existing mendukung.
+   - Pilih akun kas/bank hanya jika model data sudah mendukung.
+   - Tombol “Simpan Catatan Kas” full-width.
+   - Label field di atas input, bukan hanya placeholder.
+   - Validasi nominal > 0, keterangan sesuai aturan existing.
+   - Tampilkan feedback sukses/gagal yang jelas.
+3. KANAN 28% — “Riwayat Mutasi Kas”
+   - Daftar transaksi terbaru.
+   - Ikon arah masuk/keluar.
+   - Nama/keterangan transaksi.
+   - Sumber (POS, PO, manual, setor) jika tersedia.
+   - Tanggal dan jam.
+   - Nominal rata kanan.
+   - Hijau untuk masuk, merah untuk keluar.
+   - Link “Lihat Semua” hanya jika halaman/route detail tersedia.
+
+F. RIWAYAT TRANSAKSI LENGKAP
+Jika data histori tersedia, sediakan panel full-width di bawah workspace:
+- Search keterangan/referensi.
+- Filter masuk/keluar.
+- Filter sumber transaksi.
+- Filter periode.
+- Kolom tanggal, jenis, keterangan, sumber, akun, nominal, status sesuai data existing.
+- Pagination bila dibutuhkan.
+- Di Android, tampilkan transaksi sebagai compact cards.
+Jangan menciptakan riwayat transaksi palsu.
+
+G. FITUR TAMBAHAN YANG BOLEH DIUSULKAN
+Fitur ini hanya boleh diimplementasikan jika didukung struktur data dan tidak mengubah perilaku keuangan secara diam-diam:
+- Transfer antar kas/bank.
+- Setor tunai ke bank.
+- Penarikan bank.
+- Rekonsiliasi saldo fisik dengan saldo sistem.
+- Export mutasi CSV.
+- Cetak laporan kas.
+- Filter periode dan sumber.
+Jika memerlukan schema atau alur baru, dokumentasikan sebagai proposal dan tunggu persetujuan pemilik aplikasi.
+
+H. RESPONSIVE
+Desktop 1366px:
+- KPI 4 kolom.
+- Workspace 3 kolom proporsional.
+- Riwayat full-width di bawah.
+Tablet 768px:
+- KPI 2 kolom.
+- Workspace 2 kolom; riwayat turun ke bawah.
+Android 390px dan 360px:
+- KPI 2 kolom.
+- Workspace satu kolom.
+- Grafik tinggi 210–240px.
+- Form satu kolom, input minimal 44px.
+- Tombol simpan full-width.
+- Mutasi sebagai cards.
+- Nominal tidak terpotong.
+- Tidak ada horizontal overflow.
+- Jangan mengandalkan browser zoom 67%.
+
+I. INTERACTION & ACCESSIBILITY
+- Semua tombol harus menjalankan fungsi existing yang sesuai.
+- Dropdown harus keyboard-accessible.
+- Focus ring terlihat.
+- Status masuk/keluar tidak hanya dibedakan dengan warna; sertakan ikon/label.
+- Tambahkan loading, empty, dan error state.
+- Konfirmasi untuk aksi yang mengubah atau memindahkan uang.
+- Jangan melakukan aksi destruktif pada data produksi saat pengujian.
+
+J. ASSET ZIP
+Gunakan:
+css/theme-light.css
+css/theme-dark.css
+css/kas-bank-layout.css
+assets/icons/wallet.svg
+assets/icons/qr-code.svg
+assets/icons/shopping-cart.svg
+assets/icons/landmark.svg
+assets/icons/arrow-down-left.svg
+assets/icons/arrow-up-right.svg
+assets/icons/chart-line.svg
+assets/icons/calendar-clock.svg
+assets/icons/repeat.svg
+assets/icons/printer.svg
+assets/icons/save.svg
+assets/background/light-kasbank-grid.svg
+assets/background/dark-kasbank-grid.svg
+Gunakan ikon sebagai SVG nyata, bukan emoji. Pastikan theme mengikuti theme manager existing.
+
+K. BUSINESS LOGIC SAFETY
+DILARANG:
+- Mengubah saldo existing atau formula saldo.
+- Mengubah transaksi POS/pembelian.
+- Mengubah histori kas.
+- Mengubah nominal transaksi.
+- Membuat dummy cash movement.
+- Menyimpan transaksi dua kali.
+- Menghapus atau mengubah data lama.
+- Menganggap transfer antar rekening sebagai pemasukan/pendapatan.
+- Mengubah data hanya agar cocok dengan mockup.
+
+L. TESTING
+Uji:
+- Kas masuk manual.
+- Kas keluar manual.
+- Validasi nominal.
+- Validasi keterangan.
+- Saldo setelah pencatatan.
+- Mutasi transaksi POS.
+- Mutasi pembelian stok.
+- QRIS/transfer jika ada.
+- Filter dan search histori.
+- Export/cetak jika ada.
+- Light/Dark toggle.
+- 1366px, 768px, 390px, 360px.
+- Console errors dan horizontal overflow.
+
+M. ACCEPTANCE
+- Tampilan jauh lebih terstruktur dari halaman lama.
+- Visual hierarchy jelas.
+- Empat KPI utama mudah dibaca.
+- Grafik, form, dan mutasi tampil sebagai workspace terintegrasi.
+- Kedua tema sama-sama matang.
+- Android tidak terasa seperti desktop yang diperkecil.
+- Semua angka dan saldo tetap benar.
+- Semua tombol yang ditampilkan berfungsi.
+- Tidak ada dummy data.
+
+N. FINAL REPORT
+Laporkan file yang diubah, fungsi bisnis yang dipertahankan, asset yang benar-benar dipakai, fitur yang selesai, fitur yang hanya diusulkan, hasil tes, dan screenshot kedua tema pada desktop serta Android.
+Jangan lanjut ke modul lain. Tunggu review pemilik aplikasi.

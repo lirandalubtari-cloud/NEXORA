@@ -1,0 +1,16 @@
+.nx-customers{min-height:100dvh;background:var(--cust-bg);color:var(--cust-text)}
+.nx-customers__main{width:min(100%,1600px);margin:auto;padding:16px}
+.nx-customers__hero{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;background:var(--cust-surface);border:1px solid var(--cust-border);border-radius:18px;box-shadow:var(--cust-shadow)}
+.nx-customers__kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.nx-customers__kpi{padding:15px;background:var(--cust-surface);border:1px solid var(--cust-border);border-radius:16px;min-width:0}
+.nx-customers__workspace{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}
+.nx-customers__toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.nx-customers__search{flex:1;min-width:220px;min-height:44px}
+.nx-customers__table{width:100%;border-collapse:separate;border-spacing:0;background:var(--cust-surface);border:1px solid var(--cust-border);border-radius:16px;overflow:hidden;box-shadow:var(--cust-shadow)}
+.nx-customers__table th,.nx-customers__table td{padding:12px;text-align:left;border-bottom:1px solid var(--cust-border);vertical-align:middle}
+.nx-customers__table thead th{background:var(--cust-soft);font-weight:700}
+.nx-customers__actions{display:flex;gap:8px;flex-wrap:wrap}
+.nx-customers__detail{padding:16px;background:var(--cust-surface);border:1px solid var(--cust-border);border-radius:16px;box-shadow:var(--cust-shadow)}
+.nx-customers button,.nx-customers input,.nx-customers select{min-height:44px}
+@media(max-width:1050px){.nx-customers__workspace{grid-template-columns:1fr}.nx-customers__kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.nx-customers__main{padding:10px}.nx-customers__hero{align-items:flex-start;flex-direction:column}.nx-customers__kpis{gap:8px}.nx-customers__kpi{padding:12px}.nx-customers__table-wrap{overflow:visible}.nx-customers__table{display:block;min-width:0;border:0;background:transparent;box-shadow:none}.nx-customers__table thead{display:none}.nx-customers__table tbody{display:grid;gap:10px}.nx-customers__table tr{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:13px;background:var(--cust-surface);border:1px solid var(--cust-border);border-radius:14px}.nx-customers__table td{padding:4px;border:0;min-width:0}.nx-customers__table td[data-label="Aksi"]{grid-column:1/-1}.nx-customers__actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.nx-customers__actions button{width:100%}}

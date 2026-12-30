@@ -1,0 +1,14 @@
+.nx-po{min-height:100dvh;background:var(--po-bg);color:var(--po-text)}
+.nx-po__main{width:min(100%,1600px);margin:auto;padding:16px}
+.nx-po__hero{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;background:var(--po-surface);border:1px solid var(--po-border);border-radius:18px;box-shadow:var(--po-shadow)}
+.nx-po__kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:14px 0}
+.nx-po__kpi{padding:16px;background:var(--po-surface);border:1px solid var(--po-border);border-radius:16px;min-width:0}
+.nx-po__filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.nx-po__search{flex:1;min-width:220px;min-height:44px}
+.nx-po__table{width:100%;border-collapse:separate;border-spacing:0;background:var(--po-surface);border:1px solid var(--po-border);border-radius:16px;overflow:hidden;box-shadow:var(--po-shadow)}
+.nx-po__table th,.nx-po__table td{padding:14px 12px;text-align:left;border-bottom:1px solid var(--po-border);vertical-align:middle}
+.nx-po__table thead th{background:var(--po-soft);font-weight:700}
+.nx-po__actions{display:flex;gap:8px;flex-wrap:wrap}
+.nx-po button,.nx-po input,.nx-po select{min-height:44px}
+@media(max-width:1050px){.nx-po__kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.nx-po__table-wrap{overflow-x:auto}.nx-po__table{min-width:850px}}
+@media(max-width:620px){.nx-po__main{padding:10px}.nx-po__hero{align-items:flex-start;flex-direction:column}.nx-po__kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.nx-po__kpi{padding:12px}.nx-po__table-wrap{overflow:visible}.nx-po__table{min-width:0;display:block;border:0;background:transparent;box-shadow:none}.nx-po__table thead{display:none}.nx-po__table tbody{display:grid;gap:10px}.nx-po__table tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px;background:var(--po-surface);border:1px solid var(--po-border);border-radius:14px}.nx-po__table td{display:block;padding:4px;border:0;min-width:0}.nx-po__table td[data-label="Aksi"]{grid-column:1/-1}.nx-po__actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.nx-po__actions button{width:100%}}

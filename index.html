@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./src/design-kit/NEXORA_Report_Design_Kit_v1.0/NEXORA_Report_Design_Kit_v1.0/css/report-layout.css" />
   <link rel="stylesheet" href="./src/design-kit/NEXORA_Kas_Bank_Design_Kit_v1.0/NEXORA_Kas_Bank_Design_Kit_v1.0/css/kas-bank-layout.css" />
   <link rel="stylesheet" href="./src/design-kit/NEXORA_Settings_Two_Column_Design_Kit_v1.0/NEXORA_Settings_Two_Column_Design_Kit_v1.0/css/settings-layout.css" />
+  <link rel="stylesheet" href="./src/design-kit/NEXORA_Sidebar_Visual_Assets_v1.0/NEXORA_Sidebar_Visual_Assets_v1.0/css/nexora-sidebar.css" />
   <style>
     :root {
       --primary: #DC2626;
@@ -46,24 +47,51 @@
       box-shadow: 0 4px 16px rgba(220, 38, 38, 0.25);
     }
     body:not(.dark) .side-drawer {
-      background: linear-gradient(180deg, #DC2626 0%, #991B1B 100%);
-      color: #FFFFFF;
-      border-right: none;
+      background: #FFFDFD url('./src/design-kit/NEXORA_Sidebar_Visual_Assets_v1.0/NEXORA_Sidebar_Visual_Assets_v1.0/backgrounds/sidebar-light-waves.svg') no-repeat bottom center / 100% auto;
+      color: #172638;
+      border-right: 1px solid rgba(215, 25, 45, 0.16);
     }
-    body:not(.dark) .side-drawer .side-nav-item { color: rgba(255, 255, 255, 0.9); }
+    body:not(.dark) .side-drawer .side-nav-item { color: #172638; }
     body:not(.dark) .side-drawer .side-nav-item.active {
-      background: rgba(255, 255, 255, 0.22);
-      border-left: 3px solid #FFFFFF;
+      background: linear-gradient(135deg, #D7192D, #B91C1C);
+      border-left: 3px solid #FFF;
       color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(215, 25, 45, 0.25);
     }
-    body:not(.dark) .side-drawer .nexora-brand-title { color: #FFFFFF !important; }
-    body:not(.dark) .side-drawer .nexora-brand-sub { color: rgba(255, 255, 255, 0.8) !important; }
-    body:not(.dark) .side-drawer .nexora-brand-logo { filter: brightness(0) invert(1); }
+    body:not(.dark) .side-drawer .nexora-brand-title { color: #172638 !important; }
+    body:not(.dark) .side-drawer .nexora-brand-sub { color: #68798B !important; }
+    body:not(.dark) .side-drawer .nexora-brand-logo { filter: none; }
     body:not(.dark) .side-drawer .nexora-mode-badge {
-      color: #FFFFFF !important;
-      border-color: rgba(255, 255, 255, 0.45) !important;
-      background: rgba(255, 255, 255, 0.16) !important;
+      color: #D7192D !important;
+      border-color: rgba(215, 25, 45, 0.3) !important;
+      background: #FDECEF !important;
     }
+    .side-icon-tile {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(215, 25, 45, 0.08);
+      border: 1px solid rgba(215, 25, 45, 0.18);
+    }
+    body.dark .side-icon-tile {
+      background: rgba(18, 207, 194, 0.1);
+      border: 1px solid rgba(18, 207, 194, 0.28);
+    }
+    body.dark .side-drawer {
+      background: #06131D url('./src/design-kit/NEXORA_Sidebar_Visual_Assets_v1.0/NEXORA_Sidebar_Visual_Assets_v1.0/backgrounds/sidebar-dark-wave.svg') no-repeat bottom center / 100% auto;
+      border-right: 1px solid rgba(18, 207, 194, 0.2);
+    }
+    body.dark .side-drawer .side-nav-item.active {
+      background: linear-gradient(135deg, rgba(18, 207, 194, 0.28), rgba(0, 201, 223, 0.12));
+      border-left: 3px solid #12CFC2;
+      color: #EAF8F8;
+      box-shadow: 0 0 14px rgba(18, 207, 194, 0.22);
+    }
+    body.dark .side-icon-tile img, .side-nav-item.active .side-icon-tile img { filter: brightness(0) invert(1); }
     body.dark {
       --primary: #00e5c3;
       --primary-dark: #0d9488;
@@ -849,9 +877,17 @@
       .cust-workspace { grid-template-columns: 72% 1fr; }
     }
     @media (min-width: 768px) {
-      body { padding-bottom: 24px; }
+      body { padding-left: 68px; padding-bottom: 24px; transition: padding-left 0.2s ease; }
       .container { max-width: none; padding: 24px 28px; }
-      .side-drawer { width: 260px; background: var(--card); border-right: 1px solid var(--border); }
+      .side-drawer { width: 68px; transform: translateX(0); padding: 10px 8px; overflow: hidden; gap: 2px; transition: width 0.2s ease; }
+      .side-drawer .side-nav-item { padding: 8px 12px; min-height: 40px; }
+      .side-drawer:not(.open) { overflow: hidden; }
+      .side-drawer:not(.open) .nexora-brand-title,
+      .side-drawer:not(.open) .nexora-brand-sub,
+      .side-drawer:not(.open) .nexora-mode-badge,
+      .side-drawer:not(.open) > div:last-child { display: none !important; }
+      .side-drawer:not(.open) .side-nav-item { justify-content: center; padding: 12px 0; font-size: 0; gap: 0; }
+      .side-drawer.open { width: 260px; padding: 16px 12px; }
       .bottom-nav { display: none !important; }
     }
   </style>
@@ -859,7 +895,7 @@
 <body>
   <header class="top-header">
     <div style="display:flex;align-items:center;gap:8px;">
-      <button class="icon-btn burger-btn" onclick="toggleSideMenu()" aria-label="Menu" style="font-size:16px;padding:6px 10px;">â˜°</button>
+      <button class="icon-btn burger-btn" onclick="toggleSideMenu()" aria-label="Menu" style="font-size:16px;padding:6px 10px;"><img src="./src/design-kit/NEXORA_Dashboard_Design_Kit_v1.0/assets/icons/menu.svg" width="18" height="18" alt="Menu" style="display:block;" /></button>
       <img id="headerLogo" src="" alt="" style="width:26px;height:26px;border-radius:6px;object-fit:cover;display:none;background:#fff;" />
       <h1 id="headerStoreName">NEXORA</h1>
     </div>
@@ -1434,7 +1470,7 @@
   <!-- BOTTOM NAVIGATION -->
   <!-- SIDEBAR MENU (NEXORA) -->
   <div id="sideMenuBackdrop" class="side-drawer-backdrop" onclick="closeSideMenu()"></div>
-  <div id="sideMenuDrawer" class="side-drawer">
+  <div id="sideMenuDrawer" class="side-drawer" onclick="if(window.innerWidth>=768 && !this.classList.contains('open')){toggleSideMenu();}">
     <div style="padding:6px 8px 12px 8px;border-bottom:1px solid var(--border);margin-bottom:8px;">
       <div style="display:flex;align-items:center;gap:10px;">
         <img id="sidebarBrandLogo" src="./src/assets/logo/nexora-mark.svg" alt="Logo Toko" class="nexora-brand-logo" style="width:34px;height:34px;border-radius:10px;object-fit:cover;box-shadow:0 0 14px rgba(45,212,191,0.45);" />

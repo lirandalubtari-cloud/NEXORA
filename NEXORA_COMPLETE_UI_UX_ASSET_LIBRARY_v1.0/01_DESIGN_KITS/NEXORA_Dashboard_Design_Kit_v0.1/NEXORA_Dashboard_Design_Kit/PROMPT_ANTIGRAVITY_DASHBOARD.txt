@@ -1,0 +1,88 @@
+TUGAS: REDESIGN UI DASHBOARD NEXORA — SCREENSHOT-DRIVEN
+
+Gunakan screenshot Dashboard yang diberikan user sebagai referensi struktur dan informasi.
+Gunakan ZIP NEXORA_Dashboard_Design_Kit sebagai asset visual. Target desain adalah NEXORA
+Premium Futuristic: dark navy/near-black, cyan dan teal sebagai aksen, modern, elegan,
+dinamis, bersih, tidak kaku, dan nyaman dilihat di Android maupun desktop.
+
+PENTING — BATASAN WAJIB
+1. Kerjakan hanya tampilan Dashboard pada tahap ini. Jangan redesign halaman lain dulu.
+2. Jangan mengubah business logic, database, schema, IndexedDB/localStorage, data model,
+   perhitungan omzet/laba, query, event handler, routing, autentikasi, shift, atau aturan kas.
+3. Jangan menghapus, mengganti nama, atau memindahkan fungsi yang sudah ada.
+4. Jangan membuat data dummy untuk menggantikan data aplikasi. Gunakan binding/data yang sudah ada.
+5. Pertahankan seluruh fitur dan informasi Dashboard yang sudah ada. Bila ada data kosong,
+   tampilkan empty state yang informatif, bukan angka palsu.
+6. Sebelum mengubah kode, audit struktur proyek dan identifikasi file, komponen, CSS, serta
+   sumber data yang benar-benar mengendalikan Dashboard. Jangan menebak nama file.
+7. Buat backup/copy file yang akan diubah atau gunakan Git checkpoint sebelum implementasi.
+8. Jangan mengubah warna global seluruh aplikasi secara membabi buta. Scope styling Dashboard
+   harus terisolasi dan tidak merusak halaman lain.
+
+KOMPONEN YANG HARUS DIPERTAHANKAN DAN DITATA ULANG
+A. App header:
+   - tombol menu/hamburger;
+   - nama aplikasi;
+   - tombol tema jika fitur tersebut memang sudah tersedia.
+B. Navigasi tab Dashboard dan Laporan & Arus Kas.
+C. Status shift:
+   - status shift aktif;
+   - nama shift/kasir/kas dan modal awal sesuai data existing;
+   - tombol Tutup Shift dengan aksi existing.
+D. Ringkasan Hari Ini:
+   - Omzet Hari Ini;
+   - Untung Bersih;
+   - Struk Hari Ini;
+   - Kasbon Pelanggan;
+   - Hutang Tempo Supplier.
+   Buat hierarchy yang jelas: angka utama menonjol, label lebih kecil, ikon konsisten.
+E. Grafik Omzet 7 Hari Terakhir:
+   - gunakan chart dan data existing;
+   - pertahankan pemilih metrik jika tersedia;
+   - tooltip/label harus terbaca pada layar kecil;
+   - kondisi tanpa data harus ditangani.
+F. Peringatan Penting:
+   - tampilkan alert stok rendah/menipis berdasarkan data existing;
+   - warning mudah dikenali tanpa membuat seluruh panel terlihat merah.
+G. Produk Terlaris (7 Hari):
+   - nama produk dan jumlah terjual;
+   - susunan ringkas, mudah dipindai.
+
+ARAH DESAIN
+- Gunakan `nexora-dashboard-tokens.css` sebagai titik awal token visual.
+- Asset `assets/dashboard-atmosphere.svg` boleh digunakan sebagai aksen latar yang sangat subtle,
+  bukan sebagai gambar besar yang mengganggu keterbacaan.
+- Gunakan SVG dari `assets/icons/` bila sesuai; samakan ukuran, stroke, dan warna.
+- Surface berlapis navy, border tipis, cyan/teal untuk aksen, hijau-teal untuk nilai positif,
+  amber untuk warning, merah hanya untuk kondisi berbahaya.
+- Hindari semua panel memiliki tampilan identik yang monoton. Buat hierarchy melalui ukuran,
+  spacing, komposisi, dan penekanan informasi — bukan sekadar warna.
+- Jangan memakai font atau label yang terlalu kecil. Prioritaskan keterbacaan.
+- Hindari efek glow berlebihan, gradient berlebihan, animasi terus-menerus, dan dekorasi yang
+  mengurangi performa.
+
+RESPONSIVE — WAJIB DIUJI
+- Desktop: manfaatkan ruang layar dengan komposisi seimbang, jangan membuat semua elemen terlalu
+  melebar atau terlalu pendek.
+- Tablet: ringkasan dapat dua kolom jika masih terbaca.
+- Android portrait: susun ulang secara natural; tidak boleh ada horizontal overflow.
+- Target tombol/aksi sentuh minimal 44x44 CSS px.
+- Jangan mengandalkan browser zoom 67%. Screenshot user diperkecil ke 67% hanya agar seluruh
+  dashboard terlihat dalam satu tangkapan layar. Desain harus nyaman pada zoom 100%.
+- Uji minimal pada lebar viewport 360px, 390px, 768px, dan 1366px.
+
+HASIL YANG DIMINTA
+1. Implementasikan redesign Dashboard saja.
+2. Pastikan semua aksi lama tetap bekerja: menu, tab, tutup shift, pemilih grafik, dan navigasi.
+3. Jalankan aplikasi dan periksa console error, layout overflow, serta tampilan responsive.
+4. Berikan ringkasan file yang diubah, file backup/checkpoint, komponen yang ditata ulang,
+   dan hasil pengujian.
+5. Jangan lanjut mengubah halaman lain. Tunggu screenshot review dari user.
+
+DEFINITION OF DONE
+- Dashboard terlihat seperti produk NEXORA, bukan template admin generik.
+- Informasi inti dari screenshot tetap ada.
+- Tampilan nyaman di Android portrait dan desktop pada zoom 100%.
+- Tidak ada business logic/data flow yang berubah.
+- Tidak ada tombol mati, data palsu, atau horizontal scrolling.
+- Screenshot hasil implementasi siap dikirim kembali untuk review.

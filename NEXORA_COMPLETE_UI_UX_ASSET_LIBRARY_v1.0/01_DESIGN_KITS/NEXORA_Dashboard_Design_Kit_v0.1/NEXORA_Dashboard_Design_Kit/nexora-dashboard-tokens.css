@@ -1,0 +1,39 @@
+:root {
+  --nx-bg: #07111f;
+  --nx-surface: #0d1b2b;
+  --nx-surface-2: #11243a;
+  --nx-surface-raised: #162b42;
+  --nx-border: rgba(112, 170, 198, .18);
+  --nx-text: #eaf4fb;
+  --nx-muted: #8da5b8;
+  --nx-cyan: #42d6e8;
+  --nx-teal: #31c6ad;
+  --nx-warning: #f3bf58;
+  --nx-danger: #f07878;
+  --nx-radius-card: 16px;
+  --nx-radius-control: 12px;
+  --nx-shadow-card: 0 12px 32px rgba(0, 0, 0, .18);
+  --nx-gap: 16px;
+}
+
+/* Dashboard surfaces: calm contrast, restrained glow, no excessive gradients. */
+.nx-dashboard {
+  color: var(--nx-text);
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(43, 173, 196, .09), transparent 34%),
+    var(--nx-bg);
+}
+.nx-panel {
+  background: linear-gradient(145deg, rgba(18, 39, 59, .96), rgba(11, 27, 43, .98));
+  border: 1px solid var(--nx-border);
+  border-radius: var(--nx-radius-card);
+  box-shadow: var(--nx-shadow-card);
+}
+.nx-muted { color: var(--nx-muted); }
+.nx-accent { color: var(--nx-cyan); }
+.nx-positive { color: var(--nx-teal); }
+.nx-warning { color: var(--nx-warning); }
+.nx-negative { color: var(--nx-danger); }
+
+/* Tap targets should remain comfortable on phones/tablets. */
+.nx-tap-target { min-height: 44px; min-width: 44px; }

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480">
+<defs><pattern id="g" width="36" height="36" patternUnits="userSpaceOnUse">
+<path d="M36 0H0V36" fill="none" stroke="#5ed8e8" stroke-opacity=".055" stroke-width="1"/>
+<circle cx="0" cy="0" r="1.2" fill="#5ed8e8" fill-opacity=".12"/>
+</pattern><radialGradient id="r"><stop stop-color="#27c7d8" stop-opacity=".13"/><stop offset="1" stop-color="#07111f" stop-opacity="0"/></radialGradient></defs>
+<rect width="720" height="480" fill="#07111f"/><rect width="720" height="480" fill="url(#g)"/>
+<ellipse cx="620" cy="20" rx="300" ry="210" fill="url(#r)"/>
+</svg>

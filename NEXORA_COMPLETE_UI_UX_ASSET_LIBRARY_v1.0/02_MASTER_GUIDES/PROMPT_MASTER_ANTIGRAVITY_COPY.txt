@@ -1,0 +1,138 @@
+PROMPT MASTER UNTUK ANTIGRAVITY — NEXORA COMPLETE UI/UX IMPLEMENTATION
+
+KONTEKS
+Saya memberikan paket `NEXORA_COMPLETE_UI_UX_ASSET_LIBRARY_v1.0.zip`.
+Paket berisi design kit terpisah untuk Dashboard, POS, Produk & Stok, Pembelian, Pelanggan, Supplier, Laporan, Kas & Bank, Pengaturan, dan Sidebar global.
+
+TUGAS
+Lakukan implementasi desain seluruh aplikasi secara konsisten dengan memanfaatkan asset yang disediakan. Jangan sekadar mengganti warna atau menambahkan background. Terapkan elemen visual secara nyata pada markup aplikasi.
+
+WAJIB BACA TERLEBIH DAHULU
+1. `02_MASTER_GUIDES/MASTER_UI_UX_INTEGRATION_GUIDE.md`
+2. README dan prompt di setiap design kit.
+3. Semua screenshot/reference image pada setiap kit.
+4. CSS dan SVG asset pada setiap kit.
+
+JANGAN LANGSUNG MENGEDIT SEBELUM AUDIT
+A. Petakan struktur aplikasi dan entry point.
+B. Petakan semua halaman/modul dan selector DOM yang benar-benar dirender.
+C. Petakan theme manager Light/Dark.
+D. Petakan routing, drawer, state, event handler, data binding.
+E. Petakan penyimpanan localStorage/IndexedDB dan backup/restore.
+F. Buat Git checkpoint/backup.
+G. Buat laporan audit singkat dan rencana file yang akan diubah.
+
+ARSITEKTUR VISUAL YANG DIMINTA
+
+1. GLOBAL DESIGN SYSTEM
+Buat satu sumber token untuk Light dan Dark:
+- Light: clean warm-white/soft gray dengan aksen merah.
+- Dark: deep navy dengan aksen teal/cyan.
+- Typography, spacing, border, radius, shadow, icon sizing, button, input, card, badge, modal, table, chart dan status harus konsisten.
+- Jangan mendefinisikan token yang sama berulang-ulang pada setiap halaman.
+- Hindari `!important` massal.
+
+2. GLOBAL SHELL + SIDEBAR
+Gunakan asset Sidebar Visual Assets:
+- Branding NEXORA dan identitas Retail Lite.
+- Icon tile SVG untuk seluruh menu.
+- Active indicator, gradient, hover, focus.
+- Background wave Light/Dark.
+- Offline status panel yang terhubung ke status nyata.
+- Footer NEXORA by AXIRON.
+- Perbaiki encoding UTF-8.
+Pertahankan routing, drawer dan theme manager existing.
+
+3. PAGE IMPLEMENTATION
+Gunakan kit masing-masing:
+- Dashboard: KPI operasional, chart, warning/alerts, produk terlaris.
+- POS: katalog produk, pencarian/barcode, kategori, cart, pembayaran, cash received/change, hold/reset/finish-print. Jangan ubah logika transaksi.
+- Produk & Stok: pencarian, kategori, daftar/grid, stok, edit, mutasi.
+- Pembelian: PO, supplier, detail item, total, status pembayaran/terima barang sesuai fitur existing.
+- Pelanggan: ringkasan pelanggan, kasbon, transaksi dan status pelunasan.
+- Supplier: identitas, kontak, produk terkait, tempo/hutang jika tersedia.
+- Laporan: periode, KPI, cash flow, shift history, export.
+- Kas & Bank: ringkasan saldo, manual cash in/out, mutasi dan filter.
+- Pengaturan: dua kolom desktop, keamanan, printer, struk, preview, master data, backup/restore.
+
+4. RESPONSIVE
+Validasi desktop 1366px/1440px, tablet 768px, Android 390px/360px.
+Jangan mengandalkan browser zoom 67%.
+Gunakan multi-column desktop sesuai design kit dan collapse secara wajar pada layar sempit.
+Touch targets minimal 44px.
+Jangan ada horizontal overflow tidak disengaja.
+
+5. ASSET INTEGRATION
+- Salin dan gunakan SVG/PNG/WebP/CSS dari design kit.
+- Perbaiki path asset sesuai struktur project.
+- Pastikan tidak ada 404.
+- Jangan menjadikan screenshot sebagai background.
+- Jangan mengganti logo resmi jika sudah tersedia.
+- Jangan membuat ulang ikon dengan emoji.
+- Reuse komponen global untuk konsistensi.
+- Pertahankan sumber asli setiap design kit dalam paket; jangan menghapus asset yang belum dipakai.
+
+6. BUSINESS LOGIC GUARDRAILS
+Ini pekerjaan UI/UX, bukan redesign sistem bisnis.
+DILARANG tanpa persetujuan:
+- Mengubah formula, harga, stok, HPP, saldo, kasbon atau laporan.
+- Mengubah struktur database atau storage keys.
+- Mengubah alur pembayaran dan posting transaksi.
+- Mengubah printer Bluetooth/thermal protocol.
+- Mengubah format backup/restore.
+- Mengubah routing dan hak akses.
+- Menghapus fitur atau field.
+- Menambah transaksi/data dummy permanen.
+Jika menemukan bug bisnis, catat sebagai temuan terpisah dan jangan memperbaikinya dalam task UI ini.
+
+7. METODE IMPLEMENTASI BERTAHAP
+Tahap I: Audit dan Design System global.
+Tahap II: Sidebar dan app shell.
+Tahap III: Dashboard sebagai visual baseline.
+Tahap IV: Produk & Stok.
+Tahap V: POS.
+Tahap VI: Pembelian.
+Tahap VII: Pelanggan.
+Tahap VIII: Supplier.
+Tahap IX: Laporan.
+Tahap X: Kas & Bank.
+Tahap XI: Pengaturan.
+Jangan mengerjakan semua modul sekaligus tanpa checkpoint. Setiap tahap harus dapat direview dan rollback.
+
+8. SCREENSHOT REVIEW WAJIB
+Setelah setiap modul:
+- Kirim screenshot Light Mode.
+- Kirim screenshot Dark Mode.
+- Kirim screenshot desktop dan Android.
+- Jelaskan elemen kit mana yang sudah dipakai.
+- Jelaskan komponen mana yang masih memakai markup lama dan alasannya.
+- Tampilkan file yang berubah.
+- Tampilkan hasil test interaksi.
+Jangan menyatakan selesai hanya karena CSS berhasil dimuat. Bandingkan hasil aktual dengan reference design.
+
+9. ACCEPTANCE TEST
+Semua menu navigasi bekerja.
+Semua state aktif benar.
+Semua tombol dan form existing bekerja.
+Theme switch tidak merusak layout.
+Tidak ada error console atau asset 404.
+Tidak ada horizontal overflow.
+Data sebelum dan sesudah UI refactor tidak berubah.
+Seluruh transaksi, kalkulasi, backup/restore tetap lulus.
+Light/Dark mempunyai kualitas visual setara.
+
+10. OUTPUT AWAL YANG HARUS DIBERIKAN SEBELUM IMPLEMENTASI
+Jangan langsung coding. Berikan:
+- Peta halaman dan file terkait.
+- Peta komponen global.
+- Daftar asset kit per halaman yang akan digunakan.
+- Rencana integrasi CSS/JS/asset.
+- Risiko konflik CSS dan data/business logic.
+- Urutan checkpoint.
+Tunggu persetujuan pemilik aplikasi sebelum mulai Tahap I.
+
+PENTING
+Jangan membuat desain baru yang menyimpang dari design kit tanpa persetujuan.
+Jangan mempertahankan tampilan lama hanya karena lebih mudah.
+Jika asset tersedia tetapi belum digunakan, jelaskan alasannya.
+Tujuan akhir adalah aplikasi NEXORA yang benar-benar memiliki visual identity konsisten, bukan sekadar skin warna.
