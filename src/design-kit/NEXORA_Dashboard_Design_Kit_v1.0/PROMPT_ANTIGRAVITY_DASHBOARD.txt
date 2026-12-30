@@ -1,0 +1,130 @@
+PROMPT ANTIGRAVITY — REDESIGN DASHBOARD NEXORA (LIGHT & DARK MODE)
+
+Saya memberikan dua screenshot Dashboard sebagai referensi:
+1. Screenshot Dark Mode.
+2. Screenshot Light Mode.
+
+Saya juga memberikan ZIP NEXORA_Dashboard_Design_Kit_v1.0 berisi token CSS, komponen responsif, ikon SVG, background, dan helper theme opsional.
+
+TUJUAN
+Redesign halaman Dashboard agar menjadi UI retail premium yang modern, jelas, responsif, dan nyaman digunakan pada Android, tablet, serta desktop. Implementasikan dua mode: Light dan Dark. Jangan hanya membalik warna; masing-masing mode harus memiliki treatment visual yang matang tetapi tetap konsisten secara struktur dan identitas.
+
+ARAH VISUAL
+LIGHT MODE:
+- Background putih/off-white yang bersih dan nyaman.
+- Surface putih dengan border lembut dan shadow halus.
+- Teks utama gelap dengan kontras tinggi.
+- Gunakan aksen coral/merah secara terukur mengikuti identitas tampilan referensi saat ini; warna status positif/warning/danger tetap semantik.
+- Hindari bidang putih kosong yang terlalu luas tanpa hierarchy.
+
+DARK MODE:
+- Background navy sangat gelap.
+- Surface navy berlapis.
+- Cyan/teal sebagai aksen utama.
+- Teks terang dan muted text yang tetap terbaca.
+- Glow dan gradient sangat halus, tidak berlebihan.
+
+KEDUA MODE:
+- Komposisi dashboard harus konsisten.
+- Spacing, typography, ukuran kartu, dan ikon harus memiliki sistem yang sama.
+- Light mode tidak boleh terlihat seperti dark mode yang sekadar dibalik.
+- Gunakan visual hierarchy yang kuat, tidak kaku, dan tidak monoton.
+
+LANGKAH WAJIB SEBELUM CODING
+1. Audit struktur proyek dan identifikasi implementasi Dashboard yang benar.
+2. Temukan sumber data, fungsi, event handler, navigasi, chart, dan theme toggle yang sudah ada.
+3. Catat file yang akan diubah.
+4. Buat Git checkpoint atau backup.
+5. Jangan menebak nama file, selector, atau API aplikasi.
+
+KOMPONEN DASHBOARD YANG WAJIB DIPERTAHANKAN
+1. Header aplikasi:
+   - menu/hamburger;
+   - nama aplikasi;
+   - notifikasi jika sudah ada;
+   - toggle Light/Dark.
+2. Navigasi Dashboard dan Laporan & Arus Kas jika memang ada di halaman ini.
+3. Status Shift Kas:
+   - status aktif;
+   - nama shift/kasir;
+   - modal awal;
+   - tombol Tutup Shift.
+4. Ringkasan Hari Ini:
+   - Omzet Hari Ini;
+   - Untung Bersih;
+   - Struk Hari Ini;
+   - Kasbon Pelanggan;
+   - Hutang Tempo Supplier.
+5. Grafik Omzet 7 Hari Terakhir:
+   - gunakan data dan chart existing;
+   - pertahankan pilihan metrik;
+   - perbaiki label, tooltip, dan keterbacaan.
+6. Peringatan Penting:
+   - tampilkan alert dari data stok existing.
+7. Produk Terlaris (7 Hari):
+   - nama produk dan jumlah terjual berdasarkan data asli.
+
+PENGGUNAAN ASSET
+- Gunakan `css/theme-light.css` dan `css/theme-dark.css` sebagai referensi token.
+- Gunakan `css/dashboard-components.css` sebagai referensi layout.
+- Gunakan ikon dari `assets/icons/`.
+- Background SVG hanya sebagai aksen subtle.
+- `js/theme-toggle-optional.js` hanya contoh opsional. Jangan memasangnya jika aplikasi sudah memiliki pengelola tema.
+- Sesuaikan path asset dengan struktur proyek aktual.
+
+RESPONSIVE WAJIB
+Jangan mengandalkan screenshot yang diperkecil ke 67%. Desain harus nyaman pada browser zoom 100%.
+Uji viewport:
+- 360px dan 390px: Android portrait.
+- 768px: tablet.
+- 1366px: desktop.
+
+Ketentuan:
+- Tidak ada horizontal overflow.
+- Tap target minimal 44x44 CSS px.
+- Jangan membuat teks terlalu kecil.
+- Pada layar sempit, susun komponen secara natural.
+- Pada desktop, gunakan ruang layar secara proporsional.
+- Grafik harus tetap dapat dibaca di layar kecil.
+
+BATASAN BUSINESS LOGIC — SANGAT PENTING
+Jangan mengubah:
+- database atau schema;
+- IndexedDB/localStorage yang sudah dipakai aplikasi;
+- model atau struktur data;
+- perhitungan omzet/laba;
+- transaksi penjualan/pembelian;
+- saldo kas;
+- sistem shift;
+- fungsi bisnis;
+- routing dan autentikasi;
+- event handler yang sudah ada.
+
+Jangan menghapus fungsi lama, jangan mengganti data asli dengan dummy, dan jangan membuat tombol yang tidak berfungsi.
+Jika markup perlu ditata ulang, pertahankan binding data dan event handler. Jika theme toggle sudah ada, gunakan mekanisme existing dan jangan membuat mekanisme kedua.
+
+PENGUJIAN
+1. Jalankan aplikasi dan cek console.
+2. Uji seluruh komponen Dashboard.
+3. Uji toggle Light/Dark dan persistensi preferensi sesuai mekanisme aplikasi.
+4. Uji tombol Tutup Shift dan navigasi.
+5. Uji chart dan pemilih metrik.
+6. Pastikan data yang tampil berasal dari sumber existing.
+7. Uji viewport 360, 390, 768, dan 1366px.
+8. Pastikan tidak ada horizontal overflow atau komponen terpotong.
+9. Pastikan halaman lain tidak ikut berubah.
+
+OUTPUT
+Laporkan:
+- file yang diubah dan ditambahkan;
+- backup/checkpoint;
+- komponen yang diperbarui;
+- cara theme toggle bekerja;
+- hasil pengujian per viewport;
+- error atau hal yang belum selesai.
+
+SCOPE
+Kerjakan Dashboard saja. Jangan lanjut ke halaman lain sampai saya mengirim screenshot review hasil Light Mode dan Dark Mode.
+
+DEFINITION OF DONE
+Dashboard terlihat premium dan matang dalam kedua mode, nyaman pada Android/tablet/desktop pada zoom 100%, semua informasi tetap tersedia, semua aksi existing tetap bekerja, dan business logic tidak berubah.

@@ -1,0 +1,19 @@
+/* NEXORA Dashboard — Light theme */
+:root[data-theme="light"], [data-theme="light"] {
+  color-scheme: light;
+  --nx-bg: #f4f7fb;
+  --nx-surface: #ffffff;
+  --nx-surface-2: #f7faff;
+  --nx-surface-raised: #ffffff;
+  --nx-border: #dce5ef;
+  --nx-text: #15283b;
+  --nx-muted: #64788b;
+  --nx-accent: #087eaa;
+  --nx-accent-strong: #056a91;
+  --nx-teal: #079b85;
+  --nx-success: #168451;
+  --nx-warning: #b77912;
+  --nx-danger: #d73545;
+  --nx-shadow: 0 8px 24px rgba(22, 46, 72, .07);
+  --nx-card-radius: 18px;
+}

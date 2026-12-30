@@ -201,15 +201,18 @@ function renderReport() {
 function updateShiftBanner() {
   const txt = document.getElementById('shiftStatusText');
   const btn = document.getElementById('shiftActionBtn');
+  const badge = document.getElementById('shiftRunningBadge');
   if (!txt || !btn) return;
   if (state.activeShift) {
     txt.textContent = `Shift Aktif: ${state.activeShift.cashier} (Modal ${formatRp(state.activeShift.openCash)})`;
     btn.textContent = 'Tutup Shift';
     btn.className = 'btn btn-sm btn-danger';
+    if (badge) badge.style.display = 'inline-block';
   } else {
     txt.textContent = 'Shift belum dibuka';
     btn.textContent = 'Buka Shift';
     btn.className = 'btn btn-sm btn-primary';
+    if (badge) badge.style.display = 'none';
   }
 }
 
