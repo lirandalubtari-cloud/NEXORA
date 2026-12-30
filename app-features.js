@@ -824,24 +824,90 @@ function savePurchaseOrder() {
   showToast('Nota belanja disimpan');
 }
 
+let currentPoFilter = 'all';
+
+function setPoFilter(f) {
+  currentPoFilter = f;
+  document.getElementById('poFiltAll').className = f === 'all' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
+  document.getElementById('poFiltLunas').className = f === 'lunas' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
+  document.getElementById('poFiltTempo').className = f === 'tempo' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
+  renderPurchasesList();
+}
+
 function renderPurchasesList() {
+  const all = state.purchases || [];
+  const lunasCount = all.filter(p => p.status === 'lunas').length;
+  const tempoCount = all.filter(p => p.status === 'tempo').length;
+  const totalItems = all.reduce((s, p) => s + (p.items?.length || 0), 0);
+  const totalAmount = all.reduce((s, p) => s + (p.total || 0), 0);
+
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setTxt('poKpiTotal', all.length);
+  setTxt('poKpiLunas', lunasCount);
+  setTxt('poKpiTempo', tempoCount);
+  setTxt('poKpiItems', totalItems);
+  setTxt('poKpiAmount', formatRp(totalAmount));
+
+  const q = (document.getElementById('poSearch')?.value || '').toLowerCase();
+  const list = all.filter(p => {
+    const matchF = currentPoFilter === 'all' || p.status === currentPoFilter;
+    const matchQ = !q || p.id.toLowerCase().includes(q) || (p.supplierName || '').toLowerCase().includes(q) || (p.note || '').toLowerCase().includes(q);
+    return matchF && matchQ;
+  });
+
   const el = document.getElementById('purchaseList');
   if (!el) return;
-  el.innerHTML = state.purchases.map(p => {
+  if (!list.length) {
+    el.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">Belum ada nota pembelian yang sesuai.</div>';
+    return;
+  }
+
+  const desktopRows = list.map((p, idx) => {
+    const sisa = Math.max(0, p.total - (p.paidAmount || 0));
+    const badge = p.status === 'tempo'
+      ? `<span style="padding:3px 10px;border-radius:999px;background:rgba(245,158,11,0.16);color:var(--warning);font-size:11px;font-weight:700;">Belum Lunas (${formatRp(sisa)})</span>`
+      : `<span style="padding:3px 10px;border-radius:999px;background:rgba(16,185,129,0.16);color:var(--success);font-size:11px;font-weight:700;">✓ Lunas</span>`;
+    return `
+      <tr>
+        <td>${idx + 1}</td>
+        <td><span style="padding:3px 8px;border-radius:999px;border:1px solid var(--border);font-size:11px;font-weight:700;">${escapeHtml(p.id.slice(0, 10))}</span></td>
+        <td><b>${escapeHtml(p.supplierName || 'Umum')}</b></td>
+        <td style="color:var(--muted);font-size:12px;">${formatDateTime(p.date)}</td>
+        <td>${p.items.length} item</td>
+        <td><b>${formatRp(p.total)}</b></td>
+        <td>${badge}</td>
+        <td>
+          ${p.status === 'tempo' ? `<button class="btn btn-sm btn-warning" style="min-height:44px;" onclick="openTempoPayModal('${p.id}')">Bayar</button>` : '<span style="color:var(--muted);font-size:12px;">-</span>'}
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  const mobileCards = list.map(p => {
     const sisa = Math.max(0, p.total - (p.paidAmount || 0));
     return `
       <div class="card">
         <div class="row-between">
           <div>
-            <div style="font-weight:700;">${escapeHtml(p.supplierName)}</div>
+            <div style="font-weight:700;">${escapeHtml(p.supplierName || 'Umum')}</div>
             <div style="font-size:12px;color:var(--muted);">${formatDateTime(p.date)} • ${p.items.length} item</div>
-            <div style="font-size:13px;">Total: <b>${formatRp(p.total)}</b> ${p.status === 'tempo' ? `<span style="color:var(--danger);">(Sisa Tempo: ${formatRp(sisa)})</span>` : '<span style="color:var(--success);">(Lunas)</span>'}</div>
+            <div style="font-size:13px;margin-top:4px;">Total: <b>${formatRp(p.total)}</b> ${p.status === 'tempo' ? `<span style="color:var(--warning);">(Sisa: ${formatRp(sisa)})</span>` : '<span style="color:var(--success);">(Lunas)</span>'}</div>
           </div>
-          ${p.status === 'tempo' ? `<button class="btn btn-sm btn-warning" onclick="openTempoPayModal('${p.id}')">Bayar</button>` : ''}
+          ${p.status === 'tempo' ? `<button class="btn btn-sm btn-warning" style="min-height:44px;" onclick="openTempoPayModal('${p.id}')">Bayar</button>` : ''}
         </div>
       </div>
     `;
-  }).join('') || '<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">Belum ada nota belanja.</div>';
+  }).join('');
+
+  el.innerHTML = `
+    <div class="card inv-desktop-table" style="padding:0;overflow-x:auto;">
+      <table class="inv-desktop-table">
+        <thead><tr><th>No</th><th>No. PO</th><th>Supplier</th><th>Tanggal</th><th>Item</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody>${desktopRows}</tbody>
+      </table>
+    </div>
+    <div class="inv-mobile-cards">${mobileCards}</div>
+  `;
 }
 
 function openTempoPayModal(poId) {
