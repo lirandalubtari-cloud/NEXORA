@@ -2076,10 +2076,32 @@ function renderKasBankPage() {
   document.getElementById('kbCashOut').textContent = formatRp(poOut + manOut);
   document.getElementById('kbNet').textContent = formatRp(net);
 
+  const kbChart = document.getElementById('kbChart');
+  if (kbChart) {
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      const key = d.toISOString().slice(0, 10);
+      const label = d.toLocaleDateString('id-ID', { weekday: 'short' });
+      const dayIn = state.transactions.filter(t => (t.date || '').slice(0, 10) === key && t.paymentMethod !== 'kasbon').reduce((s, t) => s + (t.total || 0), 0)
+        + state.manualCash.filter(m => (m.date || '').slice(0, 10) === key && m.type === 'in').reduce((s, m) => s + m.amount, 0);
+      days.push({ label, val: dayIn });
+    }
+    const maxV = Math.max(10000, ...days.map(d => d.val));
+    kbChart.innerHTML = days.map(d => {
+      const h = Math.max(6, Math.round((d.val / maxV) * 75));
+      return `<div class="chart-col" title="${formatRp(d.val)}">
+        <div class="chart-bar" style="height:${h}px;width:100%;background:linear-gradient(180deg,var(--primary),var(--primary-dark));border-radius:6px 6px 0 0;"></div>
+        <div style="font-size:10px;color:var(--muted);margin-top:4px;">${d.label}</div>
+      </div>`;
+    }).join('');
+  }
+
   const el = document.getElementById('kbManualList');
   if (!el) return;
   el.innerHTML = state.manualCash.map(m => `
-    <div class="card">
+    <div style="padding:8px 0;border-bottom:1px solid var(--border);">
       <div class="row-between">
         <div>
           <div style="font-weight:700;font-size:13px;">${escapeHtml(m.note || '-')}</div>
@@ -2088,7 +2110,7 @@ function renderKasBankPage() {
         <b style="color:${m.type === 'in' ? 'var(--success)' : 'var(--danger)'};">${m.type === 'in' ? '+' : '-'}${formatRp(m.amount)}</b>
       </div>
     </div>
-  `).join('');
+  `).join('') || '<div style="text-align:center;color:var(--muted);font-size:12px;padding:16px 0;">Belum ada mutasi kas manual.</div>';
 }
 
 function saveManualCash() {
