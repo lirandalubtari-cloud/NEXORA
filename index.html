@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./src/design-kit/NEXORA_Supplier_Design_Kit_v1.0/NEXORA_Supplier_Design_Kit_v1.0/css/supplier-layout.css" />
   <link rel="stylesheet" href="./src/design-kit/NEXORA_Report_Design_Kit_v1.0/NEXORA_Report_Design_Kit_v1.0/css/report-layout.css" />
   <link rel="stylesheet" href="./src/design-kit/NEXORA_Kas_Bank_Design_Kit_v1.0/NEXORA_Kas_Bank_Design_Kit_v1.0/css/kas-bank-layout.css" />
+  <link rel="stylesheet" href="./src/design-kit/NEXORA_Settings_Two_Column_Design_Kit_v1.0/NEXORA_Settings_Two_Column_Design_Kit_v1.0/css/settings-layout.css" />
   <style>
     :root {
       --primary: #DC2626;
@@ -98,6 +99,7 @@
     body.dark img[src*="design-kit/NEXORA_Supplier_Design_Kit_v1.0/NEXORA_Supplier_Design_Kit_v1.0/assets/icons"],
     body.dark img[src*="design-kit/NEXORA_Report_Design_Kit_v1.0/NEXORA_Report_Design_Kit_v1.0/assets/icons"],
     body.dark img[src*="design-kit/NEXORA_Kas_Bank_Design_Kit_v1.0/NEXORA_Kas_Bank_Design_Kit_v1.0/assets/icons"],
+    body.dark img[src*="design-kit/NEXORA_Settings_Two_Column_Design_Kit_v1.0/NEXORA_Settings_Two_Column_Design_Kit_v1.0/assets/icons"],
     .pos-header .icon-btn img,
     .btn-primary img,
     .btn-success img,
@@ -383,14 +385,22 @@
     .rep-analytics-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
     .kb-workspace-grid { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
     @media (min-width: 768px) { .kb-workspace-grid { grid-template-columns: repeat(2, 1fr); } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .kb-workspace-grid { grid-template-columns: 1.1fr 1fr 1fr; } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) {
       .rep-kpi-grid { grid-template-columns: repeat(3, 1fr); }
       .rep-analytics-grid { grid-template-columns: 1.2fr 1fr; }
     }
     .kb-workspace-grid { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
     @media (min-width: 768px) { .kb-workspace-grid { grid-template-columns: repeat(2, 1fr); } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .kb-workspace-grid { grid-template-columns: 1.1fr 1fr 1fr; } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) {
       .dash-kpi-grid { grid-template-columns: repeat(5, 1fr); }
       .dash-bottom-grid { grid-template-columns: 1fr 1fr; }
@@ -406,14 +416,22 @@
     .rep-analytics-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
     .kb-workspace-grid { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
     @media (min-width: 768px) { .kb-workspace-grid { grid-template-columns: repeat(2, 1fr); } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .kb-workspace-grid { grid-template-columns: 1.1fr 1fr 1fr; } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) {
       .rep-kpi-grid { grid-template-columns: repeat(3, 1fr); }
       .rep-analytics-grid { grid-template-columns: 1.2fr 1fr; }
     }
     .kb-workspace-grid { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
     @media (min-width: 768px) { .kb-workspace-grid { grid-template-columns: repeat(2, 1fr); } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .kb-workspace-grid { grid-template-columns: 1.1fr 1fr 1fr; } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) {
       .cust-kpi-grid { grid-template-columns: repeat(4, 1fr); }
       .cust-workspace { grid-template-columns: 72% 1fr; }
@@ -433,14 +451,22 @@
     .rep-analytics-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
     .kb-workspace-grid { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
     @media (min-width: 768px) { .kb-workspace-grid { grid-template-columns: repeat(2, 1fr); } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .kb-workspace-grid { grid-template-columns: 1.1fr 1fr 1fr; } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) {
       .rep-kpi-grid { grid-template-columns: repeat(3, 1fr); }
       .rep-analytics-grid { grid-template-columns: 1.2fr 1fr; }
     }
     .kb-workspace-grid { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
     @media (min-width: 768px) { .kb-workspace-grid { grid-template-columns: repeat(2, 1fr); } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .kb-workspace-grid { grid-template-columns: 1.1fr 1fr 1fr; } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) {
       .cust-kpi-grid { grid-template-columns: repeat(4, 1fr); }
       .cust-workspace { grid-template-columns: 72% 1fr; }
@@ -736,14 +762,22 @@
     .rep-analytics-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
     .kb-workspace-grid { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
     @media (min-width: 768px) { .kb-workspace-grid { grid-template-columns: repeat(2, 1fr); } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .kb-workspace-grid { grid-template-columns: 1.1fr 1fr 1fr; } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) {
       .rep-kpi-grid { grid-template-columns: repeat(3, 1fr); }
       .rep-analytics-grid { grid-template-columns: 1.2fr 1fr; }
     }
     .kb-workspace-grid { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
     @media (min-width: 768px) { .kb-workspace-grid { grid-template-columns: repeat(2, 1fr); } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .kb-workspace-grid { grid-template-columns: 1.1fr 1fr 1fr; } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) {
       .dash-kpi-grid { grid-template-columns: repeat(5, 1fr); }
       .dash-bottom-grid { grid-template-columns: 1fr 1fr; }
@@ -759,14 +793,22 @@
     .rep-analytics-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
     .kb-workspace-grid { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
     @media (min-width: 768px) { .kb-workspace-grid { grid-template-columns: repeat(2, 1fr); } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .kb-workspace-grid { grid-template-columns: 1.1fr 1fr 1fr; } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) {
       .rep-kpi-grid { grid-template-columns: repeat(3, 1fr); }
       .rep-analytics-grid { grid-template-columns: 1.2fr 1fr; }
     }
     .kb-workspace-grid { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
     @media (min-width: 768px) { .kb-workspace-grid { grid-template-columns: repeat(2, 1fr); } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .kb-workspace-grid { grid-template-columns: 1.1fr 1fr 1fr; } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) {
       .cust-kpi-grid { grid-template-columns: repeat(4, 1fr); }
       .cust-workspace { grid-template-columns: 72% 1fr; }
@@ -786,14 +828,22 @@
     .rep-analytics-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
     .kb-workspace-grid { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
     @media (min-width: 768px) { .kb-workspace-grid { grid-template-columns: repeat(2, 1fr); } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .kb-workspace-grid { grid-template-columns: 1.1fr 1fr 1fr; } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) {
       .rep-kpi-grid { grid-template-columns: repeat(3, 1fr); }
       .rep-analytics-grid { grid-template-columns: 1.2fr 1fr; }
     }
     .kb-workspace-grid { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
     @media (min-width: 768px) { .kb-workspace-grid { grid-template-columns: repeat(2, 1fr); } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .kb-workspace-grid { grid-template-columns: 1.1fr 1fr 1fr; } }
+    .set-two-col { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 768px) { .set-two-col { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) {
       .cust-kpi-grid { grid-template-columns: repeat(4, 1fr); }
       .cust-workspace { grid-template-columns: 72% 1fr; }
