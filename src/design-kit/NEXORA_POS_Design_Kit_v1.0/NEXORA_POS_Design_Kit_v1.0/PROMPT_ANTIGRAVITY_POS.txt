@@ -1,0 +1,34 @@
+PROMPT ANTIGRAVITY — REDESIGN HALAMAN POS / KASIR (LIGHT & DARK)
+
+Saya memberikan dua screenshot halaman POS (Dark Mode dan Light Mode) serta ZIP NEXORA_POS_Design_Kit_v1.0.
+
+TUJUAN
+Redesign POS menjadi UI retail premium, modern, cepat dipakai, dan nyaman di Android/tablet/desktop. Implementasikan Light dan Dark Mode. Jangan hanya mengganti warna CSS.
+
+AUDIT WAJIB
+1. Audit struktur proyek dan identifikasi halaman POS yang sebenarnya.
+2. Temukan fungsi pencarian, scan barcode/USB, filter kategori, grid/list produk, add-to-cart, cart, hold, reset, metode pembayaran, input uang diterima, hitung kembalian, dan selesai/cetak.
+3. Identifikasi sumber data dan semua event handler.
+4. Buat backup/Git checkpoint.
+5. Jangan menebak nama file/API.
+
+REDESIGN KOMPONEN
+A. TOP BAR: tombol keluar, identitas kasir, Hold dengan jumlah transaksi, Scan, dan theme toggle existing.
+B. KATALOG: search dengan dukungan scanner existing, Grid/List jika tersedia, filter kategori, product cards baru, foto produk asli jika tersedia, nama, stok, harga, dan tombol tambah. Jika tidak ada foto, gunakan fallback visual yang dirancang baik, bukan emoji kotak.
+C. CHECKOUT: empty-cart state yang baik, daftar item, kontrol kuantitas/hapus, total tagihan, Tunai/QRIS/Kasbon jika tersedia, input uang diterima, tombol nominal cepat, kembalian, Hold, Reset, Selesai & Cetak.
+D. RESPONSIVE: desktop katalog kiri dan checkout kanan; tablet proporsional; Android portrait gunakan susunan yang nyaman, checkout mudah dijangkau, tidak ada horizontal overflow. Tap target minimal 44x44 CSS px.
+
+LIGHT MODE: putih/off-white, teks gelap, border dan shadow lembut, aksen merah/coral, success hijau.
+DARK MODE: navy gelap berlapis, aksen cyan/teal, teks terang, glow minimal.
+
+ASSET WAJIB
+Gunakan css/theme-light.css, css/theme-dark.css, css/pos-layout.css, assets/icons/*.svg, assets/background/*.svg. Periksa setiap SVG dan pastikan benar-benar tampil. Buat pemetaan ikon ke komponen POS. Jangan mengganti ikon yang disediakan dengan emoji/generic icons. Jangan memasang theme manager kedua jika aplikasi sudah punya satu.
+
+BATASAN BUSINESS LOGIC
+Jangan mengubah database/schema, struktur data produk, harga/stok, barcode scanner, kategori, cart, kalkulasi total, payment logic, uang diterima/kembalian, hold/resume, reset, print/receipt, routing/authentication, atau event handler bisnis existing. Markup/CSS boleh dibangun ulang selama binding dan fungsi lama tetap bekerja. Jangan pakai dummy data.
+
+PENGUJIAN
+Tes pencarian, scanner, kategori, add-to-cart, kuantitas/hapus, Hold/resume, Reset, Tunai/QRIS/Kasbon sesuai fitur existing, uang diterima/kembalian, Selesai & Cetak, theme toggle, viewport 360/390/768/1366px, console, dan overflow.
+
+OUTPUT
+Laporkan file diubah, ikon yang benar-benar dipakai, komponen yang dibangun ulang, backup/checkpoint, hasil pengujian, dan screenshot Light serta Dark. Jangan lanjut ke halaman lain sebelum saya review hasil POS.

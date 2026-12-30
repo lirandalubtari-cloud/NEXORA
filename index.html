@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="./src/design-kit/NEXORA_Dashboard_Design_Kit_v1.0/css/theme-light.css" />
   <link rel="stylesheet" href="./src/design-kit/NEXORA_Dashboard_Design_Kit_v1.0/css/theme-dark.css" />
   <link rel="stylesheet" href="./src/design-kit/NEXORA_Dashboard_Design_Kit_v1.0/css/dashboard-components.css" />
+  <link rel="stylesheet" href="./src/design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/css/pos-layout.css" />
   <style>
     :root {
       --primary: #DC2626;
@@ -83,8 +84,17 @@
       background-size: cover;
       background-position: center;
     }
-    body.dark img[src*="design-kit/NEXORA_Dashboard_Design_Kit_v1.0/assets/icons"] {
+    body.dark img[src*="design-kit/NEXORA_Dashboard_Design_Kit_v1.0/assets/icons"],
+    body.dark img[src*="design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/assets/icons"],
+    .pos-header .icon-btn img,
+    .btn-primary img,
+    .btn-success img,
+    .btn-danger img {
       filter: brightness(0) invert(1);
+    }
+    @media (max-width: 480px) {
+      .pos-brand-text { display: none; }
+      .pos-header .icon-btn { padding: 6px 8px; font-size: 12px; }
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -1108,10 +1118,15 @@
   <!-- FULL SCREEN POS MODE OVERLAY -->
   <div id="posOverlay" class="pos-overlay">
     <div class="pos-header">
-      <button class="icon-btn" onclick="closePosMode()">← Keluar</button>
-      <div class="row">
-        <button class="icon-btn" onclick="openHeldOrdersModal()">⏸ Hold (<span id="posHoldBadge">0</span>)</button>
-        <button class="icon-btn" style="background:#fff; color:var(--primary);" onclick="openScanner('kasir')">📷 Scan</button>
+      <div class="row" style="gap:10px;">
+        <button class="icon-btn" style="min-height:44px;" onclick="closePosMode()">← Keluar</button>
+        <img src="./src/assets/logo/nexora-mark.svg" width="26" height="26" alt="NEXORA" style="border-radius:6px;" />
+        <span class="pos-brand-text" style="font-weight:800;font-size:15px;">NEXORA POS</span>
+      </div>
+      <div class="row" style="gap:8px;">
+        <button class="icon-btn" style="min-height:44px;" onclick="openHeldOrdersModal()"><img src="./src/design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/assets/icons/hold.svg" width="16" height="16" alt="" /> Hold (<span id="posHoldBadge">0</span>)</button>
+        <button class="icon-btn" style="background:var(--primary); color:#fff;min-height:44px;" onclick="openScanner('kasir')"><img src="./src/design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/assets/icons/scan.svg" width="16" height="16" alt="" /> Scan</button>
+        <button class="icon-btn" style="min-height:44px;" onclick="toggleTheme()" title="Ganti Tema">◐</button>
       </div>
     </div>
 
@@ -1156,9 +1171,9 @@
           </div>
 
           <div class="grid-3" style="margin-bottom:8px;">
-            <button type="button" id="posInlinePayCash" class="btn btn-sm btn-primary" onclick="setInlinePayMethod('cash')">Tunai</button>
-            <button type="button" id="posInlinePayQris" class="btn btn-sm btn-outline" onclick="setInlinePayMethod('qris')">QRIS</button>
-            <button type="button" id="posInlinePayKasbon" class="btn btn-sm btn-outline" onclick="setInlinePayMethod('kasbon')">Kasbon</button>
+            <button type="button" id="posInlinePayCash" class="btn btn-sm btn-primary" style="min-height:44px;" onclick="setInlinePayMethod('cash')"><img src="./src/design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/assets/icons/cash.svg" width="16" height="16" alt="" /> Tunai</button>
+            <button type="button" id="posInlinePayQris" class="btn btn-sm btn-outline" style="min-height:44px;" onclick="setInlinePayMethod('qris')"><img src="./src/design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/assets/icons/qr.svg" width="16" height="16" alt="" /> QRIS</button>
+            <button type="button" id="posInlinePayKasbon" class="btn btn-sm btn-outline" style="min-height:44px;" onclick="setInlinePayMethod('kasbon')"><img src="./src/design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/assets/icons/user.svg" width="16" height="16" alt="" /> Kasbon</button>
           </div>
 
           <div id="posInlineCashSec">
@@ -1184,9 +1199,9 @@
           </div>
 
           <div class="row" style="gap:6px;">
-            <button type="button" class="btn btn-sm btn-outline" style="min-height:44px;" onclick="holdCurrentCart()">⏸ Hold</button>
-            <button type="button" class="btn btn-sm btn-danger" style="min-height:44px;" onclick="clearCart()">↺ Reset</button>
-            <button type="button" class="btn btn-success" style="flex:1;min-height:44px;font-size:14px;font-weight:800;" onclick="completeInlineCheckout()">✓ Selesai &amp; Cetak</button>
+            <button type="button" class="btn btn-sm btn-outline" style="min-height:44px;" onclick="holdCurrentCart()"><img src="./src/design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/assets/icons/hold.svg" width="15" height="15" alt="" /> Hold</button>
+            <button type="button" class="btn btn-sm btn-danger" style="min-height:44px;" onclick="clearCart()"><img src="./src/design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/assets/icons/reset.svg" width="15" height="15" alt="" /> Reset</button>
+            <button type="button" class="btn btn-success" style="flex:1;min-height:44px;font-size:14px;font-weight:800;" onclick="completeInlineCheckout()">✓ Selesai &amp; Cetak <img src="./src/design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/assets/icons/print.svg" width="16" height="16" alt="" /></button>
           </div>
         </div>
       </div>

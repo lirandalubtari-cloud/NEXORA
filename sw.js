@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kasir-retail-offline-v60';
+const CACHE_NAME = 'kasir-retail-offline-v63';
 const ASSETS = [
   './',
   './index.html',

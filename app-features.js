@@ -879,11 +879,17 @@ function renderPosProducts() {
         ${qtyBadge}
         ${p.photo
           ? `<img src="${p.photo}" alt="${escapeHtml(p.name)}" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;margin-bottom:6px;display:block;border:1px solid var(--border);" />`
-          : `<div style="width:100%;aspect-ratio:1/1;border-radius:8px;margin-bottom:6px;background:var(--surface);border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--muted);">📦</div>`
+          : `<div style="width:100%;aspect-ratio:1/1;border-radius:8px;margin-bottom:6px;background:var(--surface);border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;"><img src="./src/design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/assets/icons/box.svg" width="32" height="32" alt="" style="opacity:0.55;" /></div>`
         }
         <div style="font-weight:700;font-size:13px;line-height:1.25;">${escapeHtml(p.name)}</div>
         <div style="font-size:11px;color:var(--muted);margin-top:2px;">Stok: ${p.stock} ${escapeHtml(p.unit || 'pcs')}</div>
-        <div style="font-weight:800;color:var(--primary);margin-top:4px;">${formatRp(p.sell)}</div>
+        <div class="row-between" style="margin-top:6px;">
+          <span style="font-weight:800;color:var(--primary);">${formatRp(p.sell)}</span>
+          <div class="row" style="gap:6px;">
+            ${inCart ? `<button type="button" onclick="event.stopPropagation();removeFromCart('${p.id}')" style="width:34px;height:34px;border-radius:999px;background:rgba(255,89,100,0.18);border:1px solid var(--danger);color:var(--danger);font-size:18px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;line-height:1;">−</button>` : ''}
+            <span style="width:26px;height:26px;border-radius:999px;background:var(--primary-soft);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;"><img src="./src/design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/assets/icons/plus.svg" width="14" height="14" alt="+" /></span>
+          </div>
+        </div>
       </div>
     `; }).join('')}</div>`;
   } else {
@@ -923,6 +929,14 @@ function playBeep() {
     osc.start();
     osc.stop(ctx.currentTime + 0.08);
   } catch (_) {}
+}
+
+function removeFromCart(prodId) {
+  const idx = cart.findIndex(c => c.prodId === prodId);
+  if (idx < 0) return;
+  if (cart[idx].qty > 1) cart[idx].qty--;
+  else cart.splice(idx, 1);
+  updatePosCartBar();
 }
 
 function addToCart(prodId) {
@@ -983,7 +997,11 @@ function renderInlinePosPanel() {
         <button type="button" class="btn btn-sm btn-danger" style="padding:3px 7px;" onclick="changeCartQty(${i}, -${c.qty})">×</button>
       </div>
     </div>
-  `).join('') || '<div style="text-align:center;color:var(--muted);font-size:12px;padding:12px 0;">Keranjang kosong. Klik produk untuk menambah.</div>';
+  `).join('') || `<div style="text-align:center;color:var(--muted);font-size:12px;padding:18px 8px;">
+    <img src="./src/design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/assets/icons/cart.svg" width="36" height="36" alt="" style="opacity:0.6;margin-bottom:6px;" />
+    <div style="font-weight:700;color:var(--text);">Keranjang masih kosong</div>
+    <div>Klik produk di sebelah kiri untuk menambahkan.</div>
+  </div>`;
 
   const { total } = getInlineTotals();
   const totalEl = document.getElementById('posInlineTotal');
