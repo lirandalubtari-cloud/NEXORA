@@ -1,0 +1,144 @@
+/* NEXORA by AXIRON — UI/UX Migration Phase 1 (Global & Sidebar Selector Mapping) */
+
+body:not(.dark) #sideMenuDrawer.side-drawer {
+  --sb-bg: #fff9f9;
+  --sb-text: #182332;
+  --sb-muted: #71808c;
+  --sb-accent: #d7192d;
+  --sb-border: #f0cfd3;
+  --sb-soft: #fff0f1;
+  --sb-hover: #fff0f1;
+  --sb-icon-bg: #ffe6e8;
+  --sb-active: linear-gradient(100deg, #d7192d, #ed5965);
+  --sb-active-text: #ffffff;
+  --sb-shadow: 0 7px 18px rgba(215, 25, 45, 0.2);
+  --sb-status: rgba(255, 235, 237, 0.8);
+}
+
+body.dark #sideMenuDrawer.side-drawer {
+  --sb-bg: #06131d;
+  --sb-text: #eaf7f8;
+  --sb-muted: #91aab4;
+  --sb-accent: #12d7c7;
+  --sb-border: rgba(18, 215, 199, 0.2);
+  --sb-soft: rgba(18, 215, 199, 0.08);
+  --sb-hover: rgba(18, 215, 199, 0.08);
+  --sb-icon-bg: rgba(18, 215, 199, 0.07);
+  --sb-active: linear-gradient(100deg, rgba(0, 220, 200, 0.2), rgba(0, 110, 120, 0.12));
+  --sb-active-text: #27ead7;
+  --sb-shadow: inset 0 0 18px rgba(0, 220, 200, 0.08);
+  --sb-status: rgba(0, 220, 199, 0.04);
+}
+
+#sideMenuDrawer.side-drawer .side-nav-item {
+  position: relative;
+  color: var(--sb-text);
+  border-radius: 13px;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+#sideMenuDrawer.side-drawer .side-nav-item:hover {
+  background: var(--sb-hover);
+  transform: translateX(2px);
+}
+
+#sideMenuDrawer.side-drawer .side-icon-tile {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--sb-icon-bg);
+  border: 1px solid var(--sb-border);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+#sideMenuDrawer.side-drawer .side-nav-item.active {
+  background: var(--sb-active);
+  color: var(--sb-active-text);
+  box-shadow: var(--sb-shadow);
+  border-left: none;
+}
+
+#sideMenuDrawer.side-drawer .side-nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 3px;
+  border-radius: 4px;
+  background: var(--sb-accent);
+}
+
+#sideMenuDrawer.side-drawer .side-nav-item.active .side-icon-tile {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+@media (min-width: 769px) {
+  #sideMenuDrawer.side-drawer:not(.open) .side-nav-item:hover {
+    transform: none;
+  }
+  #sideMenuDrawer.side-drawer:not(.open) .side-nav-item.active::before {
+    display: none;
+  }
+}
+
+/* === Phase 2: Dashboard Selector Mapping === */
+#page-beranda .card,
+#dashSummaryPane .card {
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow, 0 8px 24px rgba(2, 12, 22, 0.08));
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+#page-beranda .stat-card,
+#dashSummaryPane .stat-card {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+}
+
+#page-beranda .chart-bar {
+  transition: height 0.25s ease, filter 0.2s ease;
+}
+
+#page-beranda .chart-bar:hover {
+  filter: brightness(1.15);
+}
+
+/* === Phase 3: Global Modules Selector Mapping (POS, Inventory, PO, Customer, Supplier, Report, Kas & Bank, Settings) === */
+.page .card {
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow, 0 6px 20px rgba(2, 12, 22, 0.06));
+}
+
+.page .btn {
+  border-radius: 12px;
+  font-weight: 700;
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.page .btn:active {
+  transform: scale(0.98);
+}
+
+.page input:not([type="checkbox"]):not([type="radio"]),
+.page select,
+.page textarea {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.page table th {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
