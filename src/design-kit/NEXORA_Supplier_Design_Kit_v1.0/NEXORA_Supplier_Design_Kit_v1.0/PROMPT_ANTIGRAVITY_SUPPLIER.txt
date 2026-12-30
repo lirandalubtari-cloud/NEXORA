@@ -1,0 +1,667 @@
+==========================================================
+NEXORA BY AXIRON
+UI/UX REDESIGN SPECIFICATION
+MODULE: DATA SUPPLIER & TEMPO
+VERSION: 2.0
+DESIGN: PREMIUM FUTURISTIC RETAIL
+THEME: LIGHT MODE + DARK MODE
+==========================================================
+
+PERAN:
+Bertindak sebagai Senior UI/UX Designer dan Senior Frontend Engineer.
+Lakukan redesign visual menyeluruh, bukan sekadar mengganti warna CSS.
+
+INPUT:
+1. Screenshot Data Supplier Light Mode.
+2. Screenshot Data Supplier Dark Mode.
+3. ZIP NEXORA_Supplier_Design_Kit_v1.0_Light_Dark.zip.
+
+TUJUAN:
+Membuat modul Supplier Management yang profesional, mudah dipindai,
+dan membantu toko mengelola kontak supplier, produk yang dipasok,
+riwayat pembelian, serta hutang tempo.
+
+Jangan mengarang fitur atau angka yang tidak didukung data existing.
+
+==========================================================
+A. AUDIT SEBELUM CODING
+==========================================================
+
+Audit:
+- Struktur halaman Data Supplier & Tempo.
+- Model dan sumber data supplier.
+- Relasi supplier dengan produk.
+- Relasi supplier dengan Purchase Order/pembelian.
+- Data kontak dan alamat.
+- Data hutang tempo dan pembayaran jika tersedia.
+- Fungsi tambah, edit, hapus, detail supplier.
+- Semua modal, validasi, event handler, dan integrasi existing.
+
+Identifikasi field yang benar-benar ada.
+Buat backup/Git checkpoint.
+Jangan menebak schema/API.
+
+==========================================================
+B. GLOBAL HEADER DAN PAGE CONTAINER
+==========================================================
+
+Pertahankan global header aplikasi yang sudah ada.
+Jangan membuat header duplikat.
+
+Konten:
+- Max width 1600px.
+- Desktop padding 20-24px.
+- Tablet 16px.
+- Mobile 10-12px.
+- Jarak antarseksi 14-18px.
+- Hindari konten terlalu melebar dan terlalu kosong.
+
+==========================================================
+C. PAGE HERO
+==========================================================
+
+Buat hero section yang jelas.
+
+KIRI:
+- Icon truck/building supplier dalam container 48x48px.
+- Judul "Data Supplier & Tempo".
+- Deskripsi "Kelola kontak, produk pasokan, riwayat pembelian,
+  dan hutang tempo supplier."
+
+KANAN:
+- Tombol utama "+ Supplier".
+- Ikon user-plus/plus SVG.
+- Tinggi tombol 44-48px.
+- Rounded 12-14px.
+- Primary accent.
+
+Hero:
+- Padding 18-22px.
+- Radius 16-18px.
+- Surface utama.
+- Border tipis.
+- Shadow lembut.
+- Susunan responsif.
+
+==========================================================
+D. SUPPLIER KPI SUMMARY
+==========================================================
+
+Tambahkan bagian ringkasan di bawah hero jika datanya tersedia.
+
+Kartu yang direkomendasikan:
+
+1. TOTAL SUPPLIER
+   Ikon Building/Truck.
+   Jumlah supplier tersimpan.
+
+2. SUPPLIER AKTIF
+   Ikon Check Circle/Activity.
+   Jumlah supplier aktif berdasarkan data/status existing.
+
+3. TOTAL PRODUK DIPASOK
+   Ikon Package.
+   Jumlah produk yang memiliki relasi supplier.
+
+4. TOTAL HUTANG TEMPO
+   Ikon Wallet.
+   Total kewajiban tempo yang masih berjalan.
+
+5. JATUH TEMPO
+   Ikon Calendar Clock.
+   Jumlah atau nilai kewajiban yang sudah/dekat jatuh tempo,
+   hanya jika tanggal jatuh tempo tersedia.
+
+Layout:
+- Desktop: 4 kartu per baris, kartu kelima dapat menjadi baris berikutnya
+  atau KPI utama digabung secara proporsional.
+- Tablet: 2 kolom.
+- Mobile: 2 kolom, angka tidak terpotong.
+
+Setiap kartu:
+- Ikon container 42-46px.
+- Label 11-13px.
+- Nilai 20-26px.
+- Keterangan kecil bila bermanfaat.
+- Surface dan border konsisten.
+
+Jangan tampilkan KPI tanpa data yang valid.
+Jangan membuat nilai dummy.
+Jangan menghitung hutang dari total pembelian tanpa memperhitungkan
+pembayaran dan status yang benar.
+
+==========================================================
+E. TOOLBAR PENCARIAN DAN FILTER
+==========================================================
+
+Letakkan toolbar sebelum daftar supplier.
+
+SEARCH:
+Placeholder:
+"Cari nama supplier, nomor HP, alamat, atau produk..."
+
+- Search icon di kiri.
+- Tinggi 44-48px.
+- Lebar fleksibel.
+- Focus state jelas.
+- Debounce jika sesuai pola existing.
+
+FILTER:
+Tombol filter dengan ikon funnel.
+
+Pilihan filter jika didukung:
+- Semua Supplier.
+- Supplier Aktif.
+- Memiliki Produk.
+- Memiliki Hutang Tempo.
+- Jatuh Tempo.
+- Tidak Memiliki Hutang.
+
+SORTING jika tersedia:
+- Nama A-Z.
+- Produk terbanyak.
+- Pembelian terbesar.
+- Hutang tempo terbesar.
+- Transaksi terbaru.
+
+Tambahkan tombol reset filter jika filter aktif.
+Jangan membuat filter yang tidak memiliki dasar data.
+
+==========================================================
+F. SUPPLIER LIST — DESKTOP
+==========================================================
+
+Gunakan layout card grid atau tabel modern sesuai kepadatan data.
+Utamakan card grid untuk identitas supplier dan tabel jika data
+transaksi supplier sudah banyak.
+
+Setiap supplier harus memiliki visual identity card.
+
+CARD STRUCTURE:
+
+1. TOP AREA
+   - Avatar/icon supplier.
+   - Nama supplier.
+   - Status jika tersedia.
+   - Menu aksi.
+
+2. CONTACT AREA
+   - Ikon Phone + nomor telepon.
+   - Ikon Map Pin + alamat.
+   - Jangan tampilkan field kosong sebagai teks panjang.
+
+3. PRODUCT AREA
+   - Label "Produk Dipasok".
+   - Jumlah produk.
+   - Daftar nama produk secara ringkas.
+   - Maksimal 2-3 nama produk pada ringkasan.
+   - Jika lebih, tampilkan "+N produk lainnya".
+   - Sediakan aksi lihat semua produk.
+
+4. FINANCIAL AREA
+   Jika data tersedia:
+   - Total pembelian.
+   - Hutang tempo.
+   - Pembayaran terakhir.
+   - Jatuh tempo terdekat.
+
+   Jangan tampilkan bagian keuangan jika field tidak tersedia.
+
+5. ACTION AREA
+   - Detail.
+   - Edit.
+   - Hapus dengan konfirmasi.
+
+DESAIN CARD:
+- Padding 16-18px.
+- Radius 16px.
+- Border tipis.
+- Shadow halus.
+- Gap 12-14px.
+- Hover elevation ringan.
+- Ikon konsisten.
+- Tidak terlalu padat.
+
+Gunakan 2 kolom pada desktop menengah dan 3 kolom
+jika lebar layar memungkinkan tanpa membuat card terlalu sempit.
+
+==========================================================
+G. SUPPLIER IDENTITY
+==========================================================
+
+Avatar supplier:
+- Bentuk rounded square 44-48px.
+- Inisial nama supplier jika tidak ada logo.
+- Warna soft mengikuti theme.
+- Jangan membuat logo palsu.
+
+Nama supplier:
+- 16-18px.
+- Weight 700-800.
+- Maksimal dua baris.
+- Overflow-wrap yang baik.
+
+Nomor telepon:
+- Ikon phone kecil.
+- Warna muted.
+- Dapat ditekan untuk membuka aplikasi telepon jika perangkat mendukung.
+
+Alamat:
+- Ikon map pin.
+- Tampilkan ringkas.
+- Jangan memaksa alamat panjang memenuhi satu baris.
+
+==========================================================
+H. PRODUK YANG DIPASOK
+==========================================================
+
+Ini merupakan informasi penting.
+
+Buat area khusus:
+"Produk Dipasok"
+
+Tampilkan:
+- Jumlah produk terkait.
+- Nama produk.
+- SKU jika tersedia.
+- Status produk jika relevan.
+
+Pada card ringkas:
+Tampilkan maksimal 2-3 produk.
+
+Jika lebih banyak:
+Tampilkan "+N produk lainnya".
+
+Ketika ditekan:
+Buka daftar produk terkait supplier.
+
+Jangan mengubah relasi produk-supplier.
+Jangan membuat relasi baru tanpa persetujuan.
+
+==========================================================
+I. SUPPLIER DETAIL VIEW
+==========================================================
+
+Ketika supplier dipilih, tampilkan halaman detail atau drawer.
+
+Susun dalam section:
+
+1. INFORMASI SUPPLIER
+   - Nama.
+   - Nomor telepon.
+   - Alamat.
+   - Catatan jika tersedia.
+
+2. PRODUK DIPASOK
+   - Daftar produk.
+   - SKU.
+   - Satuan jika tersedia.
+   - Riwayat harga beli jika tersedia.
+
+3. RIWAYAT PEMBELIAN
+   - Nomor PO.
+   - Tanggal.
+   - Jumlah item.
+   - Total.
+   - Status pembayaran.
+
+4. HUTANG TEMPO
+   - Total kewajiban.
+   - Sudah dibayar.
+   - Sisa hutang.
+   - Jatuh tempo.
+   - Status.
+
+5. RIWAYAT PEMBAYARAN
+   - Tanggal.
+   - Nominal.
+   - Referensi transaksi.
+   - Status.
+
+Tampilkan hanya data yang benar-benar tersedia.
+
+==========================================================
+J. TEMPO / HUTANG SUPPLIER
+==========================================================
+
+Karena judul modul mencantumkan Tempo,
+buat area informasi hutang supplier yang mudah ditemukan.
+
+Jika data tempo tersedia:
+- Tampilkan total hutang belum lunas.
+- Tampilkan daftar supplier dengan saldo hutang.
+- Tampilkan tanggal jatuh tempo.
+- Tampilkan badge status.
+
+Status visual:
+- Lunas: hijau.
+- Belum lunas: amber.
+- Terlambat: merah.
+- Belum jatuh tempo: biru/cyan.
+
+Jika tidak ada data tempo:
+Tampilkan empty state yang informatif.
+
+Jangan membuat transaksi hutang atau pembayaran baru
+hanya untuk mendukung tampilan.
+
+Pembayaran hutang tetap menggunakan mekanisme existing.
+
+==========================================================
+K. ADD / EDIT SUPPLIER FORM
+==========================================================
+
+Redesign form tambah dan edit supplier jika tersedia.
+
+Susunan form:
+
+SECTION 1 — INFORMASI DASAR
+- Nama supplier (wajib).
+- Nomor telepon.
+- Alamat.
+
+SECTION 2 — INFORMASI TAMBAHAN
+- Email jika tersedia.
+- Catatan jika tersedia.
+- Status jika model data mendukung.
+
+SECTION 3 — PRODUK TERKAIT
+- Pilih produk yang dipasok jika relasi existing mendukung.
+- Gunakan searchable multi-select jika sesuai.
+- Tampilkan produk terpilih sebagai chips/list.
+
+FOOTER:
+- Batal.
+- Simpan Supplier.
+
+Desain:
+- Label berada di atas input.
+- Field wajib diberi indikator.
+- Validasi tampil dekat field.
+- Tombol simpan jelas.
+- Mobile form satu kolom.
+- Desktop dapat dua kolom jika sesuai.
+
+Jangan menambahkan field database baru tanpa persetujuan.
+
+==========================================================
+L. EMPTY STATE
+==========================================================
+
+Jika tidak ada supplier:
+- Ilustrasi SVG truck/building.
+- Judul "Belum Ada Supplier".
+- Deskripsi singkat.
+- Tombol "+ Supplier".
+
+Jika pencarian tidak menemukan hasil:
+- "Supplier tidak ditemukan."
+- Tombol reset pencarian.
+
+Jika supplier belum memiliki produk:
+- "Belum ada produk yang terhubung."
+
+Jika supplier tidak memiliki hutang:
+- Tampilkan status "Tidak ada hutang tempo".
+
+==========================================================
+M. LIGHT MODE
+==========================================================
+
+Background:
+#F3F6FA
+
+Surface:
+#FFFFFF
+
+Secondary:
+#F8FAFC
+
+Text:
+#172638
+
+Muted:
+#68798B
+
+Accent:
+#D7192D
+
+Success:
+#16834F
+
+Warning:
+#C27A12
+
+Danger:
+#D7192D
+
+Border:
+#E8D8DC
+
+Visual:
+- Bersih.
+- Elegan.
+- White surface.
+- Red accent.
+- Soft shadow.
+- Tidak monoton.
+
+==========================================================
+N. DARK MODE
+==========================================================
+
+Background:
+#06131D
+
+Surface:
+#0A1D29
+
+Secondary:
+#0D2633
+
+Text:
+#EAF8F8
+
+Muted:
+#91AAB4
+
+Accent:
+#12CFC2
+
+Success:
+#39D69B
+
+Warning:
+#F2BD55
+
+Danger:
+#FF5B68
+
+Border:
+rgba(35,205,205,0.20)
+
+Visual:
+- Deep navy.
+- Cyan/teal accent.
+- Grid background halus.
+- Surface berlapis.
+- Border cyan tipis.
+- Glow minimal.
+
+==========================================================
+O. ICONOGRAPHY DAN ASSET
+==========================================================
+
+Gunakan asset ZIP:
+
+css/theme-light.css
+css/theme-dark.css
+css/supplier-layout.css
+
+assets/icons/
+
+Mapping:
+truck.svg -> Supplier hero.
+building-2.svg -> Identitas supplier.
+phone.svg -> Nomor telepon.
+package.svg -> Produk dipasok.
+wallet.svg -> Hutang tempo.
+calendar-clock.svg -> Jatuh tempo.
+search.svg -> Search.
+filter.svg -> Filter.
+plus.svg -> Tambah supplier.
+edit.svg -> Edit.
+trash.svg -> Hapus.
+history.svg -> Riwayat.
+receipt.svg -> Riwayat pembelian.
+download.svg -> Ekspor.
+eye.svg -> Detail.
+
+Gunakan:
+assets/background/light-suppliers.svg
+assets/background/dark-suppliers.svg
+
+Semua ikon harus benar-benar digunakan pada UI.
+Jangan mengganti dengan emoji.
+Jangan mengabaikan file asset.
+
+==========================================================
+P. RESPONSIVE DESIGN
+==========================================================
+
+Desktop 1366px:
+- Hero satu baris.
+- KPI 4 kolom.
+- Toolbar satu baris.
+- Supplier card grid 2-3 kolom.
+- Detail view menggunakan ruang secara optimal.
+
+Tablet 768px:
+- KPI 2 kolom.
+- Supplier card 1-2 kolom.
+- Toolbar dapat wrap.
+
+Android 390px:
+- Hero bertumpuk.
+- Tombol Supplier full width jika diperlukan.
+- KPI 2 kolom.
+- Supplier card satu kolom.
+- Kontak dan produk mudah dibaca.
+- Action tidak bertabrakan.
+
+Android 360px:
+- Tidak ada horizontal overflow.
+- Tidak ada teks terpotong.
+- Tombol minimal 44x44px.
+- Informasi penting tetap terlihat.
+- Tidak menggunakan tabel desktop yang dipaksa menyempit.
+
+==========================================================
+Q. FITUR TAMBAHAN YANG DIREKOMENDASIKAN
+==========================================================
+
+Implementasikan hanya jika didukung data dan business logic:
+
+1. Search supplier dan produk terkait.
+2. Filter supplier yang memiliki hutang tempo.
+3. Ringkasan hutang per supplier.
+4. Riwayat pembelian per supplier.
+5. Riwayat harga beli produk dari supplier.
+6. Peringatan jatuh tempo.
+7. Ekspor daftar supplier.
+8. Shortcut telepon supplier.
+
+Fitur pengingat jatuh tempo harus menggunakan tanggal
+dan status pembayaran yang valid.
+
+Jangan membuat sistem notifikasi palsu.
+
+Fitur yang memerlukan schema/API baru harus diajukan dahulu.
+
+==========================================================
+R. BATASAN BUSINESS LOGIC
+==========================================================
+
+JANGAN mengubah:
+- Database/schema.
+- Data supplier.
+- Relasi supplier-produk.
+- Data pembelian.
+- Data PO.
+- Harga beli.
+- Riwayat harga.
+- Hutang tempo.
+- Pembayaran hutang.
+- Perhitungan saldo hutang.
+- Status pembayaran.
+- Event handler bisnis existing.
+
+Jangan menggunakan dummy data.
+Jangan menghapus supplier existing.
+Jangan mengubah transaksi historis.
+Jangan membuat hutang/pembayaran palsu.
+
+Markup dan CSS boleh dibangun ulang selama seluruh binding,
+event handler, validasi, dan integrasi tetap berjalan.
+
+==========================================================
+S. IMPLEMENTATION RULES
+==========================================================
+
+1. Audit proyek terlebih dahulu.
+2. Backup/Git checkpoint.
+3. Identifikasi komponen existing.
+4. Bangun ulang tampilan secara terstruktur.
+5. Gunakan CSS variables.
+6. Gunakan asset ZIP.
+7. Jangan membuat theme manager kedua.
+8. Jangan merusak global header.
+9. Jangan menghapus fungsi lama.
+10. Jangan mengubah modul lain.
+11. Jangan berhenti pada CSS saja.
+12. Pastikan desain tampil di halaman aplikasi sesungguhnya.
+
+==========================================================
+T. PENGUJIAN
+==========================================================
+
+Tes:
+- Daftar supplier.
+- Tambah supplier.
+- Edit supplier.
+- Hapus supplier dengan konfirmasi.
+- Search.
+- Filter.
+- Sorting.
+- Produk terkait supplier.
+- Detail supplier.
+- Riwayat pembelian.
+- Hutang tempo.
+- Pembayaran hutang sesuai alur existing.
+- Ekspor jika tersedia.
+- Light/Dark toggle.
+- Responsive 360/390/768/1366.
+- Console error.
+- Horizontal overflow.
+
+Jangan melakukan aksi destruktif pada data produksi.
+
+==========================================================
+U. HASIL AKHIR
+==========================================================
+
+Laporkan:
+1. File yang diubah.
+2. Komponen yang dibangun ulang.
+3. Asset SVG yang benar-benar digunakan.
+4. Fitur tambahan yang diimplementasikan.
+5. Fitur yang ditunda beserta alasannya.
+6. Backup/checkpoint.
+7. Hasil pengujian.
+8. Screenshot Light Mode.
+9. Screenshot Dark Mode.
+10. Screenshot Android portrait.
+
+JANGAN LANJUT KE MODUL LAIN.
+TUNGGU REVIEW DAN PERSETUJUAN PEMILIK APLIKASI.
+==========================================================

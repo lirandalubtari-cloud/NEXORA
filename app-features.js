@@ -643,27 +643,111 @@ function importProductsCSV(event) {
 
 // ================= SUPPLIER & BELANJA (PO) =================
 function renderSuppliersList() {
+  const all = state.suppliers || [];
+  const totalProds = state.products.filter(p => p.supplierId).length;
+  const totalTempo = state.purchases.filter(p => p.status === 'tempo').reduce((s, p) => s + Math.max(0, p.total - (p.paidAmount || 0)), 0);
+
+  const setTxt = (id, v) => { const n = document.getElementById(id); if (n) n.textContent = v; };
+  setTxt('supKpiTotal', all.length);
+  setTxt('supKpiActive', all.length);
+  setTxt('supKpiProducts', totalProds);
+  setTxt('supKpiTempo', formatRp(totalTempo));
+
+  const q = (document.getElementById('supSearch')?.value || '').toLowerCase();
+  const filt = document.getElementById('supFilter')?.value || 'all';
+  const sort = document.getElementById('supSort')?.value || 'name';
+
+  const enriched = all.map(s => {
+    const prods = state.products.filter(p => p.supplierId === s.id);
+    const pos = state.purchases.filter(p => p.supplierId === s.id);
+    const totalBuy = pos.reduce((sum, p) => sum + (p.total || 0), 0);
+    const debt = pos.filter(p => p.status === 'tempo').reduce((sum, p) => sum + Math.max(0, p.total - (p.paidAmount || 0)), 0);
+    return { ...s, prods, pos, totalBuy, debt };
+  });
+
+  let list = enriched.filter(s => {
+    const prodMatch = s.prods.some(p => p.name.toLowerCase().includes(q));
+    const matchQ = !q || s.name.toLowerCase().includes(q) || (s.phone || '').toLowerCase().includes(q) || (s.address || '').toLowerCase().includes(q) || prodMatch;
+    const matchF = filt === 'all' || (filt === 'has_prod' && s.prods.length > 0) || (filt === 'has_debt' && s.debt > 0) || (filt === 'lunas' && s.debt === 0);
+    return matchQ && matchF;
+  });
+
+  list.sort((a, b) => {
+    if (sort === 'prod') return b.prods.length - a.prods.length;
+    if (sort === 'debt') return b.debt - a.debt;
+    return a.name.localeCompare(b.name);
+  });
+
+  const supIcon = (n) => `./src/design-kit/NEXORA_Supplier_Design_Kit_v1.0/NEXORA_Supplier_Design_Kit_v1.0/assets/icons/${n}.svg`;
   const el = document.getElementById('supplierList');
   if (!el) return;
-  el.innerHTML = state.suppliers.map(s => {
-    const prods = state.products.filter(p => p.supplierId === s.id);
-    const prodNames = prods.length ? prods.map(p => escapeHtml(p.name)).join(', ') : 'Belum ada produk terkait';
+  if (!list.length) {
+    el.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:28px;">
+      <img src="${supIcon('truck')}" width="36" height="36" alt="" style="opacity:0.5;margin-bottom:8px;" />
+      <div style="font-weight:700;color:var(--text);">Belum Ada Supplier</div>
+      <div style="font-size:12px;">Klik "+ Supplier" untuk menambahkan pemasok baru.</div>
+    </div>`;
+    return;
+  }
+
+  el.innerHTML = `<div class="sup-card-grid">${list.map(s => {
+    const init = s.name.charAt(0).toUpperCase();
+    const topProds = s.prods.slice(0, 3).map(p => `<span style="padding:2px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:11px;">${escapeHtml(p.name)}</span>`).join(' ');
+    const more = s.prods.length > 3 ? `<span style="font-size:11px;color:var(--muted);">+${s.prods.length - 3} lainnya</span>` : '';
     return `
-    <div class="card">
-      <div class="row-between">
-        <div>
-          <div style="font-weight:700;">${escapeHtml(s.name)}</div>
-          <div style="font-size:12px;color:var(--muted);">${escapeHtml(s.phone || '-')} • ${escapeHtml(s.address || '-')}</div>
-          <div style="font-size:11px;color:var(--primary);margin-top:4px;">Produk (${prods.length}): ${prodNames}</div>
+      <div class="card" style="display:flex;flex-direction:column;gap:10px;margin:0;">
+        <div class="row-between">
+          <div class="row" style="gap:10px;">
+            <span style="width:38px;height:38px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${init}</span>
+            <div>
+              <div style="font-weight:800;font-size:15px;">${escapeHtml(s.name)}</div>
+              <span style="font-size:11px;color:var(--success);font-weight:700;">● Aktif</span>
+            </div>
+          </div>
         </div>
-        <div class="row" style="gap:4px;">
-          <button class="btn btn-sm btn-outline" onclick="openSupplierModal('${s.id}')">Edit</button>
-          <button class="btn btn-sm btn-danger" onclick="deleteSupplier('${s.id}')">🗑️</button>
+        <div style="font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">
+          <div class="row" style="gap:6px;"><img src="${supIcon('phone')}" width="14" height="14" alt="" /> ${escapeHtml(s.phone || '-')}</div>
+          <div class="row" style="gap:6px;"><img src="${supIcon('building-2')}" width="14" height="14" alt="" /> ${escapeHtml(s.address || '-')}</div>
+        </div>
+        <div style="border-top:1px dashed var(--border);padding-top:8px;">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">Produk Dipasok (${s.prods.length})</div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;">${topProds || '<span style="font-size:11px;color:var(--muted);">Belum ada produk terhubung</span>'} ${more}</div>
+        </div>
+        <div class="row-between" style="border-top:1px dashed var(--border);padding-top:8px;font-size:12px;">
+          <div>Pembelian: <b>${formatRp(s.totalBuy)}</b></div>
+          <div>Tempo: <b style="color:${s.debt > 0 ? 'var(--danger)' : 'var(--success)'};">${formatRp(s.debt)}</b></div>
+        </div>
+        <div class="row" style="gap:6px;margin-top:auto;">
+          <button class="btn btn-sm btn-outline" style="flex:1;min-height:44px;" onclick="openSupplierDetailModal('${s.id}')"><img src="${supIcon('eye')}" width="14" height="14" alt="" /> Detail</button>
+          <button class="btn btn-sm btn-outline" style="flex:1;min-height:44px;" onclick="openSupplierModal('${s.id}')"><img src="${supIcon('edit')}" width="14" height="14" alt="" /> Edit</button>
+          <button class="btn btn-sm btn-danger" style="min-height:44px;min-width:44px;" onclick="requireOwner(() => deleteSupplier('${s.id}'))"><img src="${supIcon('trash')}" width="15" height="15" alt="Hapus" /></button>
         </div>
       </div>
+    `;
+  }).join('')}</div>`;
+}
+
+function openSupplierDetailModal(id) {
+  const s = state.suppliers.find(x => x.id === id);
+  if (!s) return;
+  const prods = state.products.filter(p => p.supplierId === id);
+  const pos = state.purchases.filter(p => p.supplierId === id);
+  const debt = pos.filter(p => p.status === 'tempo').reduce((sum, p) => sum + Math.max(0, p.total - (p.paidAmount || 0)), 0);
+
+  document.getElementById('supDetailTitle').textContent = s.name;
+  document.getElementById('supDetailBody').innerHTML = `
+    <div style="font-size:13px;margin-bottom:12px;">
+      <div><b>Telepon:</b> ${escapeHtml(s.phone || '-')}</div>
+      <div><b>Alamat:</b> ${escapeHtml(s.address || '-')}</div>
+      ${s.note ? `<div><b>Catatan:</b> ${escapeHtml(s.note)}</div>` : ''}
+      <div><b>Sisa Hutang Tempo:</b> <b style="color:${debt > 0 ? 'var(--danger)' : 'var(--success)'};">${formatRp(debt)}</b></div>
     </div>
+    <div style="font-weight:700;font-size:13px;margin-bottom:6px;">Produk Dipasok (${prods.length})</div>
+    <div style="font-size:12px;margin-bottom:12px;">${prods.map(p => `• ${escapeHtml(p.name)} (${formatRp(p.cost)})`).join('<br>') || 'Belum ada produk.'}</div>
+    <div style="font-weight:700;font-size:13px;margin-bottom:6px;">Riwayat Pembelian (${pos.length})</div>
+    <div style="font-size:12px;">${pos.map(p => `• ${formatDateTime(p.date)} — <b>${formatRp(p.total)}</b> (${p.status.toUpperCase()})`).join('<br>') || 'Belum ada riwayat pembelian.'}</div>
   `;
-  }).join('') || '<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">Belum ada supplier.</div>';
+  openModal('supplierDetailModal');
 }
 
 function openSupplierModal(id = '') {
