@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f766e" />
-  <title>NEXORA by AXIRON — Retail Lite (Offline)</title>
+  <title>NEXORA by AXIRON â€” Retail Lite (Offline)</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./src/design-kit/NEXORA_Dashboard_Design_Kit_v1.0/css/theme-light.css" />
   <link rel="stylesheet" href="./src/design-kit/NEXORA_Dashboard_Design_Kit_v1.0/css/theme-dark.css" />
@@ -859,14 +859,14 @@
 <body>
   <header class="top-header">
     <div style="display:flex;align-items:center;gap:8px;">
-      <button class="icon-btn burger-btn" onclick="toggleSideMenu()" aria-label="Menu" style="font-size:16px;padding:6px 10px;">☰</button>
+      <button class="icon-btn burger-btn" onclick="toggleSideMenu()" aria-label="Menu" style="font-size:16px;padding:6px 10px;">â˜°</button>
       <img id="headerLogo" src="" alt="" style="width:26px;height:26px;border-radius:6px;object-fit:cover;display:none;background:#fff;" />
       <h1 id="headerStoreName">NEXORA</h1>
     </div>
     <div class="row">
       <button class="icon-btn" onclick="switchPage('beranda')" title="Notifikasi"><img src="./src/design-kit/NEXORA_Dashboard_Design_Kit_v1.0/assets/icons/bell.svg" width="18" height="18" alt="Notifikasi" style="display:block;" /></button>
-      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">☀️</button>
-      <button class="icon-btn" id="ownerLockBtn" style="display:none;" onclick="toggleOwnerLock()">🔓 Owner</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">â˜€ï¸</button>
+      <button class="icon-btn" id="ownerLockBtn" style="display:none;" onclick="toggleOwnerLock()">ðŸ”“ Owner</button>
     </div>
   </header>
 
@@ -887,7 +887,7 @@
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span id="shiftRunningBadge" style="display:none;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(16,185,129,0.14);color:var(--success);border:1px solid rgba(16,185,129,0.3);">● Shift Berjalan</span>
+            <span id="shiftRunningBadge" style="display:none;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(16,185,129,0.14);color:var(--success);border:1px solid rgba(16,185,129,0.3);">â— Shift Berjalan</span>
             <button id="shiftActionBtn" class="btn btn-sm btn-primary" style="min-height:44px;padding:0 16px;" onclick="openShiftModal()">Buka Shift</button>
           </div>
         </div>
@@ -924,7 +924,7 @@
         <div class="card">
           <div class="row-between" style="margin-bottom:8px;">
             <h2 class="card-title" style="margin:0;">Grafik Omzet 7 Hari Terakhir</h2>
-            <span style="font-size:11px;padding:3px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);">Omzet ▾</span>
+            <span style="font-size:11px;padding:3px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);">Omzet â–¾</span>
           </div>
           <div id="dashChart" class="chart-wrap"></div>
         </div>
@@ -1042,7 +1042,7 @@
         <div class="card">
           <div class="row">
             <input type="text" id="barangSearch" placeholder="Cari barang / barcode..." oninput="renderProductsList()" />
-            <button class="btn btn-outline btn-sm" onclick="openScanner('barangSearch')">📷</button>
+            <button class="btn btn-outline btn-sm" onclick="openScanner('barangSearch')">ðŸ“·</button>
             <button class="btn btn-primary btn-sm" onclick="requireOwner(() => openProductModal())">+ Baru</button>
           </div>
           <div id="barangCatFilter" class="chip-scroll" style="margin-top:10px;"></div>
@@ -1316,7 +1316,7 @@
           <span>Aktifkan Kunci PIN Mode Karyawan</span>
           <input type="checkbox" id="setPinEnabled" />
         </div>
-        <label>Kode PIN Owner (4–6 angka)</label>
+        <label>Kode PIN Owner (4â€“6 angka)</label>
         <input type="password" id="setOwnerPin" inputmode="numeric" maxlength="6" placeholder="Default: 1234" />
       </div>
 
@@ -1398,7 +1398,7 @@
       </div>
 
       <div class="card">
-        <h2 class="card-title">🗄️ Database &amp; Master Data</h2>
+        <h2 class="card-title">ðŸ—„ï¸ Database &amp; Master Data</h2>
         <div class="grid-2" style="margin-bottom:10px;">
           <div class="stat-box"><div class="stat-label">Total Barang</div><div class="stat-val" id="dbCountProducts">0</div></div>
           <div class="stat-box"><div class="stat-label">Total Supplier</div><div class="stat-val" id="dbCountSuppliers">0</div></div>
@@ -1457,7 +1457,7 @@
     <button class="side-nav-item" data-page="kasbank" onclick="switchPage('kasbank');closeSideMenu()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg> Kas &amp; Bank</button>
     <button class="side-nav-item" data-page="atur" onclick="requireOwner(() => { switchPage('atur'); closeSideMenu(); })"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg> Pengaturan</button>
     <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);text-align:center;">
-      <div style="color:#10b981;font-weight:700;margin-bottom:6px;">● Mode Offline</div>
+      <div style="color:#10b981;font-weight:700;margin-bottom:6px;">â— Mode Offline</div>
       <img src="./src/assets/logo/nexora-logo.svg" alt="NEXORA by AXIRON" style="height:26px;width:auto;display:block;margin:0 auto 4px auto;" />
       <div>v0.1.0 (Lite)</div>
     </div>
@@ -1477,14 +1477,14 @@
   <div id="posOverlay" class="pos-overlay">
     <div class="pos-header">
       <div class="row" style="gap:10px;">
-        <button class="icon-btn" style="min-height:44px;" onclick="closePosMode()">← Keluar</button>
+        <button class="icon-btn" style="min-height:44px;" onclick="closePosMode()">â† Keluar</button>
         <img src="./src/assets/logo/nexora-mark.svg" width="26" height="26" alt="NEXORA" style="border-radius:6px;" />
         <span class="pos-brand-text" style="font-weight:800;font-size:15px;">NEXORA POS</span>
       </div>
       <div class="row" style="gap:8px;">
         <button class="icon-btn" style="min-height:44px;" onclick="openHeldOrdersModal()"><img src="./src/design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/assets/icons/hold.svg" width="16" height="16" alt="" /> Hold (<span id="posHoldBadge">0</span>)</button>
         <button class="icon-btn" style="background:var(--primary); color:#fff;min-height:44px;" onclick="openScanner('kasir')"><img src="./src/design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/assets/icons/scan.svg" width="16" height="16" alt="" /> Scan</button>
-        <button class="icon-btn" style="min-height:44px;" onclick="toggleTheme()" title="Ganti Tema">◐</button>
+        <button class="icon-btn" style="min-height:44px;" onclick="toggleTheme()" title="Ganti Tema">â—</button>
       </div>
     </div>
 
@@ -1493,7 +1493,7 @@
         <div class="pos-controls">
           <div class="row">
             <input type="text" id="posSearch" placeholder="Cari barang atau scan USB..." autocomplete="off" oninput="renderPosProducts()" />
-            <button class="btn btn-outline btn-sm" id="posViewBtn" onclick="togglePosView()" style="white-space:nowrap;">⊞ Grid</button>
+            <button class="btn btn-outline btn-sm" id="posViewBtn" onclick="togglePosView()" style="white-space:nowrap;">âŠž Grid</button>
           </div>
           <div id="posCategoryChips" class="chip-scroll" style="margin-top:8px;"></div>
         </div>
@@ -1506,10 +1506,10 @@
       <div id="posCashierPanel" class="pos-cashier-panel">
         <div class="pos-drawer-toggle" onclick="togglePosDrawer()">
           <div>
-            <span style="font-size:12px;color:var(--muted);">🛒 <b id="posCartBarCount">0 Item</b></span>
+            <span style="font-size:12px;color:var(--muted);">ðŸ›’ <b id="posCartBarCount">0 Item</b></span>
             <span style="font-size:15px;font-weight:800;margin-left:8px;color:var(--primary);" id="posCartBarTotal">Rp 0</span>
           </div>
-          <span id="posDrawerArrow" style="font-size:12px;font-weight:700;color:var(--primary);">▼ Panel Kasir</span>
+          <span id="posDrawerArrow" style="font-size:12px;font-weight:700;color:var(--primary);">â–¼ Panel Kasir</span>
         </div>
 
         <div class="pos-cashier-body">
@@ -1559,7 +1559,7 @@
           <div class="row" style="gap:6px;">
             <button type="button" class="btn btn-sm btn-outline" style="min-height:44px;" onclick="holdCurrentCart()"><img src="./src/design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/assets/icons/hold.svg" width="15" height="15" alt="" /> Hold</button>
             <button type="button" class="btn btn-sm btn-danger" style="min-height:44px;" onclick="clearCart()"><img src="./src/design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/assets/icons/reset.svg" width="15" height="15" alt="" /> Reset</button>
-            <button type="button" class="btn btn-success" style="flex:1;min-height:44px;font-size:14px;font-weight:800;" onclick="completeInlineCheckout()">✓ Selesai &amp; Cetak <img src="./src/design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/assets/icons/print.svg" width="16" height="16" alt="" /></button>
+            <button type="button" class="btn btn-success" style="flex:1;min-height:44px;font-size:14px;font-weight:800;" onclick="completeInlineCheckout()">âœ“ Selesai &amp; Cetak <img src="./src/design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/assets/icons/print.svg" width="16" height="16" alt="" /></button>
           </div>
         </div>
       </div>
@@ -1586,7 +1586,7 @@
       <label>Barcode / Kode</label>
       <div class="row">
         <input type="text" id="prodBarcode" placeholder="Opsional / scan kamera" />
-        <button class="btn btn-primary" onclick="openScanner('prodBarcode')">📷</button>
+        <button class="btn btn-primary" onclick="openScanner('prodBarcode')">ðŸ“·</button>
       </div>
 
       <label>Nama Barang *</label>
@@ -1654,7 +1654,7 @@
         <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Tambah Barang ke Nota:</div>
         <div class="row">
           <select id="poItemSelect" onchange="onSelectPoProduct()" style="flex:1;"></select>
-          <button class="btn btn-sm btn-outline" onclick="openScanner('poScan')">📷</button>
+          <button class="btn btn-sm btn-outline" onclick="openScanner('poScan')">ðŸ“·</button>
         </div>
         <div class="grid-3" style="margin-top:6px;">
           <div><label style="margin-top:2px;">Qty Masuk</label><input type="number" id="poQty" min="1" value="1" /></div>
@@ -1747,7 +1747,7 @@
       <div class="row-between">
         <h3 style="margin:0;">Keranjang Belanja</h3>
         <div class="row">
-          <button class="btn btn-sm btn-warning" onclick="holdCurrentCart()">⏸ Tahan</button>
+          <button class="btn btn-sm btn-warning" onclick="holdCurrentCart()">â¸ Tahan</button>
           <button class="btn btn-sm btn-outline" onclick="closeModal('cartModal')">Tutup</button>
         </div>
       </div>
