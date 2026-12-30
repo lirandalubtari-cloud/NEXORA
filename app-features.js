@@ -335,25 +335,68 @@ function renderProductsList() {
     el.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">Belum ada barang. Klik "+ Tambah" untuk memulai.</div>';
     return;
   }
-  el.innerHTML = list.map(p => `
+  const invIcon = (name) => `./src/design-kit/NEXORA_Inventory_Design_Kit_v1.0/NEXORA_Inventory_Design_Kit_v1.0/assets/icons/${name}.svg`;
+  const desktopRows = list.map((p, idx) => `
+    <tr>
+      <td>${idx + 1}</td>
+      <td>
+        <div class="row" style="gap:10px;">
+          ${p.photo
+            ? `<img src="${p.photo}" style="width:40px;height:40px;object-fit:cover;border-radius:8px;flex-shrink:0;" />`
+            : `<div style="width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><img src="${invIcon('box')}" width="18" height="18" alt="" style="opacity:0.6;" /></div>`
+          }
+          <div>
+            <div style="font-weight:700;">${escapeHtml(p.name)}</div>
+            <div style="font-size:11px;color:var(--muted);">${escapeHtml(p.barcode || p.id)}</div>
+          </div>
+        </div>
+      </td>
+      <td><span style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:12px;"><img src="${invIcon('tag')}" width="13" height="13" alt="" />${escapeHtml(p.category)}</span></td>
+      <td><b style="color:${p.stock <= (p.minStock || 0) ? 'var(--danger)' : 'var(--success)'};">${p.stock} ${escapeHtml(p.unit || 'pcs')}</b></td>
+      <td><b>${formatRp(p.sell)}</b></td>
+      <td style="color:var(--muted);">${formatRp(p.cost)}</td>
+      <td>
+        <div class="row" style="gap:6px;">
+          <button class="btn btn-sm btn-outline" style="min-height:44px;" onclick="openMutationModal('${p.id}')"><img src="${invIcon('box')}" width="14" height="14" alt="" /> Stok</button>
+          <button class="btn btn-sm btn-outline" style="min-height:44px;" onclick="openProductModal('${p.id}')"><img src="${invIcon('edit')}" width="14" height="14" alt="" /> Edit</button>
+          <button class="btn btn-sm btn-danger" style="min-height:44px;min-width:44px;" onclick="requireOwner(() => deleteProduct('${p.id}'))"><img src="${invIcon('trash')}" width="15" height="15" alt="Hapus" /></button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+
+  const mobileCards = list.map(p => `
     <div class="card">
       <div class="row-between">
         <div class="row" style="gap:10px;min-width:0;">
-          ${p.photo ? `<img src="${p.photo}" style="width:46px;height:46px;object-fit:cover;border-radius:8px;flex-shrink:0;" />` : ''}
+          ${p.photo
+            ? `<img src="${p.photo}" style="width:46px;height:46px;object-fit:cover;border-radius:8px;flex-shrink:0;" />`
+            : `<div style="width:46px;height:46px;border-radius:8px;background:var(--surface);border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><img src="${invIcon('box')}" width="20" height="20" alt="" style="opacity:0.6;" /></div>`
+          }
           <div style="min-width:0;">
             <div style="font-weight:700;font-size:14px;">${escapeHtml(p.name)}</div>
-            <div style="font-size:12px;color:var(--muted);">${escapeHtml(p.category)} • Stok: <b style="color:${p.stock <= (p.minStock || 0) ? 'var(--danger)' : 'var(--text)'}">${p.stock} ${escapeHtml(p.unit || 'pcs')}</b></div>
+            <div style="font-size:12px;color:var(--muted);">${escapeHtml(p.category)} • Stok: <b style="color:${p.stock <= (p.minStock || 0) ? 'var(--danger)' : 'var(--success)'}">${p.stock} ${escapeHtml(p.unit || 'pcs')}</b></div>
             <div style="font-size:12px;">Jual: <b>${formatRp(p.sell)}</b> <span style="color:var(--muted);">(Beli: ${formatRp(p.cost)})</span></div>
           </div>
         </div>
         <div class="row" style="gap:4px;flex-shrink:0;">
-          <button class="btn btn-sm btn-outline" onclick="openMutationModal('${p.id}')">Stok</button>
-          <button class="btn btn-sm btn-outline" onclick="openProductModal('${p.id}')">Edit</button>
-          <button class="btn btn-sm btn-danger" onclick="requireOwner(() => deleteProduct('${p.id}'))">🗑️</button>
+          <button class="btn btn-sm btn-outline" style="min-height:44px;" onclick="openMutationModal('${p.id}')">Stok</button>
+          <button class="btn btn-sm btn-outline" style="min-height:44px;" onclick="openProductModal('${p.id}')">Edit</button>
+          <button class="btn btn-sm btn-danger" style="min-height:44px;min-width:44px;" onclick="requireOwner(() => deleteProduct('${p.id}'))"><img src="${invIcon('trash')}" width="15" height="15" alt="Hapus" /></button>
         </div>
       </div>
     </div>
   `).join('');
+
+  el.innerHTML = `
+    <div class="card inv-desktop-table" style="padding:0;overflow-x:auto;">
+      <table class="inv-desktop-table">
+        <thead><tr><th>No</th><th>Produk</th><th>Kategori</th><th>Stok</th><th>Harga Jual</th><th>Harga Beli</th><th>Aksi</th></tr></thead>
+        <tbody>${desktopRows}</tbody>
+      </table>
+    </div>
+    <div class="inv-mobile-cards">${mobileCards}</div>
+  `;
 }
 
 function openProductModal(id = '') {

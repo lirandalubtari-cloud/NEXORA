@@ -1,0 +1,1 @@
+# NEXORA Inventory Design Kit v1.0\n\nFondasi UI Produk & Stok untuk Light/Dark Mode: token CSS, layout responsif, SVG icons, background, dan prompt Antigravity. Pertahankan data produk, stok, kategori, harga, mutasi, pembelian, dan aksi existing.\n

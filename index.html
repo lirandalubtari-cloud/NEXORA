@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./src/design-kit/NEXORA_Dashboard_Design_Kit_v1.0/css/theme-dark.css" />
   <link rel="stylesheet" href="./src/design-kit/NEXORA_Dashboard_Design_Kit_v1.0/css/dashboard-components.css" />
   <link rel="stylesheet" href="./src/design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/css/pos-layout.css" />
+  <link rel="stylesheet" href="./src/design-kit/NEXORA_Inventory_Design_Kit_v1.0/NEXORA_Inventory_Design_Kit_v1.0/css/inventory-layout.css" />
   <style>
     :root {
       --primary: #DC2626;
@@ -86,6 +87,7 @@
     }
     body.dark img[src*="design-kit/NEXORA_Dashboard_Design_Kit_v1.0/assets/icons"],
     body.dark img[src*="design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/assets/icons"],
+    body.dark img[src*="design-kit/NEXORA_Inventory_Design_Kit_v1.0/NEXORA_Inventory_Design_Kit_v1.0/assets/icons"],
     .pos-header .icon-btn img,
     .btn-primary img,
     .btn-success img,
@@ -368,6 +370,14 @@
       .dash-kpi-grid { grid-template-columns: repeat(5, 1fr); }
       .dash-bottom-grid { grid-template-columns: 1fr 1fr; }
     }
+    .inv-desktop-table { display: none; width: 100%; border-collapse: collapse; }
+    .inv-mobile-cards { display: block; }
+    @media (min-width: 768px) {
+      .inv-desktop-table { display: table; }
+      .inv-mobile-cards { display: none; }
+    }
+    .inv-desktop-table th { text-align: left; font-size: 12px; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    .inv-desktop-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
     @media (min-width: 768px) {
       .pos-split { flex-direction: row; }
       .pos-catalog-col { width: 60%; border-right: 1px solid var(--border); }
@@ -656,6 +666,14 @@
       .dash-kpi-grid { grid-template-columns: repeat(5, 1fr); }
       .dash-bottom-grid { grid-template-columns: 1fr 1fr; }
     }
+    .inv-desktop-table { display: none; width: 100%; border-collapse: collapse; }
+    .inv-mobile-cards { display: block; }
+    @media (min-width: 768px) {
+      .inv-desktop-table { display: table; }
+      .inv-mobile-cards { display: none; }
+    }
+    .inv-desktop-table th { text-align: left; font-size: 12px; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    .inv-desktop-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
     @media (min-width: 768px) {
       body { padding-bottom: 24px; }
       .container { max-width: none; padding: 24px 28px; }
