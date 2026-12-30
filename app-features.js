@@ -1849,20 +1849,81 @@ function clearCustomFont() {
 }
 
 // ================= PELANGGAN & KAS BANK =================
+let selectedCustomerName = '';
+
 function renderCustomersPage() {
   const el = document.getElementById('pelangganList');
   if (!el) return;
   const map = {};
   state.transactions.forEach(t => {
     const name = t.customerName || 'Umum';
-    if (!map[name]) map[name] = { name, txCount: 0, total: 0, kasbon: 0 };
+    if (!map[name]) map[name] = { name, phone: t.customerWa || '-', txCount: 0, total: 0, kasbon: 0, lastDate: t.date };
     map[name].txCount++;
     map[name].total += (t.total || 0);
+    if (t.customerWa) map[name].phone = t.customerWa;
+    if (t.date > map[name].lastDate) map[name].lastDate = t.date;
     if (t.status === 'kasbon') map[name].kasbon += Math.max(0, (t.total || 0) - (t.paidAmount || 0));
   });
-  const list = Object.values(map);
-  el.innerHTML = list.map(c => `
-    <div class="card">
+
+  const all = Object.values(map);
+  const totalKasbon = all.reduce((s, c) => s + c.kasbon, 0);
+  const totalTx = state.transactions.length;
+  const setTxt = (id, v) => { const n = document.getElementById(id); if (n) n.textContent = v; };
+  setTxt('custKpiTotal', all.length);
+  setTxt('custKpiActive', all.filter(c => c.txCount > 0).length);
+  setTxt('custKpiKasbon', formatRp(totalKasbon));
+  setTxt('custKpiTx', totalTx);
+
+  const q = (document.getElementById('custSearch')?.value || '').toLowerCase();
+  const filt = document.getElementById('custFilter')?.value || 'all';
+  const sort = document.getElementById('custSort')?.value || 'name';
+
+  let list = all.filter(c => {
+    const matchQ = !q || c.name.toLowerCase().includes(q) || (c.phone || '').toLowerCase().includes(q);
+    const matchF = filt === 'all' || (filt === 'kasbon' && c.kasbon > 0) || (filt === 'lunas' && c.kasbon === 0);
+    return matchQ && matchF;
+  });
+
+  list.sort((a, b) => {
+    if (sort === 'tx') return b.txCount - a.txCount;
+    if (sort === 'total') return b.total - a.total;
+    if (sort === 'kasbon') return b.kasbon - a.kasbon;
+    return a.name.localeCompare(b.name);
+  });
+
+  const custIcon = (n) => `./src/design-kit/NEXORA_Customer_Design_Kit_v1.0/NEXORA_Customer_Design_Kit_v1.0/assets/icons/${n}.svg`;
+  if (!list.length) {
+    el.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:28px;">
+      <img src="${custIcon('users')}" width="36" height="36" alt="" style="opacity:0.5;margin-bottom:8px;" />
+      <div style="font-weight:700;color:var(--text);">Pelanggan tidak ditemukan</div>
+      <div style="font-size:12px;">Transaksi POS &amp; Kasbon akan otomatis mencatat pelanggan di sini.</div>
+    </div>`;
+    return;
+  }
+
+  const desktopRows = list.map((c, idx) => {
+    const init = c.name.charAt(0).toUpperCase();
+    return `
+      <tr style="cursor:pointer;" onclick="selectCustomer('${escapeHtml(c.name)}')">
+        <td>${idx + 1}</td>
+        <td>
+          <div class="row" style="gap:10px;">
+            <span style="width:32px;height:32px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${init}</span>
+            <b>${escapeHtml(c.name)}</b>
+          </div>
+        </td>
+        <td style="color:var(--muted);">${escapeHtml(c.phone || '-')}</td>
+        <td>${c.txCount}</td>
+        <td><b>${formatRp(c.total)}</b></td>
+        <td style="color:${c.kasbon > 0 ? 'var(--danger)' : 'var(--muted)'};font-weight:700;">${formatRp(c.kasbon)}</td>
+        <td><span style="padding:3px 10px;border-radius:999px;background:rgba(16,185,129,0.14);color:var(--success);font-size:11px;font-weight:700;">✓ Aktif</span></td>
+        <td><button class="btn btn-sm btn-outline" style="min-height:44px;min-width:44px;" onclick="event.stopPropagation();selectCustomer('${escapeHtml(c.name)}')" title="Detail"><img src="${custIcon('eye')}" width="16" height="16" alt="Detail" /></button></td>
+      </tr>
+    `;
+  }).join('');
+
+  const mobileCards = list.map(c => `
+    <div class="card" onclick="selectCustomer('${escapeHtml(c.name)}')">
       <div class="row-between">
         <div>
           <div style="font-weight:700;">${escapeHtml(c.name)}</div>
@@ -1871,7 +1932,50 @@ function renderCustomersPage() {
         ${c.kasbon > 0 ? `<span style="color:var(--danger);font-weight:700;font-size:12px;">Kasbon: ${formatRp(c.kasbon)}</span>` : '<span style="color:var(--success);font-size:12px;">Lunas</span>'}
       </div>
     </div>
-  `).join('') || '<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">Belum ada data pelanggan.</div>';
+  `).join('');
+
+  el.innerHTML = `
+    <div class="card inv-desktop-table" style="padding:0;overflow-x:auto;">
+      <table class="inv-desktop-table">
+        <thead><tr><th>No</th><th>Nama Pelanggan</th><th>No. HP</th><th>Transaksi</th><th>Total Belanja</th><th>Kasbon</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody>${desktopRows}</tbody>
+      </table>
+    </div>
+    <div class="inv-mobile-cards">${mobileCards}</div>
+  `;
+
+  if (selectedCustomerName && map[selectedCustomerName]) selectCustomer(selectedCustomerName);
+  else if (list.length) selectCustomer(list[0].name);
+}
+
+function selectCustomer(name) {
+  selectedCustomerName = name;
+  const panel = document.getElementById('customerDetailPanel');
+  if (!panel) return;
+  const txs = state.transactions.filter(t => (t.customerName || 'Umum') === name);
+  const total = txs.reduce((s, t) => s + (t.total || 0), 0);
+  const kasbon = txs.filter(t => t.status === 'kasbon').reduce((s, t) => s + Math.max(0, (t.total || 0) - (t.paidAmount || 0)), 0);
+  const lastDate = txs[0]?.date ? formatDateTime(txs[0].date) : '-';
+  const phone = txs.find(t => t.customerWa)?.customerWa || '-';
+  const custIcon = (n) => `./src/design-kit/NEXORA_Customer_Design_Kit_v1.0/NEXORA_Customer_Design_Kit_v1.0/assets/icons/${n}.svg`;
+
+  panel.innerHTML = `
+    <div style="font-weight:800;font-size:13px;margin-bottom:12px;text-transform:uppercase;letter-spacing:0.5px;">Ringkas Pelanggan</div>
+    <div class="row" style="gap:10px;margin-bottom:14px;">
+      <span style="width:42px;height:42px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-weight:800;font-size:17px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${escapeHtml(name.charAt(0).toUpperCase())}</span>
+      <div>
+        <div style="font-weight:800;font-size:15px;">${escapeHtml(name)}</div>
+        <div style="font-size:12px;color:var(--muted);">${escapeHtml(phone)}</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;margin-bottom:14px;">
+      <div class="row-between"><span style="color:var(--muted);">Total Belanja</span><b>${formatRp(total)}</b></div>
+      <div class="row-between"><span style="color:var(--muted);">Jumlah Transaksi</span><b>${txs.length}</b></div>
+      <div class="row-between"><span style="color:var(--muted);">Saldo Kasbon</span><b style="color:${kasbon > 0 ? 'var(--danger)' : 'var(--success)'};">${formatRp(kasbon)}</b></div>
+      <div class="row-between"><span style="color:var(--muted);">Transaksi Terakhir</span><span style="font-size:11px;">${lastDate}</span></div>
+    </div>
+    <button class="btn btn-outline btn-block" style="min-height:44px;" onclick="switchPage('struk');setTxFilter('${kasbon > 0 ? 'kasbon' : 'all'}')"><img src="${custIcon('history')}" width="16" height="16" alt="" /> Lihat Riwayat Transaksi</button>
+  `;
 }
 
 function renderKasBankPage() {

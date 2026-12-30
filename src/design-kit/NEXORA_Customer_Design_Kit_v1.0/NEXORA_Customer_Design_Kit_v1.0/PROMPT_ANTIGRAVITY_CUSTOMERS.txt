@@ -1,0 +1,149 @@
+PROMPT ANTIGRAVITY — REDESIGN HALAMAN DATA PELANGGAN
+NEXORA | LIGHT MODE + DARK MODE
+
+INPUT:
+1. Screenshot Data Pelanggan Light Mode.
+2. Screenshot Data Pelanggan Dark Mode.
+3. ZIP NEXORA_Customer_Design_Kit_v1.0_Light_Dark.zip.
+
+TUJUAN
+Redesign halaman Data Pelanggan menjadi modul customer management retail yang modern, jelas, responsif, dan membantu pemilik toko memahami hubungan pelanggan dengan transaksi dan kasbon. Jangan hanya mengganti warna CSS.
+
+AUDIT SEBELUM CODING
+- Audit struktur proyek dan temukan halaman Data Pelanggan.
+- Identifikasi bagaimana pelanggan otomatis tercatat dari POS dan Kasbon.
+- Identifikasi data yang benar-benar tersedia: nama, nomor HP, transaksi, nilai belanja, saldo kasbon, status, tanggal transaksi terakhir.
+- Identifikasi customer default "Umum" dan perlakukan sebagai pelanggan umum/anonim, bukan orang sungguhan.
+- Identifikasi fungsi Lihat Kasbon, detail pelanggan, edit, hapus, dan sumber data.
+- Identifikasi relasi ke transaksi POS dan pembayaran kasbon.
+- Buat backup/Git checkpoint sebelum mengubah file.
+- Jangan menebak schema, field, atau API.
+
+REDESIGN UTAMA
+1. Header halaman:
+   - Judul Data Pelanggan.
+   - Deskripsi bahwa data pelanggan berasal dari transaksi POS/Kasbon.
+   - Tombol Pelanggan Baru hanya jika pembuatan manual memang didukung/akan disetujui.
+   - Tombol Lihat Kasbon tetap tersedia dan terhubung.
+
+2. KPI / ringkasan:
+   Tampilkan jika datanya dapat dihitung secara benar:
+   - Total pelanggan.
+   - Pelanggan aktif (definisikan berdasarkan transaksi existing, jangan asal mengarang).
+   - Total saldo kasbon/piutang pelanggan.
+   - Total transaksi pelanggan.
+   Jangan tampilkan angka dummy. Beri tooltip/penjelasan singkat pada metrik yang definisinya mungkin tidak jelas.
+
+3. Search dan filter:
+   - Cari nama/nomor HP/kode pelanggan jika tersedia.
+   - Filter Semua, Aktif, Memiliki Kasbon, dan Lunas/Tidak memiliki tunggakan bila statusnya tersedia.
+   - Sorting nama, transaksi terbanyak, nilai belanja, saldo kasbon, atau transaksi terbaru jika datanya tersedia.
+
+4. Daftar pelanggan:
+   Tampilkan field yang tersedia:
+   - Nama pelanggan.
+   - Nomor HP bila tersedia.
+   - Jumlah transaksi.
+   - Total belanja.
+   - Saldo kasbon.
+   - Status.
+   - Aksi detail/edit/hapus sesuai fungsi existing.
+   Saldo kasbon harus menonjol dan mudah dikenali.
+   Jangan menampilkan informasi pribadi yang tidak diperlukan.
+
+5. Ringkasan/detail pelanggan:
+   Saat pelanggan dipilih, tampilkan panel/detail:
+   - Identitas dasar.
+   - Total belanja.
+   - Jumlah transaksi.
+   - Saldo kasbon.
+   - Tanggal transaksi terakhir.
+   - Riwayat transaksi.
+   - Riwayat pembayaran kasbon jika tersedia.
+   Sediakan tautan menuju transaksi terkait jika aplikasi mendukungnya.
+
+PENINGKATAN FITUR YANG BOLEH DIUSULKAN
+Prioritaskan fitur yang membantu operasional:
+- Pencarian cepat dan filter pelanggan yang masih punya kasbon.
+- Ringkasan riwayat transaksi pelanggan.
+- Penanda pelanggan baru/aktif/tidak aktif berdasarkan definisi yang transparan.
+- Pengurutan pelanggan berdasarkan saldo kasbon atau transaksi terbaru.
+- Ekspor daftar pelanggan ke CSV jika aman dan sesuai kemampuan aplikasi.
+- Tombol kontak/WhatsApp hanya jika nomor HP tersedia dan pengguna menekan tombolnya.
+- Form tambah/edit pelanggan hanya jika cocok dengan model data dan tidak merusak auto-record dari POS.
+
+Jangan langsung menambahkan sistem poin, loyalty, segmentasi pemasaran, broadcast, atau penyimpanan data pribadi tambahan. Ajukan sebagai usulan terpisah jika membutuhkan schema baru atau persetujuan.
+
+LIGHT MODE
+- Background putih/off-white.
+- Surface putih.
+- Teks gelap.
+- Aksen merah/coral.
+- Saldo kasbon/tunggakan merah atau amber.
+- Status lunas hijau.
+- Border lembut dan shadow tipis.
+
+DARK MODE
+- Background navy gelap.
+- Surface navy berlapis.
+- Aksen cyan/teal.
+- Teks terang.
+- Saldo kasbon/tunggakan memakai warna semantik yang kontras.
+- Glow minimal.
+
+ASSET WAJIB
+Gunakan:
+- css/theme-light.css
+- css/theme-dark.css
+- css/customer-layout.css
+- assets/icons/*.svg
+- assets/background/*.svg
+
+Periksa SVG satu per satu dan pastikan benar-benar tampil. Buat daftar pemetaan ikon ke komponen. Jangan mengabaikan ikon atau menggantinya dengan emoji/ikon generik. Gunakan theme manager existing, jangan membuat theme toggle kedua.
+
+RESPONSIVE
+Uji 360px, 390px, 768px, dan 1366px.
+- Tidak boleh ada horizontal overflow.
+- Tap target minimal 44x44 CSS px.
+- Android: daftar pelanggan menjadi kartu/list ringkas, detail dibuka melalui halaman atau drawer yang nyaman.
+- Desktop: tabel dan panel detail berdampingan jika ruang mencukupi.
+- Jangan mengandalkan browser zoom 67%.
+
+BATASAN BUSINESS LOGIC
+JANGAN mengubah database/schema, relasi transaksi, perhitungan total belanja, saldo kasbon, pembayaran, status pelanggan, atau mekanisme auto-record dari POS.
+Jangan mengubah transaksi historis.
+Jangan mengganti data asli dengan dummy.
+Jangan menghapus data pelanggan default "Umum".
+Jangan mengubah saldo kasbon melalui tampilan pelanggan; pembayaran tetap melalui alur kasbon existing.
+Jika fitur tambahan memerlukan schema/API baru, jangan implementasikan diam-diam. Buat catatan rekomendasi dan minta persetujuan.
+
+PENGUJIAN
+Tes:
+- Pelanggan tercatat otomatis setelah transaksi POS sesuai logic existing.
+- Data pelanggan "Umum".
+- Pencarian dan filter.
+- Buka detail pelanggan.
+- Riwayat transaksi.
+- Saldo kasbon dan statusnya.
+- Tombol Lihat Kasbon.
+- Edit/hapus jika tersedia.
+- Ekspor jika diimplementasikan.
+- Light/Dark toggle.
+- Responsive viewport.
+- Console error dan horizontal overflow.
+
+Jangan melakukan aksi destruktif pada data produksi.
+
+OUTPUT
+Laporkan:
+1. File yang diubah.
+2. Komponen yang dibangun ulang.
+3. Ikon SVG yang benar-benar digunakan.
+4. Fitur tambahan yang berhasil diimplementasikan.
+5. Fitur yang ditunda karena perlu persetujuan/schema.
+6. Backup/checkpoint.
+7. Hasil pengujian.
+8. Screenshot Light Mode.
+9. Screenshot Dark Mode.
+
+JANGAN LANJUT KE HALAMAN LAIN SEBELUM SAYA REVIEW.

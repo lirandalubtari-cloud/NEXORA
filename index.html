@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./src/design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/css/pos-layout.css" />
   <link rel="stylesheet" href="./src/design-kit/NEXORA_Inventory_Design_Kit_v1.0/NEXORA_Inventory_Design_Kit_v1.0/css/inventory-layout.css" />
   <link rel="stylesheet" href="./src/design-kit/NEXORA_Purchase_Order_Design_Kit_v1.0/NEXORA_Purchase_Order_Design_Kit_v1.0/css/purchase-order-layout.css" />
+  <link rel="stylesheet" href="./src/design-kit/NEXORA_Customer_Design_Kit_v1.0/NEXORA_Customer_Design_Kit_v1.0/css/customer-layout.css" />
   <style>
     :root {
       --primary: #DC2626;
@@ -90,6 +91,7 @@
     body.dark img[src*="design-kit/NEXORA_POS_Design_Kit_v1.0/NEXORA_POS_Design_Kit_v1.0/assets/icons"],
     body.dark img[src*="design-kit/NEXORA_Inventory_Design_Kit_v1.0/NEXORA_Inventory_Design_Kit_v1.0/assets/icons"],
     body.dark img[src*="design-kit/NEXORA_Purchase_Order_Design_Kit_v1.0/NEXORA_Purchase_Order_Design_Kit_v1.0/assets/icons"],
+    body.dark img[src*="design-kit/NEXORA_Customer_Design_Kit_v1.0/NEXORA_Customer_Design_Kit_v1.0/assets/icons"],
     .pos-header .icon-btn img,
     .btn-primary img,
     .btn-success img,
@@ -374,12 +376,24 @@
     }
     .inv-desktop-table { display: none; width: 100%; border-collapse: collapse; }
     .inv-mobile-cards { display: block; }
+    .cust-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .cust-workspace { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 1024px) {
+      .cust-kpi-grid { grid-template-columns: repeat(4, 1fr); }
+      .cust-workspace { grid-template-columns: 72% 1fr; }
+    }
     @media (min-width: 768px) {
       .inv-desktop-table { display: table; }
       .inv-mobile-cards { display: none; }
     }
     .inv-desktop-table th { text-align: left; font-size: 12px; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--border); }
     .inv-desktop-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
+    .cust-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .cust-workspace { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 1024px) {
+      .cust-kpi-grid { grid-template-columns: repeat(4, 1fr); }
+      .cust-workspace { grid-template-columns: 72% 1fr; }
+    }
     @media (min-width: 768px) {
       .pos-split { flex-direction: row; }
       .pos-catalog-col { width: 60%; border-right: 1px solid var(--border); }
@@ -670,12 +684,24 @@
     }
     .inv-desktop-table { display: none; width: 100%; border-collapse: collapse; }
     .inv-mobile-cards { display: block; }
+    .cust-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .cust-workspace { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 1024px) {
+      .cust-kpi-grid { grid-template-columns: repeat(4, 1fr); }
+      .cust-workspace { grid-template-columns: 72% 1fr; }
+    }
     @media (min-width: 768px) {
       .inv-desktop-table { display: table; }
       .inv-mobile-cards { display: none; }
     }
     .inv-desktop-table th { text-align: left; font-size: 12px; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--border); }
     .inv-desktop-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
+    .cust-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .cust-workspace { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 1024px) {
+      .cust-kpi-grid { grid-template-columns: repeat(4, 1fr); }
+      .cust-workspace { grid-template-columns: 72% 1fr; }
+    }
     @media (min-width: 768px) {
       body { padding-bottom: 24px; }
       .container { max-width: none; padding: 24px 28px; }
@@ -968,14 +994,62 @@
     <!-- PAGE 4: PENGATURAN & EDITOR INVOICE -->
     <!-- PAGE: PELANGGAN -->
     <section id="page-pelanggan" class="page">
-      <div class="card">
-        <div class="row-between">
-          <h2 class="card-title" style="margin:0;">👥 Data Pelanggan</h2>
-          <button class="btn btn-sm btn-primary" onclick="switchPage('struk');setTxFilter('kasbon')">Lihat Kasbon</button>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div class="row" style="gap:12px;">
+          <div style="width:44px;height:44px;border-radius:12px;background:var(--primary-soft);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><img src="./src/design-kit/NEXORA_Customer_Design_Kit_v1.0/NEXORA_Customer_Design_Kit_v1.0/assets/icons/users.svg" width="22" height="22" alt="" /></div>
+          <div>
+            <h2 class="card-title" style="margin:0;font-size:20px;">Data Pelanggan</h2>
+            <p style="font-size:13px;color:var(--muted);margin:2px 0 0 0;">Kelola informasi pelanggan, riwayat transaksi, dan hubungan pelanggan dengan transaksi kasbon.</p>
+          </div>
         </div>
-        <p style="font-size:12px;color:var(--muted);margin:6px 0 0 0;">Daftar pelanggan otomatis tercatat dari transaksi POS &amp; Kasbon.</p>
+        <div class="row" style="gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" style="min-height:44px;" onclick="switchPage('struk');setTxFilter('kasbon')"><img src="./src/design-kit/NEXORA_Customer_Design_Kit_v1.0/NEXORA_Customer_Design_Kit_v1.0/assets/icons/wallet.svg" width="16" height="16" alt="" /> Lihat Kasbon</button>
+        </div>
       </div>
-      <div id="pelangganList"></div>
+
+      <div class="cust-kpi-grid">
+        <div class="stat-box" style="display:flex;align-items:center;gap:12px;padding:14px;">
+          <div style="width:42px;height:42px;border-radius:12px;background:var(--primary-soft);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><img src="./src/design-kit/NEXORA_Customer_Design_Kit_v1.0/NEXORA_Customer_Design_Kit_v1.0/assets/icons/users.svg" width="20" height="20" alt="" /></div>
+          <div><div class="stat-label">TOTAL PELANGGAN</div><div class="stat-val" style="font-size:18px;" id="custKpiTotal">0</div></div>
+        </div>
+        <div class="stat-box" style="display:flex;align-items:center;gap:12px;padding:14px;">
+          <div style="width:42px;height:42px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><img src="./src/design-kit/NEXORA_Customer_Design_Kit_v1.0/NEXORA_Customer_Design_Kit_v1.0/assets/icons/user-plus.svg" width="20" height="20" alt="" /></div>
+          <div><div class="stat-label">PELANGGAN AKTIF</div><div class="stat-val" style="color:var(--success);font-size:18px;" id="custKpiActive">0</div></div>
+        </div>
+        <div class="stat-box" style="display:flex;align-items:center;gap:12px;padding:14px;">
+          <div style="width:42px;height:42px;border-radius:12px;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><img src="./src/design-kit/NEXORA_Customer_Design_Kit_v1.0/NEXORA_Customer_Design_Kit_v1.0/assets/icons/wallet.svg" width="20" height="20" alt="" /></div>
+          <div><div class="stat-label">TOTAL KASBON</div><div class="stat-val" style="color:var(--warning);font-size:18px;" id="custKpiKasbon">Rp 0</div></div>
+        </div>
+        <div class="stat-box" style="display:flex;align-items:center;gap:12px;padding:14px;">
+          <div style="width:42px;height:42px;border-radius:12px;background:var(--primary-soft);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><img src="./src/design-kit/NEXORA_Customer_Design_Kit_v1.0/NEXORA_Customer_Design_Kit_v1.0/assets/icons/receipt.svg" width="20" height="20" alt="" /></div>
+          <div><div class="stat-label">TOTAL TRANSAKSI</div><div class="stat-val" style="color:var(--primary);font-size:18px;" id="custKpiTx">0</div></div>
+        </div>
+      </div>
+
+      <div class="cust-workspace">
+        <div>
+          <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <input type="text" id="custSearch" placeholder="Cari nama pelanggan, nomor HP, atau kode..." style="flex:1;min-width:190px;min-height:44px;" oninput="renderCustomersPage()" />
+            <select id="custFilter" style="width:auto;min-height:44px;" onchange="renderCustomersPage()">
+              <option value="all">Semua Pelanggan</option>
+              <option value="kasbon">Memiliki Kasbon</option>
+              <option value="lunas">Tidak Ada Kasbon</option>
+            </select>
+            <select id="custSort" style="width:auto;min-height:44px;" onchange="renderCustomersPage()">
+              <option value="name">Nama A-Z</option>
+              <option value="tx">Transaksi Terbanyak</option>
+              <option value="total">Belanja Tertinggi</option>
+              <option value="kasbon">Kasbon Terbesar</option>
+            </select>
+          </div>
+          <div id="pelangganList"></div>
+        </div>
+
+        <div id="customerDetailPanel" class="card" style="position:sticky;top:76px;">
+          <div style="font-weight:800;font-size:14px;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.5px;">Ringkas Pelanggan</div>
+          <div style="text-align:center;color:var(--muted);font-size:13px;padding:24px 8px;">Pilih pelanggan dari daftar untuk melihat ringkasan belanja &amp; kasbon.</div>
+        </div>
+      </div>
     </section>
 
     <!-- PAGE: KAS & BANK -->
