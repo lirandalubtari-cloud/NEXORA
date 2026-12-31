@@ -1682,12 +1682,14 @@ async function switchScannerLens() {
     return;
   }
   scannerDeviceIdx = (scannerDeviceIdx + 1) % scannerDevices.length;
+  const chosenId = scannerDevices[scannerDeviceIdx].deviceId;
+  try { localStorage.setItem('nexora_preferred_camera_id', chosenId); } catch (_) {}
   if (scannerStream) {
     scannerStream.getTracks().forEach(t => t.stop());
     scannerStream = null;
   }
   clearInterval(scannerInterval);
-  await openScanner(scannerTarget, scannerDevices[scannerDeviceIdx].deviceId);
+  await openScanner(scannerTarget, chosenId);
 }
 
 async function openScanner(target = 'kasir', forcedDeviceId = null) {
@@ -1701,10 +1703,17 @@ async function openScanner(target = 'kasir', forcedDeviceId = null) {
     return;
   }
   try {
-    const videoConstraints = forcedDeviceId
-      ? { deviceId: { exact: forcedDeviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } }
-      : { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } };
-    const stream = await navigator.mediaDevices.getUserMedia({ video: videoConstraints });
+    const savedId = forcedDeviceId || (() => { try { return localStorage.getItem('nexora_preferred_camera_id') || null; } catch (_) { return null; } })();
+    let stream;
+    if (savedId) {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { deviceId: { exact: savedId }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+      } catch (_) {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+      }
+    } else {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+    }
     scannerStream = stream;
     try {
       const track = stream.getVideoTracks()[0];
