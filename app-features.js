@@ -53,6 +53,7 @@ function initAppFeatures() {
       armBackGuard();
       window.addEventListener('pointerdown', armBackGuard, { once: true });
       window.addEventListener('click', armBackGuard, { once: true });
+      let lastBackTime = 0;
       window.addEventListener('popstate', () => {
         const openModalEl = document.querySelector('.modal-backdrop.open, .modal.open');
         if (openModalEl && openModalEl.id) {
@@ -66,9 +67,12 @@ function initAppFeatures() {
           history.pushState({ nexoraGuard: true }, '');
           return;
         }
-        if (confirm('Yakin ingin keluar dari NEXORA? Pastikan data hari ini sudah di-backup.')) {
+        const now = Date.now();
+        if (now - lastBackTime < 2500) {
           history.back();
         } else {
+          lastBackTime = now;
+          showToast('Tekan Back sekali lagi untuk keluar (pastikan data sudah di-backup)');
           history.pushState({ nexoraGuard: true }, '');
         }
       });
