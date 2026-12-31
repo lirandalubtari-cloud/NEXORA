@@ -745,16 +745,23 @@
       left: 0;
       bottom: 0;
       width: 250px;
+      height: 100vh;
+      height: 100dvh;
       background: var(--card);
       border-right: 1px solid var(--border);
       box-shadow: 4px 0 24px rgba(0,0,0,0.18);
       z-index: 61;
-      padding: 16px 12px;
+      padding: 16px 12px calc(20px + env(safe-area-inset-bottom, 0px));
       transform: translateX(-100%);
       transition: transform 0.2s ease;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
     }
     .side-drawer.open { transform: translateX(0); }
     .side-nav-item {
@@ -888,7 +895,7 @@
       .side-drawer:not(.open) .nexora-mode-badge,
       .side-drawer:not(.open) > div:last-child { display: none !important; }
       .side-drawer:not(.open) .side-nav-item { justify-content: center; padding: 12px 0; font-size: 0; gap: 0; }
-      .side-drawer.open { width: 260px; padding: 16px 12px; }
+      .side-drawer.open { width: 260px; padding: 16px 12px; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
       .bottom-nav { display: none !important; }
     }
   </style>

@@ -1,10 +1,11 @@
-const CACHE_NAME = 'kasir-retail-offline-v98';
+const CACHE_NAME = 'kasir-retail-offline-v99';
 const ASSETS = [
   './',
   './index.html',
   './app-core.js',
   './app-features.js',
-  './manifest.json'
+  './manifest.json',
+  './src/styles/nexora-migration.css'
 ];
 
 self.addEventListener('install', (event) => {

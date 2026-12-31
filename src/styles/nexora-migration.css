@@ -30,8 +30,14 @@ body.dark #sideMenuDrawer.side-drawer {
   --sb-status: rgba(0, 220, 199, 0.04);
 }
 
+#sideMenuDrawer.side-drawer > div:first-child,
+#sideMenuDrawer.side-drawer > div:last-child {
+  flex-shrink: 0;
+}
+
 #sideMenuDrawer.side-drawer .side-nav-item {
   position: relative;
+  flex-shrink: 0;
   color: var(--sb-text);
   border-radius: 13px;
   transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
@@ -74,6 +80,27 @@ body.dark #sideMenuDrawer.side-drawer {
 #sideMenuDrawer.side-drawer .side-nav-item.active .side-icon-tile {
   background: rgba(255, 255, 255, 0.16);
   border-color: rgba(255, 255, 255, 0.28);
+}
+
+#sideMenuDrawer.side-drawer.open {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+@media (max-width: 767px) {
+  #sideMenuDrawer.side-drawer {
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 @media (min-width: 769px) {
