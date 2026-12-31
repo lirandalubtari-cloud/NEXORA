@@ -1365,8 +1365,9 @@ function renderInlinePosPanel() {
         <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.name)}</div>
         <div style="color:var(--muted);">${formatRp(c.sell)} × ${c.qty} = <b>${formatRp(c.sell * c.qty)}</b></div>
       </div>
-      <div class="row" style="gap:3px;flex-shrink:0;">
+      <div class="row" style="gap:3px;flex-shrink:0;align-items:center;">
         <button type="button" class="btn btn-sm btn-outline" style="padding:3px 7px;" onclick="changeCartQty(${i}, -1)">-</button>
+        <input type="number" min="1" inputmode="numeric" value="${c.qty}" aria-label="Jumlah ${escapeHtml(c.name)}" style="width:44px;min-height:28px;padding:2px 4px;text-align:center;font-weight:700;font-size:12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);" onchange="setCartQty(${i}, this.value)" onfocus="this.select()" />
         <button type="button" class="btn btn-sm btn-outline" style="padding:3px 7px;" onclick="changeCartQty(${i}, 1)">+</button>
         <button type="button" class="btn btn-sm btn-danger" style="padding:3px 7px;" onclick="changeCartQty(${i}, -${c.qty})">×</button>
       </div>
@@ -1490,9 +1491,9 @@ function renderCartModal() {
         <div style="font-weight:600;font-size:13px;">${escapeHtml(c.name)}</div>
         <div style="font-size:12px;color:var(--muted);">${formatRp(c.sell)} × ${c.qty}</div>
       </div>
-      <div class="row" style="gap:4px;">
+      <div class="row" style="gap:4px;align-items:center;">
         <button class="btn btn-sm btn-outline" onclick="changeCartQty(${i}, -1)">-</button>
-        <span style="min-width:20px;text-align:center;font-weight:700;">${c.qty}</span>
+        <input type="number" min="1" inputmode="numeric" value="${c.qty}" aria-label="Jumlah ${escapeHtml(c.name)}" style="width:48px;min-height:30px;padding:2px 4px;text-align:center;font-weight:700;font-size:13px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);" onchange="setCartQty(${i}, this.value)" onfocus="this.select()" />
         <button class="btn btn-sm btn-outline" onclick="changeCartQty(${i}, 1)">+</button>
       </div>
     </div>
@@ -1503,6 +1504,17 @@ function renderCartModal() {
   const total = Math.max(0, subtotal - disc);
   document.getElementById('cartSubtotal').textContent = formatRp(subtotal);
   document.getElementById('cartTotal').textContent = formatRp(total);
+}
+
+function setCartQty(idx, rawVal) {
+  const item = cart[idx];
+  if (!item) return;
+  const qty = Math.floor(Number(rawVal) || 0);
+  if (qty <= 0) cart.splice(idx, 1);
+  else item.qty = qty;
+  renderCartModal();
+  renderInlinePosPanel();
+  updatePosCartBar();
 }
 
 function changeCartQty(idx, delta) {
