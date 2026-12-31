@@ -185,3 +185,18 @@ body.dark #sideMenuDrawer.side-drawer {
   letter-spacing: 0.03em;
   color: var(--muted);
 }
+
+/* Sidebar Footer Logo: Light & Dark Mode switching + larger readable size */
+.sb-logo-light,
+.sb-logo-dark {
+  width: 170px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 6px auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+body:not(.dark) .sb-logo-light { display: block; }
+body:not(.dark) .sb-logo-dark { display: none; }
+body.dark .sb-logo-light { display: none; }
+body.dark .sb-logo-dark { display: block; }
