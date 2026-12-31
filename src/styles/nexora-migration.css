@@ -201,3 +201,48 @@ body:not(.dark) .sb-logo-light { display: block; }
 body:not(.dark) .sb-logo-dark { display: none; }
 body.dark .sb-logo-light { display: none; }
 body.dark .sb-logo-dark { display: block; }
+
+/* Mobile POS Quick Checkout Bar */
+.pos-mobile-quickbar {
+  display: none;
+}
+@media (max-width: 767px) {
+  #posCashierPanel.collapsed .pos-mobile-quickbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px 10px 12px;
+  }
+  .pos-mobile-quickbar select {
+    width: 82px;
+    min-height: 38px;
+    padding: 4px 6px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    flex-shrink: 0;
+  }
+  .pos-mobile-quickbar input {
+    flex: 1;
+    min-width: 0;
+    min-height: 38px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .pos-mobile-quickbar .btn {
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 800;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+}

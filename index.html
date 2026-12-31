@@ -1563,6 +1563,16 @@
           <span id="posDrawerArrow" style="font-size:12px;font-weight:700;color:var(--primary);">&#9650; Panel Kasir</span>
         </div>
 
+        <div class="pos-mobile-quickbar">
+          <select id="posQuickPayMethod" aria-label="Metode Bayar" onchange="setInlinePayMethod(this.value)">
+            <option value="cash">Tunai</option>
+            <option value="qris">QRIS</option>
+            <option value="kasbon">Kasbon</option>
+          </select>
+          <input type="text" inputmode="numeric" id="posQuickCashInput" placeholder="Uang diterima" oninput="formatRpInput(this);const el=document.getElementById('posInlineCashInput');if(el){el.value=this.value;updateInlineChange();}" />
+          <button type="button" class="btn btn-success btn-sm" onclick="completeInlineCheckout()">Selesai</button>
+        </div>
+
         <div class="pos-cashier-body">
           <div id="posInlineCartList" style="max-height:170px;overflow-y:auto;margin-bottom:8px;"></div>
 
