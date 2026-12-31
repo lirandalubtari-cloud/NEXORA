@@ -1839,7 +1839,7 @@ function updateHeaderBrand() {
       sbLogo.src = state.settings.logo;
       sbLogo.classList.remove('nexora-brand-logo');
     } else {
-      sbLogo.src = './src/assets/logo/nexora-mark.svg';
+      sbLogo.src = './icon-192.png';
       sbLogo.classList.add('nexora-brand-logo');
     }
   }
