@@ -43,6 +43,29 @@ function initAppFeatures() {
         e.returnValue = '';
       }
     });
+    // Guard tombol Back di HP Android agar tidak langsung keluar
+    try {
+      history.pushState({ nexoraGuard: true }, '');
+      window.addEventListener('popstate', () => {
+        const openModalEl = document.querySelector('.modal-backdrop.open, .modal.open');
+        if (openModalEl && openModalEl.id) {
+          closeModal(openModalEl.id);
+          history.pushState({ nexoraGuard: true }, '');
+          return;
+        }
+        const posEl = document.getElementById('posOverlay');
+        if (posEl && posEl.classList.contains('open')) {
+          closePosMode();
+          history.pushState({ nexoraGuard: true }, '');
+          return;
+        }
+        if (confirm('Yakin ingin keluar dari NEXORA? Pastikan data hari ini sudah di-backup.')) {
+          history.back();
+        } else {
+          history.pushState({ nexoraGuard: true }, '');
+        }
+      });
+    } catch (_) {}
   }
   try {
     const lastPage = sessionStorage.getItem('nexora_last_page');
