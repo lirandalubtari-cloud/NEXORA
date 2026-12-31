@@ -1151,6 +1151,12 @@ function submitTempoPayment() {
 
 // ================= POS MODE =================
 function openPosMode() {
+  if (!state.activeShift) {
+    try { sessionStorage.removeItem('nexora_pos_open'); } catch (_) {}
+    showToast('Buka shift terlebih dahulu sebelum membuka POS!');
+    if (typeof openShiftModal === 'function') openShiftModal();
+    return;
+  }
   try { sessionStorage.setItem('nexora_pos_open', '1'); } catch (_) {}
   document.getElementById('posOverlay').classList.add('open');
   renderPosCategories();
