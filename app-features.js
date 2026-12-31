@@ -378,7 +378,7 @@ function switchBarangSub(sub) {
   });
   const subBar = document.getElementById('btnSubBarang')?.parentElement;
   if (subBar) {
-    subBar.style.display = (sub === 'belanja' || sub === 'supplier') ? 'none' : 'flex';
+    subBar.style.display = 'none';
   }
   if (sub === 'barang') renderProductsList();
   if (sub === 'belanja') renderPurchasesList();
