@@ -252,6 +252,7 @@ function closeSideMenu() {
 
 // Page Navigation
 function switchPage(page) {
+  try { sessionStorage.setItem('nexora_last_page', page); } catch (_) {}
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   const target = document.getElementById('page-' + page);
   if (target) target.classList.add('active');

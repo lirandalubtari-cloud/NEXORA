@@ -26,6 +26,11 @@ function initAppFeatures() {
   updateShiftBanner();
   updateKasbonBadge();
   checkOnboarding();
+  try {
+    const lastPage = sessionStorage.getItem('nexora_last_page');
+    if (lastPage && lastPage !== 'beranda') switchPage(lastPage);
+    if (sessionStorage.getItem('nexora_pos_open') === '1') openPosMode();
+  } catch (_) {}
 
   // USB Barcode Scanner listener in POS mode
   let usbBuffer = '';
@@ -1075,6 +1080,7 @@ function submitTempoPayment() {
 
 // ================= POS MODE =================
 function openPosMode() {
+  try { sessionStorage.setItem('nexora_pos_open', '1'); } catch (_) {}
   document.getElementById('posOverlay').classList.add('open');
   renderPosCategories();
   renderPosProducts();
@@ -1083,6 +1089,7 @@ function openPosMode() {
 }
 
 function closePosMode() {
+  try { sessionStorage.removeItem('nexora_pos_open'); } catch (_) {}
   document.getElementById('posOverlay').classList.remove('open');
 }
 
