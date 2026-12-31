@@ -2264,6 +2264,7 @@ function updateBackupReminderBanner() {
   if (!el || typeof todayStr !== 'function') return;
   const doneToday = localStorage.getItem('nexora_last_backup_date') === todayStr();
   el.style.display = doneToday ? 'none' : 'block';
+  if (typeof updateNotifBadge === 'function') updateNotifBadge();
 }
 
 function exportBackupJSON() {
@@ -2337,4 +2338,51 @@ function renderStokOnlyPage() {
       </tr>`;
     }).join('')}</tbody>
   </table></div>`;
+}
+
+// ================= NOTIFIKASI MODAL =================
+function collectNotifications() {
+  const items = [];
+  (state.products || []).forEach(p => {
+    if ((p.stock || 0) <= (p.minStock || 0)) {
+      items.push({ type: 'warn', text: `Stok menipis: <b>${escapeHtml(p.name)}</b> (sisa ${p.stock || 0} ${escapeHtml(p.unit || 'pcs')})` });
+    }
+    if (p.expired) {
+      const days = Math.ceil((new Date(p.expired) - new Date()) / 86400000);
+      if (days <= 30) {
+        items.push({ type: 'danger', text: `Mendekati expired: <b>${escapeHtml(p.name)}</b> (${days <= 0 ? 'sudah lewat' : days + ' hari lagi'})` });
+      }
+    }
+  });
+  const kasbonTotal = (state.transactions || []).filter(t => t.payMethod === 'kasbon' && !t.paid).reduce((s, t) => s + Math.max(0, (t.total || 0) - (t.paidAmount || 0)), 0);
+  if (kasbonTotal > 0) items.push({ type: 'info', text: `Kasbon pelanggan belum lunas: <b>${formatRp(kasbonTotal)}</b>` });
+  const tempoTotal = (state.purchases || []).filter(p => p.payMethod === 'tempo' && !p.paid).reduce((s, p) => s + Math.max(0, (p.total || 0) - (p.paidAmount || 0)), 0);
+  if (tempoTotal > 0) items.push({ type: 'info', text: `Hutang tempo supplier belum lunas: <b>${formatRp(tempoTotal)}</b>` });
+  if (typeof todayStr === 'function' && localStorage.getItem('nexora_last_backup_date') !== todayStr()) {
+    items.push({ type: 'warn', text: `Pengingat: Anda belum melakukan <b>backup data</b> hari ini.` });
+  }
+  return items;
+}
+
+function updateNotifBadge() {
+  const badge = document.getElementById('notifBadge');
+  if (!badge) return;
+  const count = collectNotifications().length;
+  badge.style.display = count > 0 ? 'inline-block' : 'none';
+  badge.textContent = count > 9 ? '9+' : String(count);
+}
+
+function openNotifModal() {
+  const listEl = document.getElementById('notifList');
+  const items = collectNotifications();
+  if (listEl) {
+    listEl.innerHTML = items.length === 0
+      ? `<div style="text-align:center;color:var(--muted);padding:18px;">Tidak ada notifikasi saat ini. Semua aman.</div>`
+      : items.map(it => {
+          const col = it.type === 'danger' ? '#ef4444' : it.type === 'warn' ? '#f59e0b' : 'var(--primary)';
+          return `<div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);border-left:3px solid ${col};font-size:13px;background:var(--surface);">${it.text}</div>`;
+        }).join('');
+  }
+  updateNotifBadge();
+  openModal('notifModal');
 }

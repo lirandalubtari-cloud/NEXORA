@@ -917,7 +917,7 @@
       <h1 id="headerStoreName">NEXORA</h1>
     </div>
     <div class="row">
-      <button class="icon-btn" onclick="switchPage('beranda')" title="Notifikasi"><img src="./src/design-kit/NEXORA_Dashboard_Design_Kit_v1.0/assets/icons/bell.svg" width="18" height="18" alt="Notifikasi" style="display:block;" /></button>
+      <button class="icon-btn" id="notifBellBtn" onclick="openNotifModal()" title="Notifikasi" style="position:relative;"><img src="./src/design-kit/NEXORA_Dashboard_Design_Kit_v1.0/assets/icons/bell.svg" width="18" height="18" alt="Notifikasi" style="display:block;" /><span id="notifBadge" style="display:none;position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;line-height:16px;text-align:center;"></span></button>
       <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">â˜€ï¸</button>
       <button class="icon-btn" id="ownerLockBtn" style="display:none;" onclick="toggleOwnerLock()">ðŸ”“ Owner</button>
     </div>
@@ -2039,5 +2039,15 @@
   <script type="module" src="./src/app.js"></script>
   <script src="./app-core.js"></script>
   <script src="./app-features.js"></script>
+  <!-- MODAL: NOTIFIKASI -->
+  <div id="notifModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('notifModal')">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="row-between" style="margin-bottom:10px;">
+        <h3 style="margin:0;">Notifikasi &amp; Peringatan</h3>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeModal('notifModal')">Tutup</button>
+      </div>
+      <div id="notifList" style="display:flex;flex-direction:column;gap:8px;max-height:55vh;overflow-y:auto;"></div>
+    </div>
+  </div>
 </body>
 </html>
