@@ -1636,38 +1636,72 @@ function completeCheckout() {
 }
 
 // ================= BARCODE SCANNER (CAMERA) =================
-function openScanner() {
+let scannerTarget = 'kasir';
+
+async function openScanner(target = 'kasir') {
+  scannerTarget = target || 'kasir';
   openModal('scannerModal');
   const video = document.getElementById('scannerVideo');
   const status = document.getElementById('scannerStatus');
+  if (status) status.textContent = 'Membuka kamera...';
   if (!navigator.mediaDevices?.getUserMedia) {
-    status.textContent = 'Kamera tidak didukung di browser ini.';
+    if (status) status.textContent = 'Kamera tidak didukung di browser ini. Gunakan scanner Bluetooth/USB.';
     return;
   }
-  navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
-    .then(stream => {
-      scannerStream = stream;
-      video.srcObject = stream;
-      if ('BarcodeDetector' in window) {
-        const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'code_128', 'qr_code'] });
-        scannerInterval = setInterval(async () => {
-          try {
-            const codes = await detector.detect(video);
-            if (codes.length) {
-              handleBarcodeScanned(codes[0].rawValue);
-              closeScanner();
-            }
-          } catch (_) {}
-        }, 400);
-      } else {
-        status.textContent = 'BarcodeDetector tidak tersedia; gunakan scanner USB atau ketik manual.';
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: { ideal: 'environment' },
+        width: { ideal: 1280 },
+        height: { ideal: 720 },
+        focusMode: 'continuous'
       }
-    })
-    .catch(() => { status.textContent = 'Izin kamera ditolak.'; });
+    });
+    scannerStream = stream;
+    if (video) {
+      video.setAttribute('playsinline', 'true');
+      video.muted = true;
+      video.srcObject = stream;
+      try { await video.play(); } catch (_) {}
+    }
+    if ('BarcodeDetector' in window) {
+      const wanted = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'code_93', 'itf', 'codabar', 'qr_code'];
+      let formats = ['ean_13', 'ean_8', 'code_128', 'qr_code'];
+      try {
+        if (typeof BarcodeDetector.getSupportedFormats === 'function') {
+          const supported = await BarcodeDetector.getSupportedFormats();
+          const filtered = wanted.filter(f => supported.includes(f));
+          if (filtered.length) formats = filtered;
+        }
+      } catch (_) {}
+      const detector = new BarcodeDetector({ formats });
+      if (status) status.textContent = 'Arahkan kamera 10–15 cm ke barcode (pastikan cahaya cukup).';
+      clearInterval(scannerInterval);
+      scannerInterval = setInterval(async () => {
+        if (!video || video.readyState < 2) return;
+        try {
+          const codes = await detector.detect(video);
+          if (codes.length && codes[0].rawValue) {
+            const val = String(codes[0].rawValue).trim();
+            if (navigator.vibrate) try { navigator.vibrate(80); } catch (_) {}
+            closeScanner();
+            handleBarcodeScanned(val);
+          }
+        } catch (_) {}
+      }, 200);
+    } else {
+      if (status) status.textContent = 'Browser/WebView ini tidak mendukung BarcodeDetector. Gunakan Google Chrome atau scanner Bluetooth/USB.';
+    }
+  } catch (err) {
+    if (status) status.textContent = 'Izin kamera ditolak atau kamera sedang dipakai aplikasi lain.';
+  }
 }
 
 function closeScanner() {
   clearInterval(scannerInterval);
+  scannerInterval = null;
+  const video = document.getElementById('scannerVideo');
+  if (video) video.srcObject = null;
   if (scannerStream) {
     scannerStream.getTracks().forEach(t => t.stop());
     scannerStream = null;
@@ -1676,9 +1710,35 @@ function closeScanner() {
 }
 
 function handleBarcodeScanned(code) {
-  const p = state.products.find(x => x.barcode === code);
+  if (scannerTarget === 'prodBarcode') {
+    const el = document.getElementById('prodBarcode');
+    if (el) el.value = code;
+    showToast(`Barcode terisi: ${code}`);
+    return;
+  }
+  if (scannerTarget === 'barangSearch') {
+    const el = document.getElementById('barangSearch');
+    if (el) { el.value = code; renderProductsList(); }
+    showToast(`Mencari barcode: ${code}`);
+    return;
+  }
+  if (scannerTarget === 'poScan') {
+    const p = (state.products || []).find(x => x.barcode === code);
+    const sel = document.getElementById('poProductSelect');
+    if (p && sel) {
+      sel.value = p.id;
+      if (typeof onPoProductChange === 'function') onPoProductChange();
+      showToast(`Produk dipilih: ${p.name}`);
+    } else {
+      showToast(`Barcode tidak ditemukan: ${code}`);
+    }
+    return;
+  }
+  const p = (state.products || []).find(x => x.barcode === code);
   if (p) {
     addToCart(p.id);
+    if (typeof renderInlinePosPanel === 'function') renderInlinePosPanel();
+    if (typeof updatePosCartBar === 'function') updatePosCartBar();
     showToast(`Ditambahkan: ${p.name}`);
   } else {
     showToast(`Barcode tidak ditemukan: ${code}`);
