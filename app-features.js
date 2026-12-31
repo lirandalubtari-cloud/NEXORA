@@ -597,6 +597,9 @@ function saveProduct() {
 }
 
 function deleteProduct(id) {
+  const p = (state.products || []).find(x => x.id === id);
+  const label = p ? `"${p.name}"` : 'barang ini';
+  if (!confirm(`Yakin ingin menghapus ${label}? Data yang sudah dihapus tidak dapat dikembalikan.`)) return;
   state.products = state.products.filter(p => p.id !== id);
   saveState();
   renderProductsList();
