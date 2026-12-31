@@ -2003,7 +2003,10 @@
     <div class="modal">
       <div class="row-between" style="margin-bottom:10px;">
         <h3 style="margin:0;">Scan Barcode Kamera</h3>
-        <button class="btn btn-sm btn-danger" onclick="closeScanner()">Tutup</button>
+        <div style="display:flex;gap:6px;">
+          <button type="button" id="switchLensBtn" class="btn btn-sm btn-outline" onclick="switchScannerLens()">Ganti Lensa</button>
+          <button type="button" class="btn btn-sm btn-danger" onclick="closeScanner()">Tutup</button>
+        </div>
       </div>
       <video id="scannerVideo" autoplay playsinline muted></video>
       <p id="scannerStatus" style="font-size:12px; color:var(--muted); text-align:center; margin-top:8px;">

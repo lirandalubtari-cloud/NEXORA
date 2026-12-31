@@ -43,9 +43,16 @@ function initAppFeatures() {
         e.returnValue = '';
       }
     });
-    // Guard tombol Back di HP Android agar tidak langsung keluar
+    // Guard tombol Back di HP Android (aktif setelah sentuhan pertama agar tidak di-skip Chrome)
     try {
-      history.pushState({ nexoraGuard: true }, '');
+      const armBackGuard = () => {
+        if (!history.state || !history.state.nexoraGuard) {
+          history.pushState({ nexoraGuard: true }, '');
+        }
+      };
+      armBackGuard();
+      window.addEventListener('pointerdown', armBackGuard, { once: true });
+      window.addEventListener('click', armBackGuard, { once: true });
       window.addEventListener('popstate', () => {
         const openModalEl = document.querySelector('.modal-backdrop.open, .modal.open');
         if (openModalEl && openModalEl.id) {
@@ -1660,8 +1667,30 @@ function completeCheckout() {
 
 // ================= BARCODE SCANNER (CAMERA) =================
 let scannerTarget = 'kasir';
+let scannerDevices = [];
+let scannerDeviceIdx = -1;
 
-async function openScanner(target = 'kasir') {
+async function switchScannerLens() {
+  if (!scannerDevices.length) {
+    try {
+      const devs = await navigator.mediaDevices.enumerateDevices();
+      scannerDevices = devs.filter(d => d.kind === 'videoinput');
+    } catch (_) {}
+  }
+  if (scannerDevices.length < 2) {
+    showToast('Hanya 1 kamera terdeteksi di perangkat ini');
+    return;
+  }
+  scannerDeviceIdx = (scannerDeviceIdx + 1) % scannerDevices.length;
+  if (scannerStream) {
+    scannerStream.getTracks().forEach(t => t.stop());
+    scannerStream = null;
+  }
+  clearInterval(scannerInterval);
+  await openScanner(scannerTarget, scannerDevices[scannerDeviceIdx].deviceId);
+}
+
+async function openScanner(target = 'kasir', forcedDeviceId = null) {
   scannerTarget = target || 'kasir';
   openModal('scannerModal');
   const video = document.getElementById('scannerVideo');
@@ -1672,15 +1701,8 @@ async function openScanner(target = 'kasir') {
     return;
   }
   try {
-    let deviceId = undefined;
-    try {
-      const devices = await navigator.mediaDevices.enumerateDevices();
-      const backs = devices.filter(d => d.kind === 'videoinput' && /back|rear|belakang|environment/i.test(d.label));
-      const main = backs.find(d => !/ultra|wide|0\.5|0\.6|macro|depth|tele/i.test(d.label)) || backs[0];
-      if (main && main.deviceId) deviceId = main.deviceId;
-    } catch (_) {}
-    const videoConstraints = deviceId
-      ? { deviceId: { exact: deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } }
+    const videoConstraints = forcedDeviceId
+      ? { deviceId: { exact: forcedDeviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } }
       : { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } };
     const stream = await navigator.mediaDevices.getUserMedia({ video: videoConstraints });
     scannerStream = stream;
@@ -1689,6 +1711,11 @@ async function openScanner(target = 'kasir') {
       if (track && typeof track.applyConstraints === 'function') {
         await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
       }
+      const devs = await navigator.mediaDevices.enumerateDevices();
+      scannerDevices = devs.filter(d => d.kind === 'videoinput');
+      const curId = track?.getSettings?.().deviceId;
+      const foundIdx = scannerDevices.findIndex(d => d.deviceId === curId);
+      if (foundIdx >= 0) scannerDeviceIdx = foundIdx;
     } catch (_) {}
     if (video) {
       video.setAttribute('playsinline', 'true');
