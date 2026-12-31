@@ -26,6 +26,24 @@ function initAppFeatures() {
   updateShiftBanner();
   updateKasbonBadge();
   checkOnboarding();
+  updateBackupReminderBanner();
+  const splash = document.getElementById('nexoraSplash');
+  if (splash) {
+    setTimeout(() => {
+      splash.classList.add('hide');
+      setTimeout(() => splash.remove(), 400);
+    }, 900);
+  }
+  if (!window._nexoraUnloadBound) {
+    window._nexoraUnloadBound = true;
+    window.addEventListener('beforeunload', (e) => {
+      if (typeof todayStr !== 'function') return;
+      if (localStorage.getItem('nexora_last_backup_date') !== todayStr() && (state.transactions?.length || 0) > 0) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+  }
   try {
     const lastPage = sessionStorage.getItem('nexora_last_page');
     if (lastPage && lastPage !== 'beranda') switchPage(lastPage);
@@ -317,7 +335,35 @@ function confirmCloseShift(expected) {
   saveState();
   closeModal('shiftModal');
   updateShiftBanner();
-  showToast('Shift ditutup');
+  // Auto Backup CSV saat Tutup Shift
+  try {
+    const startMs = new Date(closed.openedAt || 0).getTime();
+    const endMs = new Date(closed.closedAt).getTime();
+    const shiftTx = (state.transactions || []).filter(t => {
+      const tm = new Date(t.date || 0).getTime();
+      return tm >= startMs && tm <= endMs;
+    });
+    const rows = [
+      ['RINGKASAN SHIFT', 'NILAI'],
+      ['Kasir', closed.cashier || '-'],
+      ['Dibuka', closed.openedAt || '-'],
+      ['Ditutup', closed.closedAt || '-'],
+      ['Modal Awal', closed.openingCash || 0],
+      ['Kas Seharusnya', closed.expectedCash || 0],
+      ['Kas Aktual', closed.actualCash || 0],
+      ['Selisih', closed.diff || 0],
+      [],
+      ['NO', 'WAKTU', 'METODE', 'TOTAL', 'KETERANGAN'],
+      ...shiftTx.map((t, i) => [i + 1, t.date || '', t.payMethod || '', t.total || 0, String(t.customerName || 'Umum').replace(/,/g, ' ')])
+    ];
+    const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+    downloadFile(`backup_shift_${todayStr()}.csv`, csv, 'text/csv;charset=utf-8;');
+    localStorage.setItem('nexora_last_backup_date', todayStr());
+    updateBackupReminderBanner();
+    showToast('Shift ditutup & backup CSV otomatis diunduh');
+  } catch (_) {
+    showToast('Shift ditutup');
+  }
 }
 
 // ================= BARANG / INVENTORY =================
@@ -2213,8 +2259,17 @@ function previewSettingsReceipt() {
 }
 
 // ================= BACKUP & RESTORE JSON =================
+function updateBackupReminderBanner() {
+  const el = document.getElementById('dashBackupBanner');
+  if (!el || typeof todayStr !== 'function') return;
+  const doneToday = localStorage.getItem('nexora_last_backup_date') === todayStr();
+  el.style.display = doneToday ? 'none' : 'block';
+}
+
 function exportBackupJSON() {
   downloadFile(`backup_kasir_${todayStr()}.json`, JSON.stringify(state, null, 2), 'application/json');
+  try { localStorage.setItem('nexora_last_backup_date', todayStr()); } catch (_) {}
+  updateBackupReminderBanner();
   showToast('Backup JSON diunduh');
 }
 
