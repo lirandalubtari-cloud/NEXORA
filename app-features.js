@@ -340,27 +340,43 @@ function confirmCloseShift(expected) {
     const startMs = new Date(closed.openedAt || 0).getTime();
     const endMs = new Date(closed.closedAt).getTime();
     const shiftTx = (state.transactions || []).filter(t => {
-      const tm = new Date(t.date || 0).getTime();
+      if (closed.id && t.shiftId && t.shiftId === closed.id) return true;
+      const rawDate = t.date || t.createdAt || t.timestamp;
+      if (!rawDate) return false;
+      const tm = new Date(rawDate).getTime();
       return tm >= startMs && tm <= endMs;
     });
     const rows = [
       ['RINGKASAN SHIFT', 'NILAI'],
       ['Kasir', closed.cashier || '-'],
-      ['Dibuka', closed.openedAt || '-'],
-      ['Ditutup', closed.closedAt || '-'],
-      ['Modal Awal', closed.openingCash || 0],
+      ['Dibuka', formatDateTime(closed.openedAt)],
+      ['Ditutup', formatDateTime(closed.closedAt)],
+      ['Modal Awal', closed.openingCash ?? closed.openCash ?? 0],
       ['Kas Seharusnya', closed.expectedCash || 0],
       ['Kas Aktual', closed.actualCash || 0],
       ['Selisih', closed.diff || 0],
+      ['Jumlah Transaksi', shiftTx.length],
       [],
-      ['NO', 'WAKTU', 'METODE', 'TOTAL', 'KETERANGAN'],
-      ...shiftTx.map((t, i) => [i + 1, t.date || '', t.payMethod || '', t.total || 0, String(t.customerName || 'Umum').replace(/,/g, ' ')])
+      ['NO', 'WAKTU', 'METODE', 'PELANGGAN', 'ITEM', 'TOTAL'],
+      ...shiftTx.map((t, i) => {
+        const itemsStr = Array.isArray(t.items)
+          ? t.items.map(it => `${it.name || it.prodName || 'Item'} x${it.qty || 1}`).join('; ')
+          : '-';
+        return [
+          i + 1,
+          formatDateTime(t.date || t.createdAt || t.timestamp),
+          String(t.payMethod || t.method || '-').toUpperCase(),
+          String(t.customerName || 'Umum').replace(/,/g, ' '),
+          itemsStr,
+          t.total || 0
+        ];
+      })
     ];
     const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
     downloadFile(`backup_shift_${todayStr()}.csv`, csv, 'text/csv;charset=utf-8;');
     localStorage.setItem('nexora_last_backup_date', todayStr());
     updateBackupReminderBanner();
-    showToast('Shift ditutup & backup CSV otomatis diunduh');
+    showToast(`Shift ditutup & backup CSV (${shiftTx.length} transaksi) diunduh`);
   } catch (_) {
     showToast('Shift ditutup');
   }
