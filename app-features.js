@@ -1649,15 +1649,24 @@ async function openScanner(target = 'kasir') {
     return;
   }
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({
-      video: {
-        facingMode: { ideal: 'environment' },
-        width: { ideal: 1280 },
-        height: { ideal: 720 },
-        focusMode: 'continuous'
-      }
-    });
+    let deviceId = undefined;
+    try {
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const backs = devices.filter(d => d.kind === 'videoinput' && /back|rear|belakang|environment/i.test(d.label));
+      const main = backs.find(d => !/ultra|wide|0\.5|0\.6|macro|depth|tele/i.test(d.label)) || backs[0];
+      if (main && main.deviceId) deviceId = main.deviceId;
+    } catch (_) {}
+    const videoConstraints = deviceId
+      ? { deviceId: { exact: deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } }
+      : { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } };
+    const stream = await navigator.mediaDevices.getUserMedia({ video: videoConstraints });
     scannerStream = stream;
+    try {
+      const track = stream.getVideoTracks()[0];
+      if (track && typeof track.applyConstraints === 'function') {
+        await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
+      }
+    } catch (_) {}
     if (video) {
       video.setAttribute('playsinline', 'true');
       video.muted = true;
