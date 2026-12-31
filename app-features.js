@@ -470,8 +470,8 @@ function openProductModal(id = '') {
   if (supSel) supSel.value = p ? (p.supplierId || '') : '';
   document.getElementById('prodBarcode').value = p ? (p.barcode || '') : '';
   document.getElementById('prodUnit').value = p ? (p.unit || 'pcs') : 'pcs';
-  document.getElementById('prodCost').value = p ? p.cost : '';
-  document.getElementById('prodSell').value = p ? p.sell : '';
+  document.getElementById('prodCost').value = p ? fmtRibuan(p.cost) : '';
+  document.getElementById('prodSell').value = p ? fmtRibuan(p.sell) : '';
   document.getElementById('prodStock').value = p ? p.stock : 0;
   document.getElementById('prodMinStock').value = p ? (p.minStock || 5) : 5;
   document.getElementById('prodExpired').value = p ? (p.expired || '') : '';
@@ -529,8 +529,8 @@ function saveProduct() {
     supplierId: document.getElementById('prodSupplier')?.value || '',
     barcode: document.getElementById('prodBarcode').value.trim(),
     unit: document.getElementById('prodUnit').value.trim() || 'pcs',
-    cost: Number(document.getElementById('prodCost').value) || 0,
-    sell: Number(document.getElementById('prodSell').value) || 0,
+    cost: parseRibuan(document.getElementById('prodCost').value) || 0,
+    sell: parseRibuan(document.getElementById('prodSell').value) || 0,
     stock: Number(document.getElementById('prodStock').value) || 0,
     minStock: Number(document.getElementById('prodMinStock').value) || 0,
     expired: document.getElementById('prodExpired').value || '',
@@ -566,7 +566,7 @@ function openMutationModal(prodId) {
   document.getElementById('mutProdName').textContent = `${p.name} (Stok saat ini: ${p.stock})`;
   document.getElementById('mutType').value = 'in';
   document.getElementById('mutQty').value = 1;
-  document.getElementById('mutNewCost').value = p.cost || 0;
+  document.getElementById('mutNewCost').value = fmtRibuan(p.cost || 0);
   document.getElementById('mutNote').value = '';
   toggleMutModalCost();
   openModal('mutasiModal');
@@ -587,7 +587,7 @@ function saveMutation() {
 
   if (type === 'in') {
     p.stock += qty;
-    const nc = Number(document.getElementById('mutNewCost').value);
+    const nc = parseRibuan(document.getElementById('mutNewCost').value);
     if (nc > 0) p.cost = nc;
   } else if (type === 'out') {
     p.stock -= qty;
@@ -892,7 +892,7 @@ function onSelectPoSupplier() {
 function onSelectPoProduct() {
   const pid = document.getElementById('poItemSelect').value;
   const p = state.products.find(x => x.id === pid);
-  if (p) document.getElementById('poCost').value = p.cost || 0;
+  if (p) document.getElementById('poCost').value = fmtRibuan(p.cost || 0);
 }
 
 function addPoItem() {
@@ -900,7 +900,7 @@ function addPoItem() {
   const p = state.products.find(x => x.id === pid);
   if (!p) return showToast('Pilih barang dahulu');
   const qty = Number(document.getElementById('poQty').value) || 1;
-  const cost = Number(document.getElementById('poCost').value) || 0;
+  const cost = parseRibuan(document.getElementById('poCost').value) || 0;
   const expired = document.getElementById('poExpired').value || '';
   poDraftItems.push({ prodId: p.id, name: p.name, qty, cost, subtotal: qty * cost, expired });
   renderPoDraftItems();
@@ -929,7 +929,7 @@ function savePurchaseOrder() {
   const sup = state.suppliers.find(s => s.id === supId);
   const total = poDraftItems.reduce((s, it) => s + it.subtotal, 0);
   const payMethod = document.getElementById('poPayMethod').value;
-  const dp = payMethod === 'tempo' ? (Number(document.getElementById('poDpAmount').value) || 0) : total;
+  const dp = payMethod === 'tempo' ? (parseRibuan(document.getElementById('poDpAmount').value) || 0) : total;
   const status = dp >= total ? 'lunas' : 'tempo';
 
   // Update product stock & cost
@@ -1056,19 +1056,19 @@ function openTempoPayModal(poId) {
   const sisa = Math.max(0, p.total - (p.paidAmount || 0));
   document.getElementById('tempoPoId').value = p.id;
   document.getElementById('tempoInfoText').textContent = `Supplier: ${p.supplierName} | Sisa hutang: ${formatRp(sisa)}`;
-  document.getElementById('tempoPayInput').value = sisa;
+  document.getElementById('tempoPayInput').value = fmtRibuan(sisa);
   openModal('tempoPayModal');
 }
 
 function fillFullTempo() {
   const p = state.purchases.find(x => x.id === document.getElementById('tempoPoId').value);
-  if (p) document.getElementById('tempoPayInput').value = Math.max(0, p.total - (p.paidAmount || 0));
+  if (p) document.getElementById('tempoPayInput').value = fmtRibuan(Math.max(0, p.total - (p.paidAmount || 0)));
 }
 
 function submitTempoPayment() {
   const p = state.purchases.find(x => x.id === document.getElementById('tempoPoId').value);
   if (!p) return;
-  const amt = Number(document.getElementById('tempoPayInput').value) || 0;
+  const amt = parseRibuan(document.getElementById('tempoPayInput').value) || 0;
   p.paidAmount = (p.paidAmount || 0) + amt;
   if (p.paidAmount >= p.total) p.status = 'lunas';
   saveState();
@@ -1450,7 +1450,7 @@ function openCheckoutModal() {
   const disc = Number(document.getElementById('cartDiscount')?.value) || 0;
   const total = Math.max(0, subtotal - disc);
   document.getElementById('payTotalDisplay').textContent = formatRp(total);
-  document.getElementById('payCashAmount').value = total;
+  document.getElementById('payCashAmount').value = fmtRibuan(total);
   document.getElementById('payCustomerName').value = '';
   document.getElementById('payCustomerWa').value = '';
   document.getElementById('payDpAmount').value = 0;
@@ -1472,13 +1472,13 @@ function selectPayMethod(m) {
 }
 
 function setQuickCash(amt) {
-  document.getElementById('payCashAmount').value = amt;
+  document.getElementById('payCashAmount').value = fmtRibuan(amt);
   updateCashChange();
 }
 
 function addQuickCash(amt) {
-  const cur = Number(document.getElementById('payCashAmount').value) || 0;
-  document.getElementById('payCashAmount').value = cur + amt;
+  const cur = parseRibuan(document.getElementById('payCashAmount').value) || 0;
+  document.getElementById('payCashAmount').value = fmtRibuan(cur + amt);
   updateCashChange();
 }
 
@@ -1486,7 +1486,7 @@ function updateCashChange() {
   const subtotal = cart.reduce((s, c) => s + (c.sell * c.qty), 0);
   const disc = Number(document.getElementById('cartDiscount')?.value) || 0;
   const total = Math.max(0, subtotal - disc);
-  const cash = Number(document.getElementById('payCashAmount').value) || 0;
+  const cash = parseRibuan(document.getElementById('payCashAmount').value) || 0;
   document.getElementById('payChangeDisplay').textContent = formatRp(cash - total);
 }
 
@@ -1500,10 +1500,10 @@ function completeCheckout() {
   let paidAmount = total;
   let status = 'lunas';
   if (selectedPayMethod === 'cash') {
-    const cash = Number(document.getElementById('payCashAmount').value) || 0;
+    const cash = parseRibuan(document.getElementById('payCashAmount').value) || 0;
     if (cash < total) return showToast('Uang tunai kurang');
   } else if (selectedPayMethod === 'kasbon') {
-    paidAmount = Number(document.getElementById('payDpAmount').value) || 0;
+    paidAmount = parseRibuan(document.getElementById('payDpAmount').value) || 0;
     status = paidAmount >= total ? 'lunas' : 'kasbon';
   }
 
@@ -1642,19 +1642,19 @@ function openKasbonPayModal(txId) {
   const sisa = Math.max(0, t.total - (t.paidAmount || 0));
   document.getElementById('kasbonTxId').value = t.id;
   document.getElementById('kasbonInfoText').textContent = `Pelanggan: ${t.customerName} | Sisa kasbon: ${formatRp(sisa)}`;
-  document.getElementById('kasbonPayInput').value = sisa;
+  document.getElementById('kasbonPayInput').value = fmtRibuan(sisa);
   openModal('kasbonPayModal');
 }
 
 function fillFullKasbon() {
   const t = state.transactions.find(x => x.id === document.getElementById('kasbonTxId').value);
-  if (t) document.getElementById('kasbonPayInput').value = Math.max(0, t.total - (t.paidAmount || 0));
+  if (t) document.getElementById('kasbonPayInput').value = fmtRibuan(Math.max(0, t.total - (t.paidAmount || 0)));
 }
 
 function submitKasbonPayment() {
   const t = state.transactions.find(x => x.id === document.getElementById('kasbonTxId').value);
   if (!t) return;
-  const amt = Number(document.getElementById('kasbonPayInput').value) || 0;
+  const amt = parseRibuan(document.getElementById('kasbonPayInput').value) || 0;
   t.paidAmount = (t.paidAmount || 0) + amt;
   if (t.paidAmount >= t.total) t.status = 'lunas';
   saveState();
@@ -2171,6 +2171,13 @@ function renderKasBankPage() {
   `).join('') || '<div style="text-align:center;color:var(--muted);font-size:12px;padding:16px 0;">Belum ada mutasi kas manual.</div>';
 }
 
+function parseRibuan(val) {
+  return Number(String(val ?? '').replace(/\D/g, '')) || 0;
+}
+function fmtRibuan(val) {
+  const n = Number(val);
+  return (val === '' || val == null || isNaN(n)) ? '' : n.toLocaleString('id-ID');
+}
 function formatRibuanInput(el) {
   const raw = String(el.value || '').replace(/\D/g, '');
   el.value = raw ? Number(raw).toLocaleString('id-ID') : '';

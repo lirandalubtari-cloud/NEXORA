@@ -1659,8 +1659,8 @@
       <select id="prodSupplier"></select>
 
       <div class="grid-2">
-        <div><label>Harga Modal *</label><input type="number" id="prodCost" min="0" /></div>
-        <div><label>Harga Jual *</label><input type="number" id="prodSell" min="0" /></div>
+        <div><label>Harga Modal *</label><input type="text" inputmode="numeric" id="prodCost" oninput="formatRibuanInput(this)" /></div>
+        <div><label>Harga Jual *</label><input type="text" inputmode="numeric" id="prodSell" oninput="formatRibuanInput(this)" /></div>
       </div>
       <div class="grid-3">
         <div><label>Stok Awal</label><input type="number" id="prodStock" value="0" /></div>
@@ -1693,7 +1693,7 @@
       <input type="number" id="mutQty" min="0" placeholder="Masukkan angka" />
       <div id="mutCostWrap">
         <label>Harga Modal Baru (Opsional - kosongkan jika tetap)</label>
-        <input type="number" id="mutNewCost" min="0" placeholder="Biarkan kosong jika modal tidak berubah" />
+        <input type="text" inputmode="numeric" id="mutNewCost" placeholder="Biarkan kosong jika modal tidak berubah" oninput="formatRibuanInput(this)" />
       </div>
       <label>Catatan (Opsional)</label>
       <input type="text" id="mutNote" placeholder="Contoh: Barang rusak / opname" />
@@ -1719,7 +1719,7 @@
         </div>
         <div class="grid-3" style="margin-top:6px;">
           <div><label style="margin-top:2px;">Qty Masuk</label><input type="number" id="poQty" min="1" value="1" /></div>
-          <div><label style="margin-top:2px;">Harga Beli</label><input type="number" id="poCost" min="0" /></div>
+          <div><label style="margin-top:2px;">Harga Beli</label><input type="text" inputmode="numeric" id="poCost" oninput="formatRibuanInput(this)" /></div>
           <div><label style="margin-top:2px;">Expired (Ops)</label><input type="date" id="poExpired" /></div>
         </div>
         <button class="btn btn-sm btn-primary btn-block" style="margin-top:8px;" onclick="addPoItem()">+ Masukkan ke Nota</button>
@@ -1740,7 +1740,7 @@
 
       <div id="poTempoFields" style="display:none;">
         <div class="grid-2">
-          <div><label>Bayar DP Dulu (Rp)</label><input type="number" id="poDpAmount" value="0" min="0" /></div>
+          <div><label>Bayar DP Dulu (Rp)</label><input type="text" inputmode="numeric" id="poDpAmount" value="0" oninput="formatRibuanInput(this)" /></div>
           <div><label>Jatuh Tempo</label><input type="date" id="poDueDate" /></div>
         </div>
       </div>
@@ -1795,7 +1795,7 @@
       <p id="tempoInfoText" style="font-size:13px; margin:10px 0;"></p>
       <label>Nominal Bayar (Rp)</label>
       <div class="row">
-        <input type="number" id="tempoPayInput" min="1" />
+        <input type="text" inputmode="numeric" id="tempoPayInput" oninput="formatRibuanInput(this)" />
         <button class="btn btn-outline" onclick="fillFullTempo()">Lunas</button>
       </div>
       <button class="btn btn-success btn-block" style="margin-top:14px;" onclick="submitTempoPayment()">Simpan Pembayaran</button>
@@ -1855,7 +1855,7 @@
 
       <div id="cashSection">
         <label>Uang Diterima (Rp)</label>
-        <input type="number" id="payCashAmount" oninput="updateCashChange()" />
+        <input type="text" inputmode="numeric" id="payCashAmount" oninput="formatRibuanInput(this);updateCashChange()" />
         <div class="grid-3" style="margin-top:8px;">
           <button class="btn btn-sm btn-outline" onclick="setQuickCash('exact')">Uang Pas</button>
           <button class="btn btn-sm btn-outline" onclick="setQuickCash(20000)">20.000</button>
@@ -1874,7 +1874,7 @@
         <label>Nama Pelanggan (Wajib) *</label>
         <input type="text" id="payCustomerName" placeholder="Contoh: Bu Siti" />
         <label>Bayar DP Dulu (Rp) - isi 0 jika hutang penuh</label>
-        <input type="number" id="payDpAmount" value="0" min="0" />
+        <input type="text" inputmode="numeric" id="payDpAmount" value="0" oninput="formatRibuanInput(this)" />
       </div>
 
       <div id="nonCashSection" style="display:none; margin-top:10px; font-size:13px; color:var(--muted);">
@@ -1942,7 +1942,7 @@
       <p id="kasbonInfoText" style="font-size:13px; margin:10px 0;"></p>
       <label>Nominal Bayar (Rp)</label>
       <div class="row">
-        <input type="number" id="kasbonPayInput" min="1" />
+        <input type="text" inputmode="numeric" id="kasbonPayInput" oninput="formatRibuanInput(this)" />
         <button class="btn btn-outline" onclick="fillFullKasbon()">Lunas</button>
       </div>
       <button class="btn btn-success btn-block" style="margin-top:14px;" onclick="submitKasbonPayment()">Simpan Pembayaran</button>
