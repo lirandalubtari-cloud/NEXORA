@@ -262,6 +262,7 @@ function switchPage(page) {
   });
 
   if (page === 'beranda' && typeof renderDashboard === 'function') renderDashboard();
+  if (page === 'stok' && typeof renderStokOnlyPage === 'function') renderStokOnlyPage();
   if (page === 'laporan' && typeof renderReport === 'function') renderReport();
   if (page === 'barang') {
     if (typeof switchBarangSub === 'function') switchBarangSub('barang');

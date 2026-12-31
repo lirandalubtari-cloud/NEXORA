@@ -2294,3 +2294,47 @@ function importBackupJSON(event) {
   };
   reader.readAsText(file);
 }
+
+// ================= STOK ONLY PAGE =================
+function renderStokOnlyPage() {
+  const listEl = document.getElementById('stokOnlyList');
+  const sumEl = document.getElementById('stokSummaryGrid');
+  if (!listEl) return;
+  const q = (document.getElementById('stokSearchInput')?.value || '').trim().toLowerCase();
+  const prods = (state.products || []).filter(p =>
+    !q || (p.name || '').toLowerCase().includes(q) || (p.barcode || '').toLowerCase().includes(q)
+  );
+  const totalSku = (state.products || []).length;
+  const lowCount = (state.products || []).filter(p => (p.stock || 0) <= (p.minStock || 0)).length;
+  const totalUnit = (state.products || []).reduce((s, p) => s + (Number(p.stock) || 0), 0);
+  if (sumEl) {
+    sumEl.innerHTML = `
+      <div class="stat-card"><div class="stat-label">Total Produk (SKU)</div><div class="stat-val">${totalSku.toLocaleString('id-ID')}</div></div>
+      <div class="stat-card"><div class="stat-label">Total Unit Stok</div><div class="stat-val" style="color:var(--primary);">${totalUnit.toLocaleString('id-ID')}</div></div>
+      <div class="stat-card"><div class="stat-label">Stok Menipis</div><div class="stat-val" style="color:var(--danger,#ef4444);">${lowCount.toLocaleString('id-ID')}</div></div>
+    `;
+  }
+  if (prods.length === 0) {
+    listEl.innerHTML = `<div style="text-align:center;color:var(--muted);padding:20px;">Produk tidak ditemukan.</div>`;
+    return;
+  }
+  listEl.innerHTML = `<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;">
+    <thead><tr style="border-bottom:1px solid var(--border);text-align:left;">
+      <th style="padding:8px;">Produk</th>
+      <th style="padding:8px;">Stok</th>
+      <th style="padding:8px;">Min. Stok</th>
+      <th style="padding:8px;">Status</th>
+      <th style="padding:8px;text-align:right;">Aksi</th>
+    </tr></thead>
+    <tbody>${prods.map(p => {
+      const low = (p.stock || 0) <= (p.minStock || 0);
+      return `<tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:10px 8px;"><b>${escapeHtml(p.name)}</b><div style="font-size:11px;color:var(--muted);">${escapeHtml(p.barcode || '-')}</div></td>
+        <td style="padding:10px 8px;font-weight:800;color:${low ? '#ef4444' : 'var(--text)'};">${Number(p.stock || 0).toLocaleString('id-ID')} ${escapeHtml(p.unit || 'pcs')}</td>
+        <td style="padding:10px 8px;color:var(--muted);">${Number(p.minStock || 0).toLocaleString('id-ID')}</td>
+        <td style="padding:10px 8px;"><span style="padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:${low ? 'rgba(239,68,68,0.14)' : 'rgba(16,185,129,0.14)'};color:${low ? '#ef4444' : '#10b981'};">${low ? 'Menipis' : 'Aman'}</span></td>
+        <td style="padding:10px 8px;text-align:right;"><button type="button" class="btn btn-sm btn-primary" onclick="openStockModal('${p.id}')">Ubah Stok</button></td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table></div>`;
+}
