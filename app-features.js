@@ -408,12 +408,21 @@ function seedDemoProductsIfEmpty() {
   saveState();
 }
 
+let barangActiveCat = '';
+
+function setBarangCat(cat) {
+  barangActiveCat = cat;
+  populateCategorySelects();
+  renderProductsList();
+}
+
 function populateCategorySelects() {
   const cats = state.categories || [];
   const filter = document.getElementById('barangCatFilter');
   const prodCat = document.getElementById('prodCategory');
   if (filter) {
-    filter.innerHTML = `<option value="">Semua Kategori</option>` + cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    filter.innerHTML = `<button type="button" class="chip ${barangActiveCat === '' ? 'active' : ''}" onclick="setBarangCat('')">Semua Kategori</button>` +
+      cats.map(c => `<button type="button" class="chip ${barangActiveCat === c ? 'active' : ''}" onclick="setBarangCat('${escapeHtml(c).replace(/'/g, "\\'")}')">${escapeHtml(c)}</button>`).join('');
   }
   if (prodCat) {
     prodCat.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
@@ -422,7 +431,7 @@ function populateCategorySelects() {
 
 function renderProductsList() {
   const q = (document.getElementById('barangSearch')?.value || '').toLowerCase();
-  const cat = document.getElementById('barangCatFilter')?.value || '';
+  const cat = barangActiveCat || '';
   const list = state.products.filter(p => {
     const matchQ = !q || p.name.toLowerCase().includes(q) || (p.barcode || '').toLowerCase().includes(q);
     const matchC = !cat || p.category === cat;
