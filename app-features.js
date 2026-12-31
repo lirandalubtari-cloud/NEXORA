@@ -2302,17 +2302,23 @@ function renderStokOnlyPage() {
   const sumEl = document.getElementById('stokSummaryGrid');
   if (!listEl) return;
   const q = (document.getElementById('stokSearchInput')?.value || '').trim().toLowerCase();
-  const prods = (state.products || []).filter(p =>
-    !q || (p.name || '').toLowerCase().includes(q) || (p.barcode || '').toLowerCase().includes(q)
-  );
+  const statusFilter = document.getElementById('stokFilterStatus')?.value || 'all';
+  const prods = (state.products || []).filter(p => {
+    const matchQ = !q || (p.name || '').toLowerCase().includes(q) || (p.barcode || '').toLowerCase().includes(q);
+    const low = (p.stock || 0) <= (p.minStock || 0);
+    const matchS = statusFilter === 'all' || (statusFilter === 'low' ? low : !low);
+    return matchQ && matchS;
+  });
   const totalSku = (state.products || []).length;
   const lowCount = (state.products || []).filter(p => (p.stock || 0) <= (p.minStock || 0)).length;
   const totalUnit = (state.products || []).reduce((s, p) => s + (Number(p.stock) || 0), 0);
+  const totalAsset = (state.products || []).reduce((s, p) => s + ((Number(p.stock) || 0) * (Number(p.cost) || 0)), 0);
   if (sumEl) {
     sumEl.innerHTML = `
       <div class="stat-card"><div class="stat-label">Total Produk (SKU)</div><div class="stat-val">${totalSku.toLocaleString('id-ID')}</div></div>
       <div class="stat-card"><div class="stat-label">Total Unit Stok</div><div class="stat-val" style="color:var(--primary);">${totalUnit.toLocaleString('id-ID')}</div></div>
       <div class="stat-card"><div class="stat-label">Stok Menipis</div><div class="stat-val" style="color:var(--danger,#ef4444);">${lowCount.toLocaleString('id-ID')}</div></div>
+      <div class="stat-card"><div class="stat-label">Nilai Aset Stok</div><div class="stat-val" style="color:#10b981;">${formatRp(totalAsset)}</div></div>
     `;
   }
   if (prods.length === 0) {

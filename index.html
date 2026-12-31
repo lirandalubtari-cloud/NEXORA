@@ -1014,7 +1014,14 @@
             <h2 class="card-title" style="margin:0;">Manajemen Stok</h2>
             <div style="font-size:12px;color:var(--muted);">Pantau jumlah stok, peringatan stok menipis, penyesuaian stok, dan opname.</div>
           </div>
-          <input type="text" id="stokSearchInput" placeholder="Cari produk / barcode..." style="max-width:260px;" oninput="renderStokOnlyPage()" />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select id="stokFilterStatus" onchange="renderStokOnlyPage()" style="width:auto;min-height:38px;">
+              <option value="all">Semua Status</option>
+              <option value="low">Stok Menipis</option>
+              <option value="ok">Stok Aman</option>
+            </select>
+            <input type="text" id="stokSearchInput" placeholder="Cari produk / barcode..." style="max-width:240px;" oninput="renderStokOnlyPage()" />
+          </div>
         </div>
       </div>
       <div id="stokSummaryGrid" class="dash-kpi-grid" style="margin-bottom:12px;"></div>
