@@ -1435,10 +1435,10 @@ function completeInlineCheckout() {
 
   state.transactions.unshift(tx);
   cart = [];
-  if (document.getElementById('posInlineDiscount')) document.getElementById('posInlineDiscount').value = 0;
+  if (document.getElementById('posInlineDiscount')) document.getElementById('posInlineDiscount').value = '';
   if (document.getElementById('posInlineCashInput')) document.getElementById('posInlineCashInput').value = '';
   if (document.getElementById('posInlineCustName')) document.getElementById('posInlineCustName').value = '';
-  if (document.getElementById('posInlineDp')) document.getElementById('posInlineDp').value = 0;
+  if (document.getElementById('posInlineDp')) document.getElementById('posInlineDp').value = '';
   saveState();
   updatePosCartBar();
   renderDashboard();

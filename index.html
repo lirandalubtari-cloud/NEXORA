@@ -502,8 +502,8 @@
     }
     @media (min-width: 768px) {
       .pos-split { flex-direction: row; }
-      .pos-catalog-col { width: 60%; border-right: 1px solid var(--border); }
-      .pos-cashier-panel { width: 40%; max-height: none; height: 100%; border-top: none; box-shadow: none; padding: 14px; }
+      .pos-catalog-col { width: 65%; border-right: 1px solid var(--border); }
+      .pos-cashier-panel { width: 35%; max-height: none; height: 100%; border-top: none; box-shadow: none; padding: 14px; }
       .pos-drawer-toggle { display: none; }
       .pos-cashier-panel.collapsed .pos-cashier-body,
       .pos-cashier-body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
@@ -1622,12 +1622,15 @@
         <div class="pos-cashier-body">
           <div id="posInlineCartList" style="max-height:170px;overflow-y:auto;margin-bottom:8px;"></div>
 
-          <div class="row" style="gap:6px;margin-bottom:8px;">
-            <select id="posInlineDiscType" style="width:70px;padding:7px;" onchange="renderInlinePosPanel()">
-              <option value="rp">Rp</option>
-              <option value="pct">%</option>
-            </select>
-            <input type="number" id="posInlineDiscount" placeholder="Diskon..." min="0" value="0" style="padding:7px;" oninput="renderInlinePosPanel()" />
+          <div style="margin-bottom:8px;">
+            <label for="posInlineDiscount" style="display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;">Diskon (Opsional)</label>
+            <div class="row" style="gap:6px;">
+              <select id="posInlineDiscType" style="width:70px;padding:7px;" onchange="renderInlinePosPanel()">
+                <option value="rp">Rp</option>
+                <option value="pct">%</option>
+              </select>
+              <input type="number" id="posInlineDiscount" placeholder="Nominal diskon..." min="0" style="padding:7px;flex:1;" oninput="renderInlinePosPanel()" />
+            </div>
           </div>
 
           <div class="row-between" style="padding:6px 0;border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);margin-bottom:8px;">
@@ -1660,7 +1663,7 @@
 
           <div id="posInlineKasbonSec" style="display:none;margin-bottom:8px;">
             <input type="text" id="posInlineCustName" placeholder="Nama Pelanggan (Wajib untuk Kasbon)" style="padding:8px;margin-bottom:6px;" />
-            <input type="text" inputmode="numeric" id="posInlineDp" placeholder="DP / Uang Muka (Rp)" value="0" style="padding:8px;" oninput="formatRpInput(this)" />
+            <input type="text" inputmode="numeric" id="posInlineDp" placeholder="DP / Uang Muka (Rp)" style="padding:8px;" oninput="formatRpInput(this)" />
           </div>
 
           <div class="row" style="gap:6px;">
@@ -1786,7 +1789,7 @@
 
       <div id="poTempoFields" style="display:none;">
         <div class="grid-2">
-          <div><label>Bayar DP Dulu (Rp)</label><input type="text" inputmode="numeric" id="poDpAmount" value="0" oninput="formatRibuanInput(this)" /></div>
+          <div><label>Bayar DP Dulu (Rp)</label><input type="text" inputmode="numeric" id="poDpAmount" placeholder="Nominal DP..." oninput="formatRibuanInput(this)" /></div>
           <div><label>Jatuh Tempo</label><input type="date" id="poDueDate" /></div>
         </div>
       </div>
@@ -1866,7 +1869,7 @@
         </div>
         <div class="row-between" style="margin-top:6px;">
           <span style="font-size:13px; color:var(--muted);">Diskon (Rp)</span>
-          <input type="number" id="cartDiscount" value="0" min="0" style="width:130px; text-align:right; padding:6px 8px;" oninput="renderCartModal()" />
+          <input type="number" id="cartDiscount" placeholder="Nominal diskon..." min="0" style="width:130px; text-align:right; padding:6px 8px;" oninput="renderCartModal()" />
         </div>
         <div class="row-between" style="margin-top:8px; font-size:17px; font-weight:800;">
           <span>TOTAL</span>
@@ -1920,7 +1923,7 @@
         <label>Nama Pelanggan (Wajib) *</label>
         <input type="text" id="payCustomerName" placeholder="Contoh: Bu Siti" />
         <label>Bayar DP Dulu (Rp) - isi 0 jika hutang penuh</label>
-        <input type="text" inputmode="numeric" id="payDpAmount" value="0" oninput="formatRibuanInput(this)" />
+        <input type="text" inputmode="numeric" id="payDpAmount" placeholder="Nominal DP..." oninput="formatRibuanInput(this)" />
       </div>
 
       <div id="nonCashSection" style="display:none; margin-top:10px; font-size:13px; color:var(--muted);">
