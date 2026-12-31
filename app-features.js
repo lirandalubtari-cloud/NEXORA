@@ -2299,7 +2299,73 @@ function importBackupJSON(event) {
   reader.readAsText(file);
 }
 
-// ================= STOK ONLY PAGE =================
+// ================= STOK ONLY PAGE + MODE STOCK OPNAME =================
+let stokOpnameMode = false;
+let stokOpnameCounts = {};
+
+function toggleStockOpnameMode(force) {
+  stokOpnameMode = typeof force === 'boolean' ? force : !stokOpnameMode;
+  if (stokOpnameMode) {
+    stokOpnameCounts = {};
+    (state.products || []).forEach(p => { stokOpnameCounts[p.id] = Number(p.stock || 0); });
+  }
+  const btn = document.getElementById('stokOpnameToggleBtn');
+  const bar = document.getElementById('stokOpnameBar');
+  if (btn) btn.style.display = stokOpnameMode ? 'none' : 'inline-flex';
+  if (bar) bar.style.display = stokOpnameMode ? 'flex' : 'none';
+  renderStokOnlyPage();
+}
+
+function updateOpnameCount(id, val) {
+  const num = Math.max(0, Number(val) || 0);
+  stokOpnameCounts[id] = num;
+  const p = (state.products || []).find(x => x.id === id);
+  const diffEl = document.getElementById('opDiff-' + id);
+  if (p && diffEl) {
+    const diff = num - Number(p.stock || 0);
+    diffEl.textContent = diff > 0 ? `+${diff}` : String(diff);
+    diffEl.style.color = diff === 0 ? 'var(--muted)' : (diff > 0 ? '#10b981' : '#ef4444');
+  }
+}
+
+function saveStockOpname() {
+  const changes = [];
+  (state.products || []).forEach(p => {
+    const phys = stokOpnameCounts[p.id];
+    const sys = Number(p.stock || 0);
+    if (typeof phys === 'number' && phys !== sys) {
+      changes.push({ p, sys, phys, diff: phys - sys });
+    }
+  });
+  if (changes.length === 0) {
+    showToast('Tidak ada selisih stok untuk disimpan');
+    toggleStockOpnameMode(false);
+    return;
+  }
+  if (!confirm(`Simpan hasil stock opname untuk ${changes.length} produk yang berubah?`)) return;
+  const note = (document.getElementById('opnameNoteInput')?.value || '').trim() || 'Stock Opname';
+  if (!Array.isArray(state.mutations)) state.mutations = [];
+  changes.forEach(c => {
+    c.p.stock = c.phys;
+    state.mutations.unshift({
+      id: uid('mut'),
+      date: nowISO(),
+      productId: c.p.id,
+      productName: c.p.name,
+      type: 'opname',
+      qty: c.diff,
+      note: `${note} (${c.sys} → ${c.phys})`
+    });
+  });
+  saveState();
+  const noteEl = document.getElementById('opnameNoteInput');
+  if (noteEl) noteEl.value = '';
+  renderProductsList();
+  renderDashboard();
+  toggleStockOpnameMode(false);
+  showToast(`Stock opname disimpan (${changes.length} produk diperbarui)`);
+}
+
 function renderStokOnlyPage() {
   const listEl = document.getElementById('stokOnlyList');
   const sumEl = document.getElementById('stokSummaryGrid');
@@ -2331,19 +2397,24 @@ function renderStokOnlyPage() {
   listEl.innerHTML = `<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;">
     <thead><tr style="border-bottom:1px solid var(--border);text-align:left;">
       <th style="padding:8px;">Produk</th>
-      <th style="padding:8px;">Stok</th>
-      <th style="padding:8px;">Min. Stok</th>
-      <th style="padding:8px;">Status</th>
-      <th style="padding:8px;text-align:right;">Aksi</th>
+      <th style="padding:8px;">Stok Sistem</th>
+      ${stokOpnameMode ? `<th style="padding:8px;">Stok Fisik</th><th style="padding:8px;">Selisih</th>` : `<th style="padding:8px;">Min. Stok</th><th style="padding:8px;">Status</th>`}
     </tr></thead>
     <tbody>${prods.map(p => {
       const low = (p.stock || 0) <= (p.minStock || 0);
+      const sys = Number(p.stock || 0);
+      const phys = stokOpnameCounts[p.id] ?? sys;
+      const diff = phys - sys;
       return `<tr style="border-bottom:1px solid var(--border);">
         <td style="padding:10px 8px;"><b>${escapeHtml(p.name)}</b><div style="font-size:11px;color:var(--muted);">${escapeHtml(p.barcode || '-')}</div></td>
-        <td style="padding:10px 8px;font-weight:800;color:${low ? '#ef4444' : 'var(--text)'};">${Number(p.stock || 0).toLocaleString('id-ID')} ${escapeHtml(p.unit || 'pcs')}</td>
-        <td style="padding:10px 8px;color:var(--muted);">${Number(p.minStock || 0).toLocaleString('id-ID')}</td>
-        <td style="padding:10px 8px;"><span style="padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:${low ? 'rgba(239,68,68,0.14)' : 'rgba(16,185,129,0.14)'};color:${low ? '#ef4444' : '#10b981'};">${low ? 'Menipis' : 'Aman'}</span></td>
-        <td style="padding:10px 8px;text-align:right;"><button type="button" class="btn btn-sm btn-primary" onclick="openStockModal('${p.id}')">Ubah Stok</button></td>
+        <td style="padding:10px 8px;font-weight:800;color:${low ? '#ef4444' : 'var(--text)'};">${sys.toLocaleString('id-ID')} ${escapeHtml(p.unit || 'pcs')}</td>
+        ${stokOpnameMode ? `
+          <td style="padding:8px;"><input type="number" min="0" value="${phys}" style="width:90px;padding:6px 8px;font-weight:700;" oninput="updateOpnameCount('${p.id}', this.value)" /></td>
+          <td style="padding:10px 8px;font-weight:800;" id="opDiff-${p.id}"><span style="color:${diff === 0 ? 'var(--muted)' : (diff > 0 ? '#10b981' : '#ef4444')};">${diff > 0 ? '+' + diff : diff}</span></td>
+        ` : `
+          <td style="padding:10px 8px;color:var(--muted);">${Number(p.minStock || 0).toLocaleString('id-ID')}</td>
+          <td style="padding:10px 8px;"><span style="padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:${low ? 'rgba(239,68,68,0.14)' : 'rgba(16,185,129,0.14)'};color:${low ? '#ef4444' : '#10b981'};">${low ? 'Menipis' : 'Aman'}</span></td>
+        `}
       </tr>`;
     }).join('')}</tbody>
   </table></div>`;

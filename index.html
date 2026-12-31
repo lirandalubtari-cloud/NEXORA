@@ -1020,8 +1020,14 @@
               <option value="low">Stok Menipis</option>
               <option value="ok">Stok Aman</option>
             </select>
-            <input type="text" id="stokSearchInput" placeholder="Cari produk / barcode..." style="max-width:240px;" oninput="renderStokOnlyPage()" />
+            <input type="text" id="stokSearchInput" placeholder="Cari produk / barcode..." style="max-width:220px;" oninput="renderStokOnlyPage()" />
+            <button type="button" id="stokOpnameToggleBtn" class="btn btn-sm btn-primary" onclick="toggleStockOpnameMode()">Mode Stock Opname</button>
           </div>
+        </div>
+        <div id="stokOpnameBar" style="display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);gap:8px;flex-wrap:wrap;align-items:center;">
+          <input type="text" id="opnameNoteInput" placeholder="Alasan / catatan opname (misal: Opname bulanan, barang rusak)" style="flex:1;min-width:200px;" />
+          <button type="button" class="btn btn-sm btn-outline" onclick="toggleStockOpnameMode(false)">Batal</button>
+          <button type="button" class="btn btn-sm btn-success" onclick="saveStockOpname()">Simpan Hasil Opname</button>
         </div>
       </div>
       <div id="stokSummaryGrid" class="dash-kpi-grid" style="margin-bottom:12px;"></div>
