@@ -295,7 +295,7 @@ function openShiftModal() {
       Penjualan Tunai: <b>${formatRp(cashSales)}</b><br>
       Perkiraan Kas Laci: <b>${formatRp(expected)}</b></p>
       <label>Kas Aktual di Laci (Rp)</label>
-      <input type="number" id="shiftCloseCashInput" value="${expected}" />
+      <input type="text" inputmode="numeric" id="shiftCloseCashInput" value="${fmtRibuan(expected)}" oninput="formatRibuanInput(this)" />
       <button class="btn btn-danger btn-block" style="margin-top:12px;" onclick="confirmCloseShift(${expected})">Konfirmasi Tutup Shift</button>
     `;
   } else {
@@ -304,7 +304,7 @@ function openShiftModal() {
       <label>Nama Kasir</label>
       <input type="text" id="shiftCashierInput" value="${escapeHtml(state.settings.cashierName || 'Kasir 1')}" />
       <label>Modal Awal Laci (Rp)</label>
-      <input type="number" id="shiftOpenCashInput" value="0" min="0" />
+      <input type="text" inputmode="numeric" id="shiftOpenCashInput" value="0" oninput="formatRibuanInput(this)" />
       <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="confirmOpenShift()">Mulai Shift</button>
     `;
   }
@@ -313,7 +313,7 @@ function openShiftModal() {
 
 function confirmOpenShift() {
   const cashier = document.getElementById('shiftCashierInput').value.trim() || 'Kasir 1';
-  const openCash = Number(document.getElementById('shiftOpenCashInput').value) || 0;
+  const openCash = parseRibuan(document.getElementById('shiftOpenCashInput').value);
   state.activeShift = { id: uid('shf'), cashier, openCash, openedAt: nowISO() };
   saveState();
   closeModal('shiftModal');
@@ -322,7 +322,7 @@ function confirmOpenShift() {
 }
 
 function confirmCloseShift(expected) {
-  const actual = Number(document.getElementById('shiftCloseCashInput').value) || 0;
+  const actual = parseRibuan(document.getElementById('shiftCloseCashInput').value);
   const closed = {
     ...state.activeShift,
     closedAt: nowISO(),
@@ -694,12 +694,25 @@ function renderCategoriesList() {
 function renderMutationsList() {
   const el = document.getElementById('mutasiList');
   if (!el) return;
-  el.innerHTML = state.mutations.slice(0, 30).map(m => `
-    <div style="font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);">
-      <b>${escapeHtml(m.prodName)}</b> (${m.type.toUpperCase()} ${m.qty}) — ${escapeHtml(m.note || '-')}
-      <div style="color:var(--muted);font-size:11px;">${formatDateTime(m.date)}</div>
-    </div>
-  `).join('') || '<div style="font-size:12px;color:var(--muted);">Belum ada mutasi stok.</div>';
+  const typeLabel = { in: 'MASUK', out: 'KELUAR', opname: 'OPNAME', sale: 'PENJUALAN', po: 'PEMBELIAN' };
+  el.innerHTML = (state.mutations || []).slice(0, 50).map(m => {
+    const name = m.prodName || m.productName || '-';
+    const q = Number(m.qty) || 0;
+    const isPlus = q > 0 || m.type === 'in' || m.type === 'po';
+    const col = q === 0 ? 'var(--muted)' : (isPlus ? '#10b981' : '#ef4444');
+    const qtyStr = q > 0 ? `+${q}` : String(q);
+    const lbl = typeLabel[m.type] || String(m.type || 'MUTASI').toUpperCase();
+    return `
+      <div style="font-size:12px;padding:8px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;align-items:flex-start;">
+        <div>
+          <div style="font-weight:700;color:var(--text);">${escapeHtml(name)} <span style="margin-left:4px;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:800;background:var(--surface);border:1px solid var(--border);color:${col};">${lbl}</span></div>
+          <div style="color:var(--muted);font-size:11px;margin-top:2px;">Alasan: ${escapeHtml(m.note || '-')}</div>
+          <div style="color:var(--muted);font-size:10px;margin-top:2px;">${formatDateTime(m.date)}</div>
+        </div>
+        <div style="font-weight:900;font-size:13px;color:${col};white-space:nowrap;">${qtyStr}</div>
+      </div>
+    `;
+  }).join('') || '<div style="font-size:12px;color:var(--muted);">Belum ada mutasi stok.</div>';
 }
 
 function renderShiftsList() {
