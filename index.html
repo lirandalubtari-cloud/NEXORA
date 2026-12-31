@@ -1700,7 +1700,7 @@
       <p id="mutProdName" style="font-weight:700; margin:10px 0 6px 0;"></p>
       <label>Jenis Perubahan</label>
       <select id="mutType" onchange="toggleMutModalCost()">
-        <option value="in">Stok Masuk / Kulakan (+)</option>
+        <option value="in">Stok Masuk / Pembelian (+)</option>
         <option value="out">Stok Keluar / Rusak (-)</option>
         <option value="opname">Stok Opname (Atur Stok Akhir)</option>
       </select>
@@ -1716,7 +1716,7 @@
     </div>
   </div>
 
-  <!-- MODAL: NOTA BELANJA STOK (KULAKAN MULTI ITEM) -->
+  <!-- MODAL: PURCHASE ORDER (PEMBELIAN STOK) -->
   <div id="purchaseModal" class="modal-backdrop">
     <div class="modal">
       <div class="row-between">
@@ -1761,7 +1761,7 @@
       </div>
 
       <label>Catatan Nota Belanja</label>
-      <input type="text" id="poNote" placeholder="Contoh: Kulakan mingguan" />
+      <input type="text" id="poNote" placeholder="Contoh: Pembelian stok mingguan" />
       <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="savePurchaseOrder()">Simpan Nota & Tambah Stok</button>
     </div>
   </div>
